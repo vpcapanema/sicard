@@ -115,7 +115,7 @@
       { label: "Instituição", value: (d) => escapeHtml(instituicaoRowLabel(d)), editable: "instituicao" },
       { label: "Representante", value: (d) => escapeHtml(representanteLabel(d)), editable: "representante" },
       { label: "Órgão responsável", value: (d) => escapeHtml(d.orgao_responsavel || "—") },
-      { label: "Objetivo", value: (d) => escapeHtml(truncate(d.objetivo, 80)) },
+      { label: "Objetivo", value: (d) => escapeHtml(truncate(d.objetivo, 80)), exportValue: (d) => d.objetivo || "—" },
       { label: "Valor global", value: (d) => escapeHtml(formatMoney(d.valor_global)) },
       { label: "Abrangência", value: (d) => escapeHtml(abrangenciaLabel(d.unidades_espaciais)) },
       ...auditColumns,
@@ -128,7 +128,7 @@
       { label: "Diretoria", value: (d) => escapeHtml(diretoriaLabel(d.diretoria_id)), editable: "diretoria" },
       { label: "Instituição", value: (d) => escapeHtml(instituicaoRowLabel(d)), editable: "instituicao" },
       { label: "Representante", value: (d) => escapeHtml(representanteLabel(d)), editable: "representante" },
-      { label: "Objetivo estratégico", value: (d) => escapeHtml(truncate(d.objetivo_estrategico, 80)) },
+      { label: "Objetivo estratégico", value: (d) => escapeHtml(truncate(d.objetivo_estrategico, 80)), exportValue: (d) => d.objetivo_estrategico || "—" },
       { label: "Vigência", value: (d) => escapeHtml(formatVigencia(d.vigencia_inicio, d.vigencia_fim)) },
       { label: "Valor global", value: (d) => escapeHtml(formatMoney(d.valor_global)) },
       { label: "Abrangência", value: (d) => escapeHtml(abrangenciaLabel(d.unidades_espaciais)) },
@@ -320,6 +320,8 @@
     $("#btn-bulk-cancel").disabled = !editMode;
     $("#btn-bulk-save").disabled = !editMode || !hasSel || !SLTAdminAuth.can('editDemandTable');
     $("#btn-bulk-delete").disabled = !hasSel || editMode || !SLTAdminAuth.can('deleteDemand');
+    const exportar = $("#btn-bulk-export");
+    if (exportar) exportar.disabled = !hasSel || editMode;
   }
 
   function resetSelection() {
@@ -994,6 +996,34 @@
     }
   }
 
+  const ROTULO_TIPO_PLURAL = { plano: "planos", programa: "programas", projeto: "projetos" };
+
+  /* Exporta as demandas marcadas (de todas as páginas), com as colunas da aba
+     ativa, na ordem da tabela. Textos truncados na tela saem completos. */
+  function exportSelected() {
+    if (!window.XLSX || !window.SicardNomeArquivo) {
+      SLTAdminUi.showToast("A biblioteca de planilhas não foi carregada.", true);
+      return;
+    }
+    const ordem = filteredRows();
+    const naOrdem = new Set(ordem.map(d => d.id));
+    const linhas = [...ordem, ...rows.filter(d => !naOrdem.has(d.id))].filter(d => selected.has(d.id));
+    if (!linhas.length) return;
+    const colunas = COLUMNS[tipo];
+    const dados = [colunas.map(c => c.label)].concat(linhas.map(d => colunas.map(c =>
+      c.exportValue ? String(c.exportValue(d) ?? "") : columnDisplayValue(c, d))));
+    const folha = XLSX.utils.aoa_to_sheet(dados);
+    folha["!cols"] = colunas.map((c, i) => ({
+      wch: Math.min(60, Math.max(10, ...dados.map(l => String(l[i] ?? "").length)) + 2),
+    }));
+    folha["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: dados.length - 1, c: colunas.length - 1 } }) };
+    const livro = XLSX.utils.book_new();
+    const plural = ROTULO_TIPO_PLURAL[tipo] || "demandas";
+    XLSX.utils.book_append_sheet(livro, folha, plural.charAt(0).toUpperCase() + plural.slice(1));
+    XLSX.writeFile(livro, SicardNomeArquivo.gerar("Demandas", `${plural} selecionados`, "xlsx"));
+    SLTAdminUi.showToast(`${linhas.length} demanda(s) exportada(s) para XLSX.`);
+  }
+
   async function deleteSelected() {
     if (!SLTAdminAuth.can('deleteDemand')) { window.SICARDAccess?.denied('excluir demandas'); return; }
     const codigos = [...selected].filter((id) => id !== CODIGO_PLANO_OUTROS && id !== CODIGO_PROGRAMA_OUTROS);
@@ -1150,6 +1180,9 @@
     });
     $("#btn-bulk-delete")?.addEventListener("click", () => {
       deleteSelected().catch((err) => SLTAdminUi.showToast(err.message, true));
+    });
+    $("#btn-bulk-export")?.addEventListener("click", () => {
+      try { exportSelected(); } catch (err) { SLTAdminUi.showToast(err.message, true); }
     });
     document.addEventListener('complementacao-salva', () => {
       loadTipo(tipo, true).catch(err => SLTAdminUi.showToast(err.message, true));

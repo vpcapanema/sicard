@@ -22,11 +22,14 @@ const demandas = [
 
 (async () => {
   const paginas = JSON.parse(execFileSync(path.join(root, '.venv', 'Scripts', 'python.exe'), ['-B', '-X', 'utf8', '-c', [
-    'import json', 'from fastapi.testclient import TestClient', 'from api.server import app',
-    `rotas = ${JSON.stringify(rotas)}`, 'client = TestClient(app)',
-    'respostas = {rota: client.get(rota) for rota in rotas}',
-    'assert all(r.status_code == 200 for r in respostas.values())',
-    'print(json.dumps({rota: r.text for rota, r in respostas.items()}))',
+    'import json', 'from fastapi.testclient import TestClient', 'from api.server import app, templates',
+    'from starlette.requests import Request',
+    'publica = TestClient(app).get("/public/painel/")',
+    'assert publica.status_code == 200',
+    // A rota restrita exige sessão no banco; o template é renderizado pelo mesmo ambiente Jinja da aplicação.
+    'req = Request({"type": "http", "method": "GET", "path": "/restrict/painel/", "headers": [], "query_string": b"", "server": ("local", 80), "scheme": "http", "root_path": "", "app": app})',
+    'restrita = templates.get_template("paginas/admin/painel.html").render(request=req, access_read_only=False, access_module="mocad", access_profile="ADMIN", access_policy={"modulo": "mocad", "permissoes": [], "perfil_nome": "ADMIN"}, can_page=lambda p: True)',
+    'print(json.dumps({"/public/painel/": publica.text, "/restrict/painel/": restrita}))',
   ].join('\n')], {cwd: root, encoding: 'utf8'}));
   const server = http.createServer((req, res) => {
     const nome = new URL(req.url, 'http://local').pathname;
@@ -53,6 +56,7 @@ const demandas = [
         const p = new URL(route.request().url()).pathname;
         const json = p === '/api/auth/me' ? {id: 'u1', nome: 'Teste', tipo_usuario: 'ADMIN'}
           : p === '/api/auth/session' ? {authenticated: true}
+          : p === '/api/painel/geometrias' ? Object.fromEntries(demandas.map(d => [d.id, {type: geo.tipo, coordinates: geo.coordinates}]))
           : p.startsWith('/api/painel/demandas') ? demandas
           : p.includes('/api/dominios/status-') ? [{codigo: 'hierarq_finalizada', nome: 'Hierarquização concluída'}]
           : p === '/api/ahp/objetos' ? [{...demandas[0], codigo: 'OBJ1', demanda_codigo: 'P1',
@@ -102,6 +106,24 @@ const demandas = [
       assert.equal(await page.locator('#map-painel .leaflet-overlay-pane path').count(), 4);
       assert.equal(await seletor1.isChecked(), true);
       assert.equal(await seletor2.isChecked(), true, 'reconstrução da sidebar preserva participações e seletores');
+      // Grupo inteiro desmarcado + marcar só algumas demandas: caixa do grupo parcial e só elas no mapa.
+      const parcial = () => tipoProjetos.evaluate(i => ({checked: i.checked, indeterminate: i.indeterminate}));
+      await tipoProjetos.uncheck();
+      assert.equal(await page.locator('#map-painel .leaflet-overlay-pane path').count(), 2);
+      assert.deepEqual(await parcial(), {checked: false, indeterminate: false});
+      await seletor1.check();
+      assert.equal(await seletor2.isChecked(), true);
+      assert.deepEqual(await parcial(), {checked: false, indeterminate: true}, 'grupo parcialmente marcado');
+      assert.equal(await page.locator('#map-painel .leaflet-overlay-pane path').count(), 3, 'só a demanda marcada aparece');
+      const semGrupo = tree.locator('.layer-group--tipo[data-group-id="projeto"] > .admin-records-list > .layer-group--record .layer-visibility-input--record');
+      await semGrupo.check();
+      assert.deepEqual(await parcial(), {checked: true, indeterminate: false}, 'todas marcadas → grupo marcado');
+      assert.equal(await page.locator('#map-painel .leaflet-overlay-pane path').count(), 4);
+      await semGrupo.uncheck();
+      assert.deepEqual(await parcial(), {checked: false, indeterminate: true});
+      await tipoProjetos.click();
+      assert.deepEqual(await parcial(), {checked: true, indeterminate: false}, 'clicar no parcial marca todas');
+      assert.equal(await page.locator('#map-painel .leaflet-overlay-pane path').count(), 4);
       await page.evaluate(() => {
         const el = document.createElement('div'); el.id = 'teste-sidebar-legada'; document.body.append(el);
         SLTGroupedSidebar.renderGroupedDemandasSidebar({

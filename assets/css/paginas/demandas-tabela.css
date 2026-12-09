@@ -100,3 +100,5 @@
   .demanda-analise-resumo, .demanda-analise-geometria { grid-template-columns: 1fr; }
   .demanda-analise-criterio { grid-template-columns: 1fr; }
 }
+/* Exportar selecionados para XLSX: par de cores de exportação do padrão das tabelas. */
+#bulk-actions .admin-icon-btn-export:not(:disabled) { color: #166534; border-color: #0e4322; }

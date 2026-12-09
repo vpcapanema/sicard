@@ -113,15 +113,40 @@
     });
   }
 
+  /* A caixa do grupo reflete as demandas do grupo: todas marcadas → marcada;
+     nenhuma → desmarcada; algumas → estado parcial (indeterminate, "–"). */
+  function syncGroupVisibilityInput(groupEl) {
+    const input = groupEl?.querySelector(":scope > .layer-group-header-row .layer-visibility-input--group");
+    if (!input) return;
+    const estados = new Map();
+    groupEl.querySelectorAll(".layer-visibility-input--record").forEach((cb) => {
+      estados.set(cb.dataset.recordId, cb.checked);
+    });
+    if (!estados.size) return;
+    const marcados = [...estados.values()].filter(Boolean).length;
+    input.checked = marcados === estados.size;
+    input.indeterminate = marcados > 0 && marcados < estados.size;
+    groupEl.classList.toggle("is-map-hidden", marcados === 0);
+  }
+
   function bindVisibilityControls(container, options) {
     if (!options.visibility) return;
+
+    container.querySelectorAll(".layer-group--tipo").forEach(syncGroupVisibilityInput);
 
     if (options.onGroupVisibilityChange) {
       container.querySelectorAll(".layer-visibility-input--group").forEach((input) => {
         input.addEventListener("click", (ev) => ev.stopPropagation());
         input.addEventListener("change", (ev) => {
           ev.stopPropagation();
-          input.closest(".layer-group--tipo")?.classList.toggle("is-map-hidden", !input.checked);
+          const groupEl = input.closest(".layer-group--tipo");
+          input.indeterminate = false;
+          groupEl?.classList.toggle("is-map-hidden", !input.checked);
+          groupEl?.querySelectorAll(".layer-group--record").forEach((row) => {
+            row.classList.toggle("is-map-hidden", !input.checked);
+            const checkbox = row.querySelector(":scope > .layer-group-header-row .layer-visibility-input--record");
+            if (checkbox) checkbox.checked = input.checked;
+          });
           options.onGroupVisibilityChange(input.dataset.groupId, input.checked);
         });
       });
@@ -139,6 +164,7 @@
             const checkbox = row.querySelector(".layer-visibility-input--record");
             if (checkbox) checkbox.checked = input.checked;
           });
+          syncGroupVisibilityInput(input.closest(".layer-group--tipo"));
         });
       });
     }

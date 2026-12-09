@@ -463,11 +463,17 @@
     }
   }
 
+  /* O grupo não bloqueia as demandas: marcar ou desmarcar o grupo aplica o
+     estado a cada demanda dele, e a caixa do grupo fica parcial quando só
+     algumas estão marcadas (ver SLTGroupedSidebar). */
   function onGroupVisibilityChange(groupId, visible) {
-    layerVisibility.setGroupVisible(groupId, visible);
+    layerVisibility.setGroupVisible(groupId, true);
     entries
       .filter((e) => SLTPainelMapControls.groupIdFromKind(e.kind) === groupId)
-      .forEach((e) => syncEntryVisibility(e.kind, e.id));
+      .forEach((e) => {
+        layerVisibility.setRecordVisible(recordVisibilityKey(e.kind, e.id), visible);
+        syncEntryVisibility(e.kind, e.id);
+      });
     applyMapLayerZOrder();
     renderEntriesList();
   }
