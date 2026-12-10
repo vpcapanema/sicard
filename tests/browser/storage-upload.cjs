@@ -1,7 +1,7 @@
 // Cliente SFTPGo real (leitura/autenticação); uploads interceptados, sem escrita na VM.
 const {chromium}=require('playwright');const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
-const tokenFor=perfil=>execFileSync('/home/codespace/.venvs/sicard-app/bin/python',['-c',`from dotenv import load_dotenv
+const tokenFor=perfil=>execFileSync(process.env.SICARD_PYTHON||require('node:path').join(__dirname,'..','..','.venv','Scripts','python.exe'),['-c',`from dotenv import load_dotenv
 load_dotenv('.env')
 import sys
 from api.services.session_service import SessionUser,create_token

@@ -536,46 +536,12 @@ no container e o reinicia somente se houver alteração, sem modificar dados,
 usuários, configuração ou credenciais. A validação exige que os dois logins
 sirvam o template atualizado e que o CSS servido corresponda ao commit.
 
-## Executar em desenvolvimento no Codespace
+## Executar em desenvolvimento
 
-O Codespace executa o código local; GitHub guarda o código publicado; a VM
+O desenvolvimento é local, no Windows; o GitHub guarda o código publicado; a VM
 executa produção. Desenvolvimento usa o **mesmo banco oficial da produção**.
-Não iniciar o banco de contingência para substituir essa conexão.
-
-1. Preserve o `.env` privado existente. `.env.example` é somente um modelo;
-   não o copie sobre uma configuração funcional.
-2. Confira o Python configurado em `.vscode/settings.json`:
-   `/home/codespace/.venvs/sicard-app/bin/python`. Ele precisa das dependências
-   de `requirements.txt`, com os bindings GDAL compatíveis com a biblioteca
-   nativa. Um interpretador já preparado pode ser indicado por `SICARD_PYTHON`.
-3. Mantenha a ponte Windows → Codespace ativa e confira o túnel do banco,
-   conforme [Banco no Codespace](documentacao/BANCO_CODESPACE.md).
-4. Confira o storage remoto conforme
-   [Storage no Codespace](documentacao/STORAGE_CODESPACE.md).
-5. Na raiz do repositório, execute:
-
-```bash
-bash scripts/start-dev-codespace.sh
-```
-
-O script lê `.env`, inicia/reutiliza o supervisor do túnel, verifica o banco
-com `SELECT 1` e inicia FastAPI em `127.0.0.1:8083`. No VS Code, a tarefa
-**SICARD: Iniciar ambiente de desenvolvimento** executa esse mesmo script.
-Para liberar a porta ocupada e iniciar novamente, use **Terminal → Run Task →
-SICARD: Limpar porta e reiniciar servidor local**, ou execute
-`bash scripts/restart-dev-codespace.sh`. Pelo VS Code Desktop Windows, a tarefa usa a extensão
-SICARD 0.3.0 para verificar e recuperar a ponte SSH antes de executar o script.
-Atualize o VSIX conforme [estas instruções](tools/vscode-sicard-tunnel/README.md).
-O script verifica a ponte e reinicia o túnel do banco se a consulta de conexão falhar;
-a execução direta pelo terminal não inicia processos no Windows. Depois aguarda a conexão com o banco por até 90 segundos
-(ajustável por `SICARD_DB_WAIT_SECONDS`, de 5 a 300). Se a conexão falhar,
-mantém o servidor existente. Após validar o banco, encerra os processos em escuta
-na porta 8083 (ou `SICARD_DEV_PORT`), tenta desligamento gracioso por 10 segundos
-e força a saída se necessário. Depois usa o startup acima. O servidor permanece
-no terminal da tarefa; `Ctrl+C` o encerra. Para repetir uma tarefa que já está
-rodando, use **Tasks: Restart Running Task**.
-Na aba **Ports**, abra a porta **8083**, mantida privada, e navegue para
-`/restrict/geoespacial/extracao-atributos/`.
+Não iniciar o banco de contingência para substituir essa conexão. Preserve o
+`.env` privado existente: `.env.example` é somente um modelo.
 
 - Saúde do processo: `http://127.0.0.1:8083/api/health`.
 - Integrações: `http://127.0.0.1:8083/api/health/ready`.
@@ -584,26 +550,6 @@ Na aba **Ports**, abra a porta **8083**, mantida privada, e navegue para
 `/health` sozinho não comprova acesso ao banco ou às camadas. A leitura de
 uma camada real deve ser verificada separadamente. A extensão de prévia usa
 `sicardPreview.baseUrl`, configurado neste workspace para a porta 8083.
-
-### Ponte e túneis
-
-```text
-Codespace:10022 → ponte mantida pelo Windows → VM:22 (SSH)
-Codespace:15433 → SSH autenticado pela ponte → VM:5433 (PostgreSQL)
-Codespace → HTTPS /sicard/storage-api/ → SFTPGo → montagem FUSE local
-Navegador → porta encaminhada 8083 → FastAPI no Codespace
-```
-
-A extensão `tools/vscode-sicard-tunnel` roda no **VS Code do Windows** e
-mantém a ponte 10022. O supervisor `scripts/start-database-tunnel.sh` roda
-no **Codespace** e mantém 15433. As portas 10022 e 15433 são privadas e não
-devem ser publicadas. O storage usa HTTPS e independe da ponte SSH.
-
-O `postCreateCommand` prepara PowerShell/tmux; o `postStartCommand` chama
-`scripts/start-storage-codespace.sh`. A existência desses comandos no
-repositório não comprova que foram executados na sessão atual. Antes de
-instalar algo, confira interpretadores, executáveis, `/dev/fuse` e montagens.
-Não confunda limitações do ambiente do agente com o estado do Codespace inteiro.
 
 ### Desenvolvimento no Windows
 
@@ -985,8 +931,6 @@ Os testes que processam arquivos sintéticos solicitam explicitamente a fixture
 `storage_sintetico`: ela simula o storage apenas durante cada teste e remove os
 arquivos ao terminar. Não monta nem copia o storage real para o Windows; testes
 da política de armazenamento e de acesso remoto não usam essa simulação.
-O terminal compartilhado é descrito em
-[PowerShell compartilhado](documentacao/TERMINAL_POWERSHELL_COMPARTILHADO.md).
 
 ### Destino das saídas da bancada geoespacial
 
@@ -1417,33 +1361,16 @@ selecione os arquivos do commit. Nunca inclua `.env`, chaves, permissões
 privadas de agentes ou dados/relatórios alterados sem validação de integridade.
 `main` só corresponde à versão publicada depois de confirmar o SHA na VM.
 
-No Codespace, com a ponte Windows ativa e Plink disponível:
-
-```bash
-git add <arquivos-revisados>
-bash scripts/deploy-codespace.sh "descricao da alteracao"
-```
-
-O script exige `main`, commita **somente o índice revisado**, verifica que o
-remoto não está adiante, faz push e usa a ponte para executar
-`.deploy/update_vm.sh main` na VM. Se não houver arquivos no índice, publica
-o commit atual. Alterações fora do índice permanecem locais.
-
-Se a ponte padrão estiver travada, o helper e o deploy aceitam
-`SICARD_SSH_PORT=10023`, após abrir essa ponte pelo Windows. Consulte a seção
-de recuperação em [Banco no Codespace](documentacao/BANCO_CODESPACE.md).
-
-No Windows, o fluxo existente é:
+O deploy é feito pelo Windows:
 
 ```powershell
 .\scripts\deploy-vm.ps1 -Mensagem "descricao da alteracao"
 ```
 
-Esse script Windows usa Plink/PPK locais e inclui todas as alterações pelo
+Esse script usa Plink/PPK locais e inclui todas as alterações pelo
 `git add -A`; só o utilize depois de revisar integralmente a árvore de trabalho.
-Ele não é o comando de inicialização do Codespace.
 
-Ambos convergem em `.deploy/update_vm.sh`: sincronização de `origin/main`,
+O deploy converge em `.deploy/update_vm.sh`: sincronização de `origin/main`,
 build, reinício de `sicard_app`, verificações HTTP e publicação do template/CSS
 dos logins do Storage. Para uma alteração restrita aos logins, no Windows:
 
@@ -1462,7 +1389,7 @@ na VM em 8070, acessível pelo Nginx em `/sicard/`. Volumes persistem uploads,
 configurações e saídas; o storage bruto é montado para leitura.
 
 O fluxo não usa push forçado. Branch alternativa exige autorização explícita
-nos scripts Windows/VM; o script do Codespace aceita somente `main`.
+nos scripts Windows/VM.
 Confira o SHA final e `/api/health/ready`, além da página alterada. Falha
 após o push significa que GitHub e produção podem estar em versões diferentes;
 não anuncie deploy concluído sem verificar a VM.
@@ -1510,11 +1437,11 @@ nem à aprovação dos testes ponta a ponta da bancada.
 
 ## Testes
 
-No Codespace, use o mesmo interpretador do servidor. Para a extração:
+Execute os testes pelo painel **Testing** do VS Code, com o interpretador `.venv`
+(regras em `CLAUDE.md`). Para o teste de navegador da extração:
 
-```bash
-/home/codespace/.venvs/sicard-app/bin/python -m pytest tests/test_compatibilidade_espacial.py tests/test_extracao_estatisticas.py tests/test_extracao_enriquecimento.py tests/test_extracao_contratos.py -q
-SICARD_TEST_URL=http://127.0.0.1:8083 node tests/browser/extracao-atributos.cjs
+```powershell
+$env:SICARD_TEST_URL="http://127.0.0.1:8083"; node tests/browser/extracao-atributos.cjs
 ```
 
 O teste de navegador exige Playwright/Chromium instalados. Ele intercepta as

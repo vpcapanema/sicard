@@ -15,22 +15,6 @@
     }
   },
   "terminal.integrated.defaultProfile.windows": "Windows PowerShell",
-  "terminal.integrated.profiles.linux": {
-    "PowerShell (Codespace)": {
-      "path": "/usr/bin/pwsh",
-      "args": [
-        "-NoLogo"
-      ]
-    },
-    "Host do agente — PowerShell compartilhado": {
-      "path": "/bin/bash",
-      "args": [
-        "${workspaceFolder}/scripts/shared-powershell.sh"
-      ],
-      "overrideName": true
-    }
-  },
-  "terminal.integrated.defaultProfile.linux": "Host do agente — PowerShell compartilhado",
   "sicardPreview.baseUrl": "http://127.0.0.1:8083",
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
   "python.terminal.useEnvFile": true,

@@ -600,17 +600,11 @@ representação por limites e estatísticas com múltiplos lotes. Sem deploy.
 - Durante a execução, a bancada fica inerte para manter estável a composição
   confirmada. Resultados e camadas apenas pendentes não compõem o pedido.
 
-### Servidor local no Codespace
+### Servidor local
 
-Use a tarefa **SICARD: Iniciar ambiente de desenvolvimento**, que no Linux chama
-`bash scripts/start-dev-codespace.sh`. Ela carrega o `.env` privado, ignora as duas
-substituições SLT usadas nos testes, verifica o banco com SELECT 1 e inicia a porta
-8083. Quando o destino é 127.0.0.1:15433, inicia automaticamente o supervisor
-`bash scripts/start-database-tunnel.sh --background`. Ele vive na sessão tmux
-`sicard-db-tunnel` (servidor `sicard`), com lock de instância única, log privado
-em `.deploy/database-tunnel.local.log` e reconexão após 5 segundos se o SSH cair.
-A ponte Windows em 10022 deve continuar ativa; o supervisor não pode iniciá-la
-no computador Windows a partir do Codespace.
+Use a tarefa **SICARD: Iniciar servidor local**, descrita em
+`documentacao/SERVIDOR_LOCAL_WINDOWS.md`. Ela usa o `.venv`, carrega o `.env`
+privado, valida os bancos pelo gateway TLS e inicia a porta 8083.
 
 Não iniciar o servidor de desenvolvimento com `SLT_DATABASE_URL=''`: isso é
 exclusivo dos processos de teste e sobrepõe o valor do `.env`. A inicialização

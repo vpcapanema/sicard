@@ -31,12 +31,18 @@ IGNORED_ROOTS = {
     Path("auditoria"),  # Evidências e ambientes descartáveis fora do Git.
     Path("outputs/inventario-saidas-20261008"),
     Path("outputs/migracao-demandas"),
+    # Artefatos locais da apresentação D14 (ignorados pelo Git), com Node e
+    # exportações que gravam caminhos da máquina que os gerou.
+    Path("outputs/d14-indicadores"),
 }
 # Arquivos em que o caminho absoluto e o proprio conteudo, e nao um vazamento:
 # o script que fala com a VM, a doc que a descreve e registros/artefatos que
 # gravaram o diretorio da maquina que os gerou. Nenhum e codigo de aplicacao.
 INTENTIONAL_FIXTURES = {
     Path("AGENTS.md"),  # Orientação local de acesso; não é caminho de runtime.
+    Path("CLAUDE.md"),  # Mesma orientação de acesso local do AGENTS.md.
+    # Cita o arquivo de referência visual de outro projeto, na máquina de quem edita.
+    Path("docs/prompt-inicial-implantacao-tabelas.md"),
     # Captura versionada de assets para reproducao visual da auditoria.
     Path("outputs/fluxo-integrado-assets.json"),
     Path("tests/test_path_policy.py"),
@@ -60,14 +66,10 @@ INTENTIONAL_FIXTURES = {
     Path(".claude/settings.local.json"),
     # Documentos que descrevem a VM e o contêiner: o caminho absoluto é o
     # assunto do texto, como no README.md.
-    Path("CONTINUAR_SICARD.md"),
     Path("documentacao/geoespacial/AUDITORIA_EXTRACAO_ATRIBUTOS.md"),
-    # Ferramentas que rodam só no Windows de quem edita: a extensão de editor
-    # usa os diretórios padrão do sistema como reserva quando falta a variável
-    # de ambiente, e o script registra a VM no Explorador Remoto com o caminho
-    # da chave privada daquela máquina como valor padrão. Fazem o mesmo papel do
-    # deploy-vm.ps1, listado acima.
-    Path("tools/vscode-sicard-tunnel/extension.js"),
+    # Ferramenta que roda só no Windows de quem edita: registra a VM no
+    # Explorador Remoto com o caminho da chave privada daquela máquina como
+    # valor padrão. Faz o mesmo papel do deploy-vm.ps1, listado acima.
     Path("scripts/configure-vm-remote-explorer.ps1"),
     # O fallback aponta para a instalação padrão do Node em Windows quando a
     # variável ProgramFiles não está definida; esse caminho de sistema é intencional.
@@ -108,7 +110,12 @@ class TestNoAbsolutePaths(unittest.TestCase):
                 or any(part in IGNORED_PARTS for part in file_path.parts)
             ):
                 continue
-            if not file_path.is_file():
+            try:
+                if not file_path.is_file():
+                    continue
+            except OSError:
+                # Link simbólico Linux em pasta ignorada pelo Git (ex.: Node
+                # baixado em outputs/): o Windows não consegue nem consultá-lo.
                 continue
             relative = Path(*file_path.parts[1:]) if file_path.parts[:1] == (".",) else file_path
             if relative in INTENTIONAL_FIXTURES:

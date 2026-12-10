@@ -1,7 +1,7 @@
 // Canal SSE real (worker + fixture FastAPI) alimentando o ProcessFeedback do SIGMA, sem polling.
 const {chromium}=require('playwright'),{spawn}=require('node:child_process'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
- const server=spawn(process.env.SICARD_TEST_PYTHON||'/home/codespace/.venvs/sicard-app/bin/python',[path.join(__dirname,'progresso-eventos-server.py')]);let browser;
+ const server=spawn(process.env.SICARD_TEST_PYTHON||require('node:path').join(__dirname,'..','..','.venv','Scripts','python.exe'),[path.join(__dirname,'progresso-eventos-server.py')]);let browser;
  try{
   const port=await new Promise((resolve,reject)=>{server.stdout.once('data',d=>resolve(String(d).trim()));server.once('exit',code=>reject(new Error(`Fixture encerrou: ${code}`)));server.stderr.on('data',d=>process.stderr.write(d));});
   browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));

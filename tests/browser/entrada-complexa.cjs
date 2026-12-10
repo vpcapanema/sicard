@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const {execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
-const fixture=JSON.parse(execFileSync(process.env.SICARD_PYTHON||'/home/codespace/.venvs/sicard-app/bin/python',['-c',`
+const fixture=JSON.parse(execFileSync(process.env.SICARD_PYTHON||require('node:path').join(__dirname,'..','..','.venv','Scripts','python.exe'),['-c',`
 import json,base64,tempfile
 from pathlib import Path
 import numpy as np,geopandas as gpd

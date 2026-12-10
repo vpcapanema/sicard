@@ -20,12 +20,12 @@ Filtro e seleção têm escopo explícito. Não confundir filtrar visualmente co
 
 ## Testes isolados
 
-O `.env` deste Codespace pode apontar para o banco de produção. Nunca executar testes que escrevam nesse banco ou em arquivos reais do usuário. Nos testes Python isole `SLT_DATABASE_URL='' SLT_USE_SIGMA_POSTGRES=false`, substitua acesso a banco/storage por fixtures e use diretórios temporários. Testes browser devem servir a UI real com rotas de API interceptadas ou servidor isolado. Mocks verificam contrato da UI; fixtures de backend verificam efeito real.
+O `.env` local pode apontar para o banco de produção. Nunca executar testes que escrevam nesse banco ou em arquivos reais do usuário. Nos testes Python isole `SLT_DATABASE_URL='' SLT_USE_SIGMA_POSTGRES=false`, substitua acesso a banco/storage por fixtures e use diretórios temporários. Testes browser devem servir a UI real com rotas de API interceptadas ou servidor isolado. Mocks verificam contrato da UI; fixtures de backend verificam efeito real.
 
 Exemplos locais (verifique disponibilidade dos executáveis):
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 SLT_DATABASE_URL='' SLT_USE_SIGMA_POSTGRES=false /home/codespace/.venvs/sicard-app/bin/python -m pytest tests/test_bancada_operacoes_isoladas.py tests/test_bancada_arquivos.py tests/test_edicao_storage.py -q -p no:cacheprovider
+PYTHONDONTWRITEBYTECODE=1 SLT_DATABASE_URL='' SLT_USE_SIGMA_POSTGRES=false .venv/Scripts/python.exe -m pytest tests/test_bancada_operacoes_isoladas.py tests/test_bancada_arquivos.py tests/test_edicao_storage.py -q -p no:cacheprovider
 NODE_PATH=/tmp/sicard-browser-tests/node_modules node tests/browser/bancada-controles.cjs
 ```
 

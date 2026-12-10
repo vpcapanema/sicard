@@ -19,9 +19,8 @@ ambientes cloud, ou o login falhar, informar o bloqueio sem expor credenciais.
 
 ## Deploy: caminho único
 
-Publicar em produção usa o script correspondente ao ambiente. No Codespace,
-revise e prepare o índice e execute `bash scripts/deploy-codespace.sh "descricao"`.
-No Windows:
+O desenvolvimento é local, no Windows; o GitHub guarda o código e a VM roda
+produção. Publicar em produção usa sempre o script do Windows:
 
 ```powershell
 .\scripts\deploy-vm.ps1 -Mensagem "descricao da alteracao"
