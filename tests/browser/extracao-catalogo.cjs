@@ -19,7 +19,7 @@ const assert=require('node:assert/strict');
    }
    return route.fulfill({json:[]});
   });
-  await page.goto(`${process.env.SICARD_TEST_URL||'http://127.0.0.1:8083'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
+  await page.goto(`${process.env.SICARD_TEST_URL||'http://127.0.0.1:8730'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('#ea-refresh')?.disabled);
   for(const id of ['ea-input-upload','ea-input-browse','ea-operation','ea-nome-saida','ea-category-select']){
    assert.equal(await page.locator('#'+id).isEnabled(),true,`${id} disponível durante consulta`);

@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as d:
    if(path.endsWith('/entrada-local'))return r.fulfill({json:fixture.previa});
    return r.fulfill({json:[]});
   });
-  await page.goto(`${process.env.SICARD_TEST_URL||'http://127.0.0.1:8083'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
+  await page.goto(`${process.env.SICARD_TEST_URL||'http://127.0.0.1:8730'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('#ea-catalog-status').hidden);
   await page.evaluate(()=>{
    const map=L.map,geo=L.geoJSON;

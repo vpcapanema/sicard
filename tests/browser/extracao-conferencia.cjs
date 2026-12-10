@@ -22,7 +22,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   return send([]);
  });
  await p.addInitScript(()=>{Object.defineProperty(window,'__previewMap',{writable:true,value:null});const timer=setInterval(()=>{if(window.L&&!window.L.__capture){window.L.__capture=true;const fn=window.L.map;window.L.map=function(...args){const m=fn.apply(this,args);if(args[0]?.id==='ea-input-preview-map')window.__previewMap=m;return m;};clearInterval(timer);}},1);});
- await p.goto('http://127.0.0.1:8083/restrict/geoespacial/extracao-atributos/',{waitUntil:'domcontentloaded'});
+ await p.goto('http://127.0.0.1:8730/restrict/geoespacial/extracao-atributos/',{waitUntil:'domcontentloaded'});
  await p.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('iframe').contentWindow.gpApp?.state.map?.isStyleLoaded());
  const bancada=()=>p.evaluate(()=>document.querySelector('iframe').contentWindow.gpApp.state.layers.map(l=>l.id));
  async function escolher(botao,id){await p.locator(botao).click();const d=p.locator('dialog.ea-storage-dialog');await d.getByRole('button',{name:'Camadas cadastradas no banco',exact:true}).click();await d.locator(`[data-file="${id}"]`).click();await d.locator('.ea-storage-confirm-button').click();await d.waitFor({state:'detached'});}

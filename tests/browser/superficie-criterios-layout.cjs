@@ -45,7 +45,7 @@ const assert = require('node:assert/strict');
       if (path.endsWith(surface.id)) return route.fulfill({json:surface});
       return route.fulfill({json:[]});
     });
-    await page.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-superficies-favorabilidade/');
+    await page.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-superficies-favorabilidade/');
     await page.waitForFunction(()=>document.querySelector('#sc-variable').options.length===2 &&
       !document.querySelector('#sc-app').hasAttribute('aria-busy'));
     assert(await page.locator('#sc-load').isDisabled());

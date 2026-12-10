@@ -20,7 +20,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    if(path.endsWith('/preview'))return route.fulfill({json:{rows:[],fields:[],glossario:[]}});
    return route.fulfill({json:[]});
   });
-  await page.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-camadas-territoriais/');
+  await page.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-camadas-territoriais/');
   const q=key=>page.locator(`[data-mlb="${key}"]`);
   const values=key=>q(key).locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
   await q('attributes').getByText('original',{exact:true}).waitFor();

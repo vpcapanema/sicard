@@ -56,7 +56,7 @@ const assert = require('node:assert/strict');
         total: result.length, total_tabela: rows.length, paginas: Math.max(1, Math.ceil(result.length / 15)), dominio: true,
       }});
     });
-    await page.goto('http://127.0.0.1:8083/restrict/admin/?menu=__dominios__&esquema=dominios&tabela=teste');
+    await page.goto('http://127.0.0.1:8730/restrict/admin/?menu=__dominios__&esquema=dominios&tabela=teste');
     const input = page.locator('input.admin-filter-val'), inverter = page.locator('button.admin-filter-inv');
     const celulas = () => page.locator('.admin-data-table tbody tr td:nth-child(3)');
     const buscar = async texto => {

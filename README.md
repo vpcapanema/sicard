@@ -543,13 +543,13 @@ executa produção. Desenvolvimento usa o **mesmo banco oficial da produção**.
 Não iniciar o banco de contingência para substituir essa conexão. Preserve o
 `.env` privado existente: `.env.example` é somente um modelo.
 
-- Saúde do processo: `http://127.0.0.1:8083/api/health`.
-- Integrações: `http://127.0.0.1:8083/api/health/ready`.
-- Contratos: `http://127.0.0.1:8083/docs`.
+- Saúde do processo: `http://127.0.0.1:8730/api/health`.
+- Integrações: `http://127.0.0.1:8730/api/health/ready`.
+- Contratos: `http://127.0.0.1:8730/docs`.
 
 `/health` sozinho não comprova acesso ao banco ou às camadas. A leitura de
 uma camada real deve ser verificada separadamente. A extensão de prévia usa
-`sicardPreview.baseUrl`, configurado neste workspace para a porta 8083.
+`sicardPreview.baseUrl`, configurado neste workspace para a porta 8730.
 
 ### Desenvolvimento no Windows
 
@@ -1441,14 +1441,14 @@ Execute os testes pelo painel **Testing** do VS Code, com o interpretador `.venv
 (regras em `CLAUDE.md`). Para o teste de navegador da extração:
 
 ```powershell
-$env:SICARD_TEST_URL="http://127.0.0.1:8083"; node tests/browser/extracao-atributos.cjs
+$env:SICARD_TEST_URL="http://127.0.0.1:8730"; node tests/browser/extracao-atributos.cjs
 ```
 
 O teste de navegador exige Playwright/Chromium instalados. Ele intercepta as
 APIs para não persistir resultados. Alguns testes de configurações consultam
 o catálogo oficial e gravam somente em diretórios temporários. Outros testes
 da suíte geral escrevem no banco: revise-os antes de apontar ao banco compartilhado.
-Os testes `previa-bancada.cjs` e `lista-bases-preparacao.cjs` usam a porta 8083.
+Os testes `previa-bancada.cjs` e `lista-bases-preparacao.cjs` usam a porta 8730.
 
 No Windows:
 

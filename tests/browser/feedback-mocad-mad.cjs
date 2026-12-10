@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const browser = await chromium.launch({channel: 'msedge', headless: true});
-  const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+  const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
   try {
     const context = await browser.newContext({viewport: {width: 1440, height: 1000}});
     const errors = [], dialogs = [], writes = [];

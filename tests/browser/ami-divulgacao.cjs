@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {chromium} = require('playwright');
 
-const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
 const link = `${base}/public/analise-multicriterio/participar/rodada-publica/`;
 const padrao = {alias_remetente: 'SICARD-PLI', assunto: 'Convite para colaboração no SICARD',
   texto: `Olá, colaborador(a)!\n\n${link}\n\nAgradecemos sua contribuição.`};

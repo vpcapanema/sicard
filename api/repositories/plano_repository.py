@@ -39,6 +39,22 @@ _SELECT_BASE = """
         p.prazo_referencia_meses,
         p.base_estimativa_prazo,
         p.status,
+        p.ativo,
+        p.abrangencia,
+        plg.codigo AS plano_geral_codigo,
+        plg.nome AS plano_geral_nome,
+        COALESCE(
+            (
+                SELECT jsonb_agg(jsonb_build_object(
+                           'instituicao_id', r.sigma_instituicao_id::text,
+                           'instituicao_label', r.instituicao_nome,
+                           'instituicao_cnpj', r.instituicao_cnpj)
+                       ORDER BY r.ordem, r.instituicao_nome)
+                FROM demandas.plano_instituicao_responsavel r
+                WHERE r.plano_id = p.id
+            ),
+            '[]'::jsonb
+        ) AS responsaveis,
         p.aprovado_em,
         p.aprovado_por,
         p.reprovado_em,
@@ -58,6 +74,7 @@ _SELECT_BASE = """
             ARRAY[]::text[]
         ) AS unidades_espaciais
     FROM demandas.plano p
+    LEFT JOIN demandas.plano plg ON plg.id = p.plano_geral_id
 """
 
 _INSERT_SQL = """
@@ -69,7 +86,7 @@ _INSERT_SQL = """
         representante_instituicao_id, sigma_pessoa_id, representante_nome, representante_email, representante_telefone,
         vigencia_inicio, vigencia_fim,
         valor_global, dados_origem, atributos_cadastrais, maturidade, prazo_referencia_meses, base_estimativa_prazo,
-        status, criado_por, atualizado_por
+        status, criado_por, atualizado_por, abrangencia, plano_geral_id
     ) VALUES (
         %(codigo)s, %(diretoria_id)s, %(nome)s, %(descricao)s, %(origem_sei_processo)s,
         %(objetivo_estrategico)s, %(responsavel)s,
@@ -78,9 +95,16 @@ _INSERT_SQL = """
         %(representante_instituicao_id)s, %(sigma_pessoa_id)s, %(representante_nome)s, %(representante_email)s, %(representante_telefone)s,
         %(vigencia_inicio)s, %(vigencia_fim)s,
         %(valor_global)s, %(dados_origem)s, %(atributos_cadastrais)s, %(maturidade)s, %(prazo_referencia_meses)s, %(base_estimativa_prazo)s,
-        %(status)s, %(criado_por)s, %(atualizado_por)s
+        %(status)s, %(criado_por)s, %(atualizado_por)s, %(abrangencia)s, %(plano_geral_id)s
     )
     RETURNING id
+"""
+
+_INSERT_RESPONSAVEL_SQL = """
+    INSERT INTO demandas.plano_instituicao_responsavel
+        (plano_id, sigma_instituicao_id, instituicao_nome, instituicao_cnpj, ordem)
+    VALUES (%s, %s, %s, %s, %s)
+    ON CONFLICT DO NOTHING
 """
 
 _INSERT_UE_SQL = """
@@ -112,11 +136,40 @@ _SET_GEOMETRIA_DESENHO_SQL = """
 """
 
 
+def salvar_responsaveis(conn, plano_id: Any, responsaveis: list[dict[str, Any]] | None) -> None:
+    """Substitui as instituições responsáveis do plano (ordem da lista)."""
+    if responsaveis is None:
+        return
+    conn.execute("DELETE FROM demandas.plano_instituicao_responsavel WHERE plano_id = %s", (plano_id,))
+    for ordem, r in enumerate(responsaveis):
+        conn.execute(_INSERT_RESPONSAVEL_SQL, (plano_id, r["instituicao_id"], r.get("instituicao_label") or "",
+                                               r.get("instituicao_cnpj") or "", ordem))
+
+
+def substituir_responsaveis(codigo: str, responsaveis: list[dict[str, Any]]) -> None:
+    with get_connection() as conn:
+        row = conn.execute("SELECT id FROM demandas.plano WHERE codigo = %s", (codigo,)).fetchone()
+        if row:
+            salvar_responsaveis(conn, row["id"], responsaveis)
+        commit_unless_atomic(conn)
+
+
+def plano_geral_id(codigo: str) -> Any | None:
+    """UUID de um plano multisetorial ativo, para ser plano geral de um setorial."""
+    with get_connection() as conn:
+        row = conn.execute(
+            "SELECT id FROM demandas.plano WHERE codigo = %s AND ativo AND abrangencia = 'multisetorial'",
+            (codigo,),
+        ).fetchone()
+    return row["id"] if row else None
+
+
 def insert(
     row: dict[str, Any],
     unidades: list[str] | None = None,
     geometria_geojson: str | None = None,
     arquivo_geometria: dict[str, Any] | None = None,
+    responsaveis: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Insere um plano, seus vínculos de abrangência espacial e a geometria materializada.
 
@@ -128,6 +181,8 @@ def insert(
         "maturidade": None,
         "prazo_referencia_meses": None,
         "base_estimativa_prazo": None,
+        "abrangencia": "multisetorial",
+        "plano_geral_id": None,
         **row,
         "dados_origem": Jsonb(row["dados_origem"]) if row.get("dados_origem") is not None else None,
         "atributos_cadastrais": Jsonb(row.get("atributos_cadastrais") or {}),
@@ -138,6 +193,7 @@ def insert(
         if not inserted:
             raise RuntimeError("Insert de plano não retornou id.")
         new_id = inserted["id"]
+        salvar_responsaveis(conn, new_id, responsaveis)
         for ue in unidades or []:
             conn.execute(_INSERT_UE_SQL, (new_id, ue))
         if geometria_geojson:
@@ -284,6 +340,12 @@ def delete_by_codigo(codigo: str) -> bool:
     with get_connection() as conn:
         conn.execute(
             "DELETE FROM demandas.indicadores WHERE plano_id = (SELECT id FROM demandas.plano WHERE codigo = %s)",
+            (codigo,),
+        )
+        # O «Outros programas» do plano é do sistema e sai junto com ele.
+        conn.execute(
+            """DELETE FROM demandas.programa
+               WHERE sentinela AND plano_id = (SELECT id FROM demandas.plano WHERE codigo = %s)""",
             (codigo,),
         )
         cur = conn.execute("DELETE FROM demandas.plano WHERE codigo = %s RETURNING id", (codigo,))

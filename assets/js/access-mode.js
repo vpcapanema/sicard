@@ -12,7 +12,7 @@
       analyzeDemand:['mocad.analisar'], manage:[module === 'mad' ? 'mad.operar' : 'mocad.reverter_status_inline'],
       administer:['administracao.configurar','administracao.manter'], viewAdmin:['area_restrita.visualizar','administracao.configurar','administracao.manter'],
       editDemand:['mocad.analisar'], revertStatus:['mocad.reverter_status_inline'],
-      editDemandTable:['mocad.analisar','mocad.reverter_status_inline'], deleteDemand:['mocad.excluir'],
+      editDemandTable:['mocad.analisar','mocad.reverter_status_inline'], deleteDemand:['mocad.excluir'], reorganizeHierarchy:['mocad.reorganizar_hierarquia'],
       createDemand:['mocad.cadastrar_demanda'], completeRequest:['solicitacao.cumprir'],
       read:['area_restrita.visualizar', 'mocad.visualizar', 'mad.visualizar','operador.visualizar','ferramentas.visualizar']
     };

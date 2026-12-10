@@ -48,11 +48,15 @@ def test_central_julgamentos_cabecalhos_e_indices_coerentes() -> None:
         assert len(ids) == len(set(ids))
         analysis = html.split('id="ami-analysis-workspace"', 1)[1].split('id="ami-create-section"', 1)[0]
         indices = re.findall(r'class="ahp-subsection-num">([^<]+)</span>', analysis)
-        expected = [str(n) for n in range(1, 8)] if mode != "formulario" else [f"2.{n}" for n in range(1, 8)]
+        # Espaço analítico v2 (commit 6afcc1a9): seis etapas visíveis, seguidas dos
+        # painéis ocultos de pesos globais, que retomam a numeração 5 e 6.
+        numeros = [1, 2, 3, 4, 5, 6, 5, 6]
+        expected = [str(n) for n in numeros] if mode != "formulario" else [f"2.{n}" for n in numeros]
         assert indices == expected
         if mode != "formulario":
             simulation = html.split('id="ami-pairwise-panel"', 1)[1]
-            assert re.findall(r'class="ahp-subsection-num">([^<]+)</span>', simulation) == ["2", "3", "3"]
+            # A escala de Saaty (1) passou a abrir o painel de simulação.
+            assert re.findall(r'class="ahp-subsection-num">([^<]+)</span>', simulation) == ["1", "2", "3", "3"]
         registration = html.split('class="ami-registration-grid"', 1)[1].split('id="ami-environment-actions"', 1)[0]
         assert re.findall(r'class="ahp-subsection-num">([^<]+)</span>', registration) == ["1", "2", "3", "3", "4", "5"]
 
@@ -79,7 +83,9 @@ def test_formulario_pareado_secoes_guia_e_indicadores() -> None:
         assert '>3.1</span><span>Entenda a escala antes de comparar' in html
         assert html.index('id="collab-guia-titulo"') < html.index('id="collab-pairwise-title"')
         section = html.split('aria-labelledby="collab-pairwise-title"', 1)[1]
-        assert re.search(r'<div class="info-card-content">\s*<p class="collab-pairwise-intro">', section)
+        # Introdução curta adotada no commit 82bc2d6a; as legendas das abas mantêm collab-pairwise-intro.
+        assert re.search(r'<div class="info-card-content">\s*<p class="ami-section-intro">', section)
+        assert 'id="collab-form-legend" class="collab-pairwise-intro"' in section
         assert 'id="collab-rc-sticky" class="ahp-metric-card"><span id="collab-reciprocal-hint" class="ahp-metric-card__sub"' in section
         assert 'class="ahp-collab-reciprocal-hint' not in section
         assert section.index('id="liveMetrics"') < section.index('class="collab-pairs-quadrant"')
@@ -87,10 +93,11 @@ def test_formulario_pareado_secoes_guia_e_indicadores() -> None:
         assert 'class="collab-rc-sidebar" tabindex="0"' in section
         assert 'class="collab-rc-resize"' in section
         assert 'Limites de 50% a 200%' in section
-        assert '<strong>critério 1 é a referência</strong>' in html
-        assert '1 significa igual importância' in html
-        assert '2, 4, 6 e 8 não estão disponíveis na barra' in html
-        assert 'aplicado automaticamente como recíproco' in html
+        # Guia reescrito no commit 82bc2d6a: a barra expõe só os valores ímpares
+        # da escala de Saaty e o recíproco continua automático.
+        assert '<strong>1</strong> significa igual importância' in html
+        assert re.findall(r'class="collab-guia-valor">([^<]+)</span>', html) == ["1", "3", "5", "7", "9"]
+        assert 'O SICARD registra automaticamente <strong>1/5</strong> no sentido inverso' in html
         ids = re.findall(r'\bid="([^"]+)"', html)
         assert len(ids) == len(set(ids))
 
@@ -127,8 +134,9 @@ def test_no_legacy_html_remains_outside_template_directory() -> None:
         and "tmp" not in path.parts
         and "artifacts" not in path.parts
         and "auditoria" not in path.parts
-        and Path("outputs/inventario-saidas-20261008") not in path.parents
-        and Path("outputs/migracao-demandas") not in path.parents
+        # outputs/ guarda produtos gerados (relatórios, apresentações, catálogos);
+        # nenhuma montagem estática de api/server.py serve essa pasta.
+        and path.parts[0] != "outputs"
         # plugins/ é sub-projeto de front-end próprio (build do vite) e captura
         # de páginas de fonte de dados; nada ali é página servida pela aplicação.
         and "plugins" not in path.parts
@@ -163,8 +171,11 @@ def test_deprecated_ahp_templates_and_exclusive_scripts_are_archived() -> None:
     assert not runtime_pages.exists()
     assert len(list(archived_pages.glob("*.html"))) == 10
     assert len(list(archived_scripts.glob("ahp-*.js"))) == 12
+    # Os três últimos pertencem ao fluxo público atual (inscrição, fila de
+    # espera e código de retomada, commits e93344b8, f7a908db e b506ddc7).
     assert {p.name for p in runtime_scripts.glob("ahp-*.js")} == {
-        "ahp-formulario-layout.js", "ahp-comparacao-abas.js"
+        "ahp-formulario-layout.js", "ahp-comparacao-abas.js",
+        "ahp-inscricao.js", "ahp-fila.js", "ahp-codigo-retomada.js",
     }
 
 
@@ -284,6 +295,7 @@ def test_restricted_home_groups_operator_and_territorial_actions() -> None:
     assert re.findall(r'class="platform-tile__label">([^<]+)</span>', ahp) == [
         "Gestão de julgamentos AHP",
         "Gestão de Respostas",
+        "Central de lembretes",
     ]
     assert "?modo=formulario" not in mad
     assert mad.index("Central de Julgamentos AHP") < mad.index("Hierarquização de Demandas")
@@ -332,7 +344,8 @@ def test_restricted_demands_table_exposes_audit_names_and_timestamps() -> None:
         "Reprovado por",
         "Reprovação",
     ):
-        assert response.text.count(f'<th scope="col">{label}</th>') == 3
+        # planos gerais, planos setoriais, programas e projetos
+        assert len(re.findall(rf'<th scope="col"[^>]*>{label}</th>', response.text)) == 4
 
     script = Path("admin/demandas.js").read_text(encoding="utf-8")
     assert "d.criadoPorNome" in script

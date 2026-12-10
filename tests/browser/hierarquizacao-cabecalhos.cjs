@@ -16,7 +16,7 @@ const assert = require('node:assert/strict');
       await page.setViewportSize({width, height: 1000});
       for (const path of ['agrupamento-demandas', 'hierarquizacao/fase-1',
         'hierarquizacao/fase-2', 'hierarquizacao/fase-3']) {
-        await page.goto(`http://127.0.0.1:8083/restrict/${path}/`);
+        await page.goto(`http://127.0.0.1:8730/restrict/${path}/`);
         if (path === 'agrupamento-demandas') await page.locator('#agrupamento-new').click();
         const headers = await page.locator(selectors).evaluateAll(elements => elements
           .filter(el => el.getBoundingClientRect().height > 0)

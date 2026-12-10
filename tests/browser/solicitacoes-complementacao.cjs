@@ -20,7 +20,7 @@ const assert = require('node:assert/strict');
    else if(p.includes('/instituicoes')||p.includes('/pessoas')) body={data:[]};
    await route.fulfill({json:body});
   });
-  await page.goto('http://127.0.0.1:8083/restrict/demanda/?tipo=projeto&id=D');
+  await page.goto('http://127.0.0.1:8730/restrict/demanda/?tipo=projeto&id=D');
   await page.locator('#solicitacao-tipo').waitFor();
   for(const tipo of ['dados_cadastrais','geometria','dados_cadastrais,geometria','atributos_objeto']) {
    await page.locator('#solicitacao-tipo').selectOption(tipo);

@@ -80,7 +80,7 @@ def login(base: str, conta: dict[str, str]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--base", default="http://127.0.0.1:8083", help="URL do servidor SICARD")
+    parser.add_argument("--base", default="http://127.0.0.1:8730", help="URL do servidor SICARD")
     parser.add_argument("--perfil", default=None, help="Tipo da conta (ADMIN, GESTOR, ANALISTA...)")
     args = parser.parse_args()
     try:

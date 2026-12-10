@@ -233,7 +233,7 @@ const assert = require('node:assert/strict');
       if (path.endsWith('.pbf')) return route.fulfill({status:204});
       return send([]);
     });
-    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
     if (process.env.SICARD_BROWSER_SESSION) {
       await page.context().addCookies([{name:'slt_session',value:process.env.SICARD_BROWSER_SESSION,url:base}]);
     }

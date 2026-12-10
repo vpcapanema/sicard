@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 
-const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
 const token = 'rodada-inscricao-teste';
 const inscricao = '/public/analise-multicriterio/participar/' + token + '/';
 const formulario = inscricao + 'formulario/';

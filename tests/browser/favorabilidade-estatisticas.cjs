@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
     channel:process.env.SICARD_TEST_BROWSER || (process.platform === 'win32' ? 'msedge' : undefined)});
   try {
     const page = await browser.newPage();
-    await page.goto(`${process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083'}/public/`,{waitUntil:'domcontentloaded'});
+    await page.goto(`${process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730'}/public/`,{waitUntil:'domcontentloaded'});
     const resultado = await page.evaluate(async () => {
       const {calcularMedida,renderizarAgregados} = await import('/restrict/hierarquizacao/js/favorabilidade-estatisticas.js?v=20261021-formatacao');
       const {indiceTexto,classeTexto,compararIndices} = await import('/restrict/hierarquizacao/js/favorabilidade-indices.js?v=20261021-formatacao');

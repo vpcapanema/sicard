@@ -1,7 +1,7 @@
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 
-const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
 const criteria = ['Custo', 'Acesso', 'Prazo', 'Equidade', 'Risco'];
 const groups = {Financeira: [0, 2], Social: [1, 3], Ambiental: [4]};
 const matrix = grouped => criteria.map((_, i) => criteria.map((_, j) => i === j || !grouped ? 1 : null));

@@ -6,7 +6,7 @@ const os = require('node:os');
 
 (async () => {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
-  const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8083';
+  const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
   const artifacts = path.join(os.tmpdir(), 'sicard-visao-geral-revisada');
   fs.mkdirSync(artifacts, { recursive: true });
   try {

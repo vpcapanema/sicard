@@ -12,7 +12,7 @@ const fs = require('node:fs');
       if (!match) throw new Error('Credencial local indisponível.');
       return match[1].trim();
     };
-    await page.goto('http://127.0.0.1:8083/public/login/?next=%2Frestrict%2Fanalise-multicriterio%2Fcentral-julgamentos');
+    await page.goto('http://127.0.0.1:8730/public/login/?next=%2Frestrict%2Fanalise-multicriterio%2Fcentral-julgamentos');
     await page.locator('[name=login]').fill(credential('Username'));
     await page.locator('[name=senha]').fill(credential('Senha inicial'));
     await page.getByRole('button',{name:'Entrar',exact:true}).click();
@@ -62,7 +62,7 @@ const fs = require('node:fs');
       if(path==='/api/ahp/comparacao-colaborativa/ambientes') return route.fulfill({json:[round]});
       return route.fulfill({json:[]});
     });
-    const navigation=await page.goto('http://127.0.0.1:8083/restrict/analise-multicriterio/central-julgamentos');
+    const navigation=await page.goto('http://127.0.0.1:8730/restrict/analise-multicriterio/central-julgamentos');
     assert.equal(navigation.status(),200,'A página deve carregar antes de validar os controles.');
     assert.equal(new URL(page.url()).pathname,'/restrict/analise-multicriterio/central-julgamentos','A sessão deve continuar válida.');
     try {

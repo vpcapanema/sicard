@@ -67,7 +67,8 @@ def test_criacao_de_julgamento_fase2_rejeitada_sem_gravar(monkeypatch, superfici
         superficie_id=SID, hierarquizacao_id=HID,
         matriz_premissas_criterios=[{"criterio": "Injetado"}],
         convites=[{"email": "p@example.com"}], valido_ate=datetime(2035, 1, 1, tzinfo=timezone.utc))
-    with pytest.raises(DemandaValidationError, match="exclusivos.*Fase 3"):
+    # Mensagem atual (commit 4b1854b1): superfícies não criam julgamento por esta via.
+    with pytest.raises(DemandaValidationError, match="Superfícies são configuradas separadamente"):
         service.criar_ambiente(payload)
     assert captured == {}
     close.assert_not_called()
@@ -245,12 +246,12 @@ function showCreateSection() { opened++; applySurfaceContext(); }
 """
     checks = r"""
 (async function () {
-  await assert.rejects(loadRequestedSurface(),/exclusivos da Fase 3/);
+  await assert.rejects(loadRequestedSurface(),/Superf\u00edcies s\u00e3o configuradas separadamente/);
   assert.equal(opened,0);
   assert.equal(activeSurfaceId,null);
   assert.deepEqual(calls,[]);
 })().catch(e => {console.error(e);process.exitCode=1});
 """
     result = subprocess.run(["node", "-"], input=harness + functions + checks,
-                            text=True, capture_output=True, check=False)
+                            text=True, encoding="utf-8", capture_output=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr

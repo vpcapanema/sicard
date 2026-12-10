@@ -20,7 +20,9 @@ def test_cards_mocad_mad_carregam_feedback_compartilhado():
         )
         assert section is not None
         links.extend(re.findall(r'class="platform-tile[^"]*" href="([^"]+)"', section.group()))
-    assert len(links) == 13
+    # 14 cards: inclui a Central de lembretes AHP (commit fd412f65).
+    assert len(links) == 14
+    assert "/restrict/analise-multicriterio/central-lembretes" in links
     for link in links:
         response = client.get(link)
         assert response.status_code == 200, link

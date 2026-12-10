@@ -22,7 +22,7 @@
         "panel": "dedicated",
         "clear": true
       },
-      "detail": "Valida os bancos oficiais pelo gateway TLS, inicia http://127.0.0.1:8083 com auto-reload (alteracoes em api/ reiniciam o servidor) e abre a pagina inicial somente no Mozilla Firefox, em nova aba do perfil atual do navegador, tanto ao iniciar quanto ao reutilizar uma instancia ja ativa."
+      "detail": "Valida os bancos oficiais pelo gateway TLS, inicia http://127.0.0.1:8730 com auto-reload (alteracoes em api/ reiniciam o servidor) e abre a pagina inicial somente no Mozilla Firefox, em nova aba do perfil atual do navegador, tanto ao iniciar quanto ao reutilizar uma instancia ja ativa."
     },
     {
       "label": "SICARD: Verificar servidor local",

@@ -364,36 +364,38 @@
     row?.classList.toggle("is-map-hidden", !visible || !layerVisibility.isGroupVisible(groupId));
   }
 
+  /* Árvore única: cada projeto dentro do seu programa (ou do plano, quando
+     não tem programa), cada programa dentro do seu plano e cada plano
+     setorial dentro do seu plano geral. */
   function renderSidebar() {
-    SLTGroupedSidebar.renderGroupedDemandasSidebar({
+    const G = SLTGroupedSidebar;
+    const ordem = { plano: 0, programa: 1, projeto: 2 };
+    const records = filteredItems().sort((a, b) =>
+      ordem[a.tipo] - ordem[b.tipo] || String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR"));
+    const programasPorUuid = new Map(
+      items.filter((d) => d.tipo === "programa" && d.programa_id).map((d) => [String(d.programa_id), d.id])
+    );
+    G.renderTreeDemandasSidebar({
       containerSelector: "#layers-container",
       countSelector: "#demandas-count",
       emptySelector: "#lista-vazia",
-      defaultGroupsExpanded: true,
-      groups: SIDEBAR_GRUPOS.map((g) => ({
-        id: g.id,
-        label: g.label,
-        records: filteredItems().filter((d) => d.tipo === g.tipo),
-      })),
+      records,
       selectedId: selectedIdFromKey(),
       getRecordId: (r) => r.id,
+      getRecordKey: (r) => recordKey(r.tipo, r.id),
       getRecordGroupId: (r) => r.tipo,
+      getRecordParentKey: (r) => G.hierarquiaParentKey(r.tipo, r, programasPorUuid, recordKey),
+      isRecordHidden: (r) => G.isSentinelaHierarquia(r.tipo, r.id),
       getRecordLabel: (r) => r.nome,
-      getRecordSubgroups: r => r.hierarquizacoes,
       getRecordBadgeHtml: (r) => {
         const st = statusStyle(r.status);
         const acao = SLTStatusColors.actionClass(r.status);
-        return `<span class="${SLTStatusColors.badgeClass(r.status)}${acao}">${escapeHtml(st.nome)}</span>`;
+        return G.planoSetorialTagHtml(r) + `<span class="${SLTStatusColors.badgeClass(r.status)}${acao}">${escapeHtml(st.nome)}</span>`;
       },
-      sectionsFor: () => [],
       emptyMessage: "Nenhuma demanda registrada.",
       visibility: visibilityApi(),
-      recordOrder,
-      getRecordKey: (r) => recordKey(r.tipo, r.id),
-      onRecordReorder,
-      groupLabelsOn,
-      onGroupLabelToggle,
-      onGroupVisibilityChange,
+      labelsOn: SIDEBAR_GRUPOS.some((g) => groupLabelsOn[g.id]),
+      onLabelsToggle: (on) => SIDEBAR_GRUPOS.forEach((g) => onGroupLabelToggle(g.id, on)),
       onRecordVisibilityChange,
       onSelect: (id, record, anchorEl) => {
         if (!record) return;
@@ -404,20 +406,9 @@
 
   function highlightSidebar(tipo, id) {
     selectedKey = itemKey(tipo, id);
-    document.querySelectorAll(".layer-group--record").forEach((el) => {
-      const on = el.dataset.recordId === id;
-      el.classList.toggle("is-selected", on);
-      el.classList.toggle("collapsed", !on);
-      el.querySelector(".layer-group-header-row .layer-group-header--record")?.setAttribute("aria-expanded", String(on));
-    });
-    document.querySelectorAll(".layer-group--tipo, .layer-group--hierarquizacao").forEach((grp) => {
-      const hit = grp.querySelector(`.layer-group--record[data-record-id="${CSS.escape(id)}"]`);
-      if (hit) {
-        grp.classList.remove("collapsed");
-        grp.querySelector(".layer-group-header")?.setAttribute("aria-expanded", "true");
-      }
-    });
+    SLTGroupedSidebar.revealTreeRecord(id);
   }
+
 
   function initLayersSectionCollapse() {
     const root = $("painel-layers-root");
@@ -640,6 +631,22 @@
     buildMapLayers();
     document.querySelector("#map-painel .painel-map-loading")?.remove();
   }
+
+  /* A tabela de demandas avisa quando o Gestor reorganiza a hierarquia:
+     relê só os vínculos e remonta a árvore, sem recarregar o mapa. */
+  const CAMPOS_HIERARQUIA = ["plano_id", "plano_codigo", "plano_nome", "programa_id", "programa_nome", "plano_abrangencia", "plano_geral_codigo"];
+  async function recarregarHierarquia() {
+    const novos = await SLTDemandasApi.listPainelDemandas({ incluirGeometria: false });
+    const porCodigo = new Map(novos.map((d) => [d.id, d]));
+    items.forEach((d) => {
+      const fonte = porCodigo.get(d.id);
+      if (fonte) CAMPOS_HIERARQUIA.forEach((c) => { d[c] = fonte[c]; });
+    });
+    renderSidebar();
+  }
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === "sicard:hierarquia-alterada") recarregarHierarquia().catch(console.error);
+  });
 
   init().catch(console.error);
 })();

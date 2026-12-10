@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
     channel:process.env.SICARD_TEST_BROWSER || (process.platform === 'win32' ? 'msedge' : undefined)});
   try {
     const page = await browser.newPage();
-    await page.goto(`${process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083'}/public/`);
+    await page.goto(`${process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730'}/public/`);
     await page.addStyleTag({url:'/assets/css/fase2-favorabilidade-v2.css?v=20261023-classes-ordem'});
     const resultado = await page.evaluate(async () => {
       const {renderizarIndices,corClasse} = await import('/restrict/hierarquizacao/js/favorabilidade-indices.js?v=20261023-classes-ordem');

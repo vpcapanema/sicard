@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const fs = require('fs'); const assert = require('node:assert/strict');
-const BASE = process.env.SICARD_BROWSER_BASE_URL || 'http://127.0.0.1:8083';
+const BASE = process.env.SICARD_BROWSER_BASE_URL || 'http://127.0.0.1:8730';
 (async () => {
  const browser = await chromium.launch({channel:'msedge',headless:true});
  try {

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 
-const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
 const route = '/public/documentacao/processo-hierarquizacao/';
 const artifacts = process.env.SICARD_DOC_ARTIFACTS || path.join(os.tmpdir(), 'sicard-documentacao-hierarquizacao-revisada');
 

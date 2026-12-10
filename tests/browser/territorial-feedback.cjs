@@ -18,7 +18,7 @@ await p.route('**/api/**',async r=>{
  if(path.endsWith('/pacote'))return r.fulfill({contentType:'application/zip',headers:{'X-Camada-Arquivo':'data/geoespacial/teste.fgb','X-Camada-Id':'teste-gerado'},body:'ZIP simulado'});
  return r.fulfill({json:[]});
 });
-await p.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-camadas-territoriais/',{waitUntil:'domcontentloaded'});
+await p.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-camadas-territoriais/',{waitUntil:'domcontentloaded'});
 await p.locator('#admin-session-bar:not(.hidden)').waitFor();assert.equal(await p.locator('.navbar-painel-restrita').count(),1);
 assert.match(await p.locator('#admin-session-bar').textContent(),/Teste.*analista.*Administrador/s);
 await p.locator('.mlb-attribute input').check();

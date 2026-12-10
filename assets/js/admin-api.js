@@ -198,6 +198,24 @@
     return request("/api/programas/internas");
   }
 
+  /* Gestor: troca plano/programa de vários registros de uma vez, com senha. */
+  async function reorganizarHierarquia(tipo, itens, senha) {
+    return request("/api/demandas/hierarquia", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo, itens, senha }),
+    });
+  }
+
+  /* Analista troca o vínculo da demanda em análise. */
+  async function alterarVinculoAnalise(tipo, codigo, vinculo) {
+    return request("/api/demandas/analise/vinculo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo, codigo, ...vinculo }),
+    });
+  }
+
   async function getPrograma(codigo) {
     return request(`/api/programas/internas/${encodeURIComponent(codigo)}`);
   }
@@ -367,6 +385,8 @@
     reprovarPrograma,
     listDemandasByTipo,
     updateDemandaByTipo,
+    reorganizarHierarquia,
+    alterarVinculoAnalise,
     deleteDemandaByTipo,
     listObjetosAhp,
     getObjetoAhp,

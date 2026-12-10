@@ -116,6 +116,8 @@ def write_permissions(path, method):
         return ('solicitacao.cumprir',)
     if name == 'sei':
         return ('mocad.cadastrar_lote',)
+    if path == '/api/demandas/hierarquia':
+        return ('mocad.reorganizar_hierarquia',)
     if name in {'demandas', 'planos', 'programas'}:
         if method == 'POST' and (len(parts) == 2 or parts[-1] == 'com-arquivo-geometria'):
             return ('mocad.cadastrar_demanda',)
@@ -183,6 +185,7 @@ def authorize_request(request, user):
         'mocad.analisar': 'analisar ou alterar dados de uma demanda',
         'mocad.solicitar_complementacao': 'solicitar ou gerenciar complementações do MOCAD',
         'mocad.excluir': 'excluir uma demanda',
+        'mocad.reorganizar_hierarquia': 'reorganizar a hierarquia de planos, programas e projetos',
         'mad.operar': 'operar as funções e decisões do MAD',
         'ferramentas.operar': 'executar ferramentas de apoio do SICARD',
         'administracao.configurar': 'alterar a configuração técnica do sistema',

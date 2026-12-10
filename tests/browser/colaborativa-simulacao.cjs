@@ -10,7 +10,7 @@ const assert = require('node:assert/strict');
     const meta = {token: 'fixture-token', escopo: 'Teste', objetivo: 'Comparar critérios',
       criterios: [], valido_ate: '2035-12-31', status: 'ativa', email_autorizado: false};
     page.on('pageerror', error => errors.push(error.message));
-    await page.route('http://127.0.0.1:8083/**', async route => {
+    await page.route('http://127.0.0.1:8730/**', async route => {
       const request = route.request(), url = new URL(request.url()), path = url.pathname;
       if (!path.startsWith(prefix + '/api/')) {
         if (prefix && path.startsWith(prefix + '/')) {
@@ -37,7 +37,7 @@ const assert = require('node:assert/strict');
       return route.fulfill({json: {id: 'resposta', status: path.endsWith('/respostas') ? 'enviada' : 'em_preenchimento',
         matriz_comparacao: [[1, 1], [1, 1]]}});
     });
-    await page.goto('http://127.0.0.1:8083' + prefix + '/public/analise-multicriterio/formulario-comparacao-pareada/fixture-token/?simulacao=1');
+    await page.goto('http://127.0.0.1:8730' + prefix + '/public/analise-multicriterio/formulario-comparacao-pareada/fixture-token/?simulacao=1');
     assert.equal(await page.locator('#collab-form-section').isVisible(), false);
     await page.locator('#colab-nome').fill('Nome livre do participante');
     await page.locator('#colab-inst').fill('Instituição de teste');

@@ -65,12 +65,17 @@ def listar_programas() -> list[ProgramaResponseSchema]:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
-@router.get("/vinculaveis", response_model=list[OpcaoVinculacaoSchema])
+@router.get("/vinculaveis", response_model=list[OpcaoVinculacaoSchema], response_model_exclude_none=True)
 def listar_programas_vinculaveis() -> list[OpcaoVinculacaoSchema]:
-    """Lista os programas que podem ser selecionados como pai no cadastro."""
+    """Lista os programas que podem ser selecionados como pai no cadastro.
+
+    O plano (geral ou setorial) permite filtrar e preencher a hierarquia no formulário."""
     try:
-        return [OpcaoVinculacaoSchema(codigo=r["codigo"], nome=r["nome"])
-                for r in programa_repository.list_all() if elegivel(r)]
+        return [OpcaoVinculacaoSchema(codigo=r["codigo"], nome=r["nome"],
+                                      diretoria_id=r.get("diretoria_id"),
+                                      plano_codigo=r.get("plano_codigo"),
+                                      unidades_espaciais=r.get("unidades_espaciais") or None)
+                for r in programa_repository.list_all() if elegivel(r) and not r.get("sentinela")]
     except DatabaseUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 

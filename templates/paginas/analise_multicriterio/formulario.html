@@ -24,7 +24,7 @@
 
 {% block conteudo %}
 <main class="conteudo-principal app-main ahp-main">
-		<section class="card ahp-step-intro standard-page-hero" aria-labelledby="collab-page-title">
+		<section class="secao-apresentacao card card-apresentacao ahp-step-intro standard-page-hero" aria-labelledby="collab-page-title">
 			<h1 class="standard-page-hero__title" id="collab-page-title"><i class="fa-solid fa-clipboard-question" aria-hidden="true"></i><span>{{ titulo_pagina }}</span></h1>
 			<p class="standard-page-hero__eyebrow">{{ subtitulo }}</p>
 		</section>
@@ -35,7 +35,7 @@
 			<div class="ahp-section-body">
 				<div id="collab-context" aria-live="polite"><p>Carregando os dados desta rodada de julgamento…</p></div>
 				{% if modo_inscricao %}
-				<section class="collab-scope collab-enrollment-guide" id="collab-enrollment-guide" aria-labelledby="collab-scope-title">
+				<section class="secao-orientacao-inscricao collab-scope collab-enrollment-guide" id="collab-enrollment-guide" aria-labelledby="collab-scope-title">
 					<h2 id="collab-scope-title">A avaliação é feita em duas etapas</h2>
 					<p class="ami-section-intro">Primeiro, compare as dimensões entre si. Depois, compare os critérios dentro de cada dimensão. Você envia uma única resposta ao final.</p>
 					<ol>
@@ -44,7 +44,7 @@
 					</ol>
 					<p>Complete os pares de cada etapa. A <strong>razão de consistência (RC) deve ficar abaixo de 0,10</strong> para avançar ou enviar.</p>
 				</section>
-				<section class="collab-scope collab-enrollment-guide is-hidden" id="collab-enrollment-guide-associated" aria-labelledby="collab-scope-title-associated">
+				<section class="secao-orientacao-inscricao-associada collab-scope collab-enrollment-guide is-hidden" id="collab-enrollment-guide-associated" aria-labelledby="collab-scope-title-associated">
 					<h2 id="collab-scope-title-associated">Comparação dos critérios</h2>
 					<p class="ami-section-intro">A importância das dimensões já foi validada. Compare os critérios dentro de cada dimensão e envie sua resposta.</p>
 				</section>
@@ -131,7 +131,7 @@
 			<div class="ahp-section-label"><span class="ahp-section-index-icon" aria-hidden="true">3</span><span>Comparação pareada</span></div>
 			<div class="ahp-section-body">
 				<p class="ami-section-intro">Registre suas escolhas par a par. O SICARD atualiza a matriz e a consistência a cada ajuste.</p>
-				<section class="collab-dimension-guide is-hidden" id="collab-linked-stage" aria-labelledby="collab-linked-title">
+				<section class="secao-etapa-vinculada collab-dimension-guide is-hidden" id="collab-linked-stage" aria-labelledby="collab-linked-title">
 					<h3 id="collab-linked-title" tabindex="-1"></h3>
 					<p class="ami-section-intro" id="collab-linked-description"></p>
 				</section>
@@ -167,7 +167,7 @@
 					<div class="info-card-content">
 						<p class="ami-section-intro">Preencha os pares exibidos. Use a matriz para conferir os valores registrados.</p>
 						<div id="collab-group-context" hidden>
-							<section class="collab-dimension-guide" aria-labelledby="collab-dimension-guide-title">
+							<section class="secao-guia-dimensoes collab-dimension-guide" aria-labelledby="collab-dimension-guide-title">
 								<h3 id="collab-dimension-guide-title">Como funciona a comparação por dimensão</h3>
 								<p class="ami-section-intro">Compare os critérios da dimensão exibida para definir o peso de cada um dentro do grupo.</p>
 								<p id="collab-group-method">Os critérios são organizados em dimensões. <strong id="collab-dimension-count"></strong></p>
@@ -230,14 +230,14 @@
 		</section>
 </main>
 	<div id="collab-consistency-modal" class="ahp-coerencia-modal-overlay ahp-modal--warning" hidden>
-		<section class="ahp-coerencia-modal card" role="dialog" aria-labelledby="collab-consistency-modal-title" aria-describedby="collab-consistency-modal-summary">
+		<section class="secao-coerencia ahp-coerencia-modal card card-coerencia" role="dialog" aria-labelledby="collab-consistency-modal-title" aria-describedby="collab-consistency-modal-summary">
 			<header class="ahp-coerencia-modal__head" id="collab-consistency-modal-drag-handle"><i class="fas fa-circle-question" aria-hidden="true"></i><h2 id="collab-consistency-modal-title">Ajuda de consistência AHP</h2><div class="collab-consistency-window-controls" role="group" aria-label="Controles da janela de ajuda"><button type="button" id="collab-consistency-modal-minimize" class="collab-consistency-window-button" aria-label="Minimizar ajuda" title="Minimizar"><i class="fas fa-window-minimize" aria-hidden="true"></i></button><button type="button" id="collab-consistency-modal-maximize" class="collab-consistency-window-button" aria-label="Maximizar ajuda" title="Maximizar"><i class="fas fa-window-maximize" aria-hidden="true"></i></button><button type="button" id="collab-consistency-modal-close" class="collab-consistency-window-button collab-consistency-modal-close" aria-label="Fechar ajuda" title="Fechar"><i class="fas fa-xmark" aria-hidden="true"></i></button></div></header>
 			<div class="ahp-coerencia-modal__body">
 				<p class="ami-section-intro">Veja quais comparações revisar para melhorar a consistência.</p>
 				<p id="collab-consistency-modal-summary" class="ahp-coerencia-modal__intro"></p>
-				<section aria-labelledby="collab-consistency-pairs-title"><h3 id="collab-consistency-pairs-title">Pares que merecem revisão</h3><p class="ami-section-intro">Comece pelos pares apontados pelo diagnóstico.</p><ol id="collab-consistency-pairs" class="ahp-coerencia-modal__list"></ol></section>
-				<section class="collab-consistency-explanation" aria-labelledby="collab-consistency-why-title"><h3 id="collab-consistency-why-title">Por que há inconsistência?</h3><p class="ami-section-intro">Veja onde uma escolha entra em conflito com as demais.</p><div id="collab-consistency-why" class="collab-consistency-narrative"></div></section>
-				<section class="collab-consistency-explanation" aria-labelledby="collab-consistency-tip-title"><h3 id="collab-consistency-tip-title">Como resolver</h3><p class="ami-section-intro">Revise os pares e confira a nova RC.</p><p id="collab-consistency-tip"></p></section>
+				<section class="secao-coerencia-pares" aria-labelledby="collab-consistency-pairs-title"><h3 id="collab-consistency-pairs-title">Pares que merecem revisão</h3><p class="ami-section-intro">Comece pelos pares apontados pelo diagnóstico.</p><ol id="collab-consistency-pairs" class="ahp-coerencia-modal__list"></ol></section>
+				<section class="secao-coerencia-motivo collab-consistency-explanation" aria-labelledby="collab-consistency-why-title"><h3 id="collab-consistency-why-title">Por que há inconsistência?</h3><p class="ami-section-intro">Veja onde uma escolha entra em conflito com as demais.</p><div id="collab-consistency-why" class="collab-consistency-narrative"></div></section>
+				<section class="secao-coerencia-dica collab-consistency-explanation" aria-labelledby="collab-consistency-tip-title"><h3 id="collab-consistency-tip-title">Como resolver</h3><p class="ami-section-intro">Revise os pares e confira a nova RC.</p><p id="collab-consistency-tip"></p></section>
 			</div>
 		</section>
 	</div>

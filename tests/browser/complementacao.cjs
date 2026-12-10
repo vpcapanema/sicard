@@ -20,7 +20,7 @@ async function capturar(alvo, nome, opcoes = {}) {
       if (!match) throw new Error('Campo de credencial local indisponível.');
       return match[1].trim();
     };
-    await page.goto('http://127.0.0.1:8083/public/login/?next=%2Frestrict%2Fcomplementacao%2F');
+    await page.goto('http://127.0.0.1:8730/public/login/?next=%2Frestrict%2Fcomplementacao%2F');
     await page.locator('input[name=login]').fill(credential('Username'));
     await page.locator('input[name=senha]').fill(credential('Senha inicial'));
     await page.getByRole('button', {name: 'Entrar', exact: true}).click();
@@ -95,7 +95,7 @@ async function capturar(alvo, nome, opcoes = {}) {
       await route.fulfill({json: body});
     };
     await page.route('**/api/**', mockApi);
-    await page.goto('http://127.0.0.1:8083/restrict/complementacao/');
+    await page.goto('http://127.0.0.1:8730/restrict/complementacao/');
     const table = page.locator('[data-demandas-table="projeto"]');
     await table.locator('tbody tr').first().waitFor();
     assert.equal(await table.locator('tbody tr').count(), 15);
@@ -104,7 +104,7 @@ async function capturar(alvo, nome, opcoes = {}) {
     await page.locator('#demandas-page-size').selectOption('25');
     assert.equal(await table.locator('tbody tr').count(), 18);
     await page.locator('#demandas-page-size').selectOption('15');
-    assert.equal(await table.locator('th').count(), 22);
+    assert.equal(await table.locator('th').count(), 23);
     assert.equal(await page.getByRole('heading', {name: 'Tabela de Complementação de Dados Cadastrais e Geometria', exact: true}).isVisible(), true);
     assert.equal(await page.getByRole('heading', {name: 'Tabela de Complementação de Atributos da Demanda', exact: true}).isVisible(), true);
     assert.equal(await page.locator('[data-complementacao="atributos"]').count(), 0);
@@ -173,12 +173,12 @@ async function capturar(alvo, nome, opcoes = {}) {
     assert.equal(await resumo.locator('.fase1-meta-card').evaluateAll(cards => new Set(cards.map(card => card.getBoundingClientRect().top)).size), 1);
     const referencia = await page.context().newPage();
     await referencia.route('**/api/**', mockApi);
-    await referencia.goto('http://127.0.0.1:8083/restrict/hierarquizacao/fase-3/');
+    await referencia.goto('http://127.0.0.1:8730/restrict/hierarquizacao/fase-3/');
     await referencia.evaluate(async h => {
       SLTResumoFase.secao1(document.querySelector('#fase-resumo'), h);
       await AtributosObjetos.render(h);
     }, salvos.get('H1'));
-    await referencia.goto('http://127.0.0.1:8083/restrict/central-pendencias/');
+    await referencia.goto('http://127.0.0.1:8730/restrict/central-pendencias/');
     const papeis = {
       hero: ['.standard-page-hero__title', '.standard-page-hero__title'],
       descricao: ['.standard-page-hero__description', '.standard-page-hero__description'],

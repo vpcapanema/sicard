@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  try{
   const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/api/**',r=>r.fulfill({json:new URL(r.request().url()).pathname.includes('/auth/')?{authenticated:true,id:'teste',nome:'Teste',tipo_usuario:'ADMIN'}:[]}));
-  await page.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-camadas-territoriais/',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-camadas-territoriais/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.ProcessFeedback&&window.StatusFeedback&&window.Notify);
   assert.equal(await page.locator('#pfsComponente').count(),1);
   // Confirmação com entrada dentro de um formulário modal: vai para a top layer do diálogo.

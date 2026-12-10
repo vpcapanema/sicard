@@ -42,7 +42,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
       if(path.endsWith('/geojson'))return send({type:'FeatureCollection',features:[]});
       return send([]);
     });
-    await page.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-camadas-territoriais/');
+    await page.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-camadas-territoriais/');
     const q=key=>page.locator(`[data-mlb="${key}"]`);
     await q('attributes').getByText('municipal originais',{exact:true}).waitFor();
     await q('attributes').locator('input').check();
@@ -78,7 +78,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     assert.equal(await page.locator('a[href="/restrict/geoespacial/documentacao-camadas-territoriais/"]').count(),1);
     // A pagina documental tambem valida sessao no servidor; a simulacao JS
     // de /auth nao cria cookie real nem deve contornar essa protecao.
-    const documentation=await page.request.get('http://127.0.0.1:8083/restrict/geoespacial/documentacao-camadas-territoriais/');
+    const documentation=await page.request.get('http://127.0.0.1:8730/restrict/geoespacial/documentacao-camadas-territoriais/');
     assert.equal(documentation.status(),401);
     assert.deepEqual(requests,['municipios','setores_2022','municipios']);
     assert.deepEqual(errors,[]);

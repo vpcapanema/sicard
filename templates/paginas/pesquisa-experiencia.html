@@ -15,7 +15,7 @@
 {% endblock %}
 
 {% block conteudo %}
-<main class="pesquisa-experiencia{% if pesquisa_ahp %} pesquisa-experiencia--ahp{% endif %}" id="conteudo-principal">
+<main class="conteudo-principal pesquisa-experiencia{% if pesquisa_ahp %} pesquisa-experiencia--ahp{% endif %}" id="conteudo-principal">
   <header class="pesquisa-cabecalho">
     <p class="pesquisa-selo">Sua experiência ajuda a melhorar o SICARD</p>
     <h1>{{ subtitulo }}</h1>
@@ -29,7 +29,7 @@
   {% if pesquisa_ahp %}
   <form id="pesquisa-acesso" class="pesquisa-formulario pesquisa-acesso" method="post"
         action="/api/pesquisa-experiencia/ahp/acesso" aria-labelledby="pesquisa-acesso-titulo" novalidate>
-    <section class="pesquisa-bloco">
+    <section class="secao-pesquisa-bloco pesquisa-bloco">
       <h2 id="pesquisa-acesso-titulo">Identificação</h2>
       {% if julgamento %}
       <p>Abra esta pesquisa no mesmo navegador em que você enviou o julgamento para usar sua inscrição. Em outro navegador, informe o e-mail da inscrição e o código de retomada.</p>
@@ -56,7 +56,7 @@
   <form id="pesquisa-form" class="pesquisa-formulario" method="post"
         action="{{ '/api/pesquisa-experiencia/ahp/respostas' if pesquisa_ahp else '/api/pesquisa-experiencia/respostas' }}"
         {% if pesquisa_ahp %}data-pesquisa="ahp" hidden{% endif %} novalidate>
-    <section class="pesquisa-bloco" aria-labelledby="sobre-voce-titulo">
+    <section class="secao-sobre-voce pesquisa-bloco" aria-labelledby="sobre-voce-titulo">
       <h2 id="sobre-voce-titulo">{{ "Sobre seu uso do formulário" if pesquisa_ahp else "Sobre seu uso do sistema" }}</h2>
       <div class="pesquisa-grid">
         {% if pesquisa_ahp %}
@@ -99,13 +99,13 @@
       </label>
     </section>
 
-    <section class="pesquisa-bloco" aria-labelledby="avaliacao-titulo">
+    <section class="secao-avaliacao pesquisa-bloco" aria-labelledby="avaliacao-titulo">
       <h2 id="avaliacao-titulo">Avalie as afirmações</h2>
       <p class="escala-ajuda">1 — Discordo totalmente · 2 — Discordo · 3 — Discordo um pouco · 4 — Neutro{% if not pesquisa_ahp %} (nem concordo nem discordo){% endif %} · 5 — Concordo um pouco · 6 — Concordo · 7 — Concordo totalmente.</p>
       <div id="perguntas-avaliacao" class="perguntas-avaliacao"></div>
     </section>
 
-    <section class="pesquisa-bloco" aria-labelledby="comentarios-titulo">
+    <section class="secao-comentarios pesquisa-bloco" aria-labelledby="comentarios-titulo">
       <h2 id="comentarios-titulo">Conte-nos mais</h2>
       <label>{{ "Em que parte do preenchimento você teve mais dificuldade?" if pesquisa_ahp else "Qual é a principal dificuldade que você encontra?" }} <span class="opcional">Opcional</span>
         <textarea name="principal_dificuldade" rows="3" maxlength="2000"></textarea>
@@ -125,7 +125,7 @@
     <button class="pesquisa-enviar" type="submit"{% if not pesquisa_ahp and not hierarquizacoes %} disabled{% endif %}>Enviar avaliação</button>
   </form>
 
-  <section id="pesquisa-sucesso" class="pesquisa-sucesso" hidden tabindex="-1">
+  <section id="pesquisa-sucesso" class="secao-pesquisa-sucesso pesquisa-sucesso" hidden tabindex="-1">
     <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
     <h2>Obrigado pela sua contribuição</h2>
     <p>Sua avaliação foi registrada e ajudará a orientar as próximas melhorias {{ "no formulário de comparação pareada." if pesquisa_ahp else "do SICARD." }}</p>

@@ -184,7 +184,7 @@ const assert = require('node:assert/strict');
       }
       return send([]);
     });
-    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
     await page.goto(`${base}/restrict/hierarquizacao/fase-1/`, {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.querySelector('#ev-hierarquizacao')?.options.length === 2);
     const avisoDisponibilidade = () => page.locator('.notification-toast, #pfsStatusOverlay.pfs-active')

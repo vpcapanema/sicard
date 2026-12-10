@@ -18,6 +18,8 @@ _SELECT_BASE = """
         pg.plano_id,
         pl.codigo AS plano_codigo,
         pl.nome   AS plano_nome,
+        pl.abrangencia AS plano_abrangencia,
+        plg.codigo AS plano_geral_codigo,
         pl.diretoria_id,
         pg.nome,
         pg.descricao,
@@ -35,6 +37,7 @@ _SELECT_BASE = """
         pg.base_estimativa_prazo,
         pg.vinculo_institucional,
         pg.vinculo_objeto_id,
+        pg.sentinela,
         pg.sigma_instituicao_id,
         pg.instituicao_nome,
         pg.instituicao_razao_social,
@@ -66,6 +69,7 @@ _SELECT_BASE = """
         ) AS unidades_espaciais
     FROM demandas.programa pg
     LEFT JOIN demandas.plano pl ON pl.id = pg.plano_id
+    LEFT JOIN demandas.plano plg ON plg.id = pl.plano_geral_id
 """
 
 _INSERT_SQL = """
@@ -292,10 +296,30 @@ def update(codigo: str, data: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def list_by_plano_id(plano_id: Any) -> list[dict[str, Any]]:
-    """Lista programas filhos de um plano."""
-    query = _SELECT_BASE + " WHERE pg.plano_id = %s ORDER BY pg.criado_em DESC"
+    """Lista programas filhos de um plano, sem o «Outros programas» do sistema."""
+    query = _SELECT_BASE + " WHERE pg.plano_id = %s AND NOT pg.sentinela ORDER BY pg.criado_em DESC"
     with get_connection() as conn:
         return list(conn.execute(query, (plano_id,)).fetchall())
+
+
+def outros_do_plano(plano_codigo: str) -> Any | None:
+    """UUID do «Outros programas» do plano; o banco o cria se ainda não existir."""
+    query = """
+        SELECT demandas.fn_programa_outros_do_plano(pl.id) AS id
+        FROM demandas.plano pl WHERE pl.codigo = %s
+    """
+    with get_connection() as conn:
+        row = conn.execute(query, (plano_codigo,)).fetchone()
+        commit_unless_atomic(conn)
+    return row["id"] if row else None
+
+
+def outros_id_do_plano_id(plano_id: Any) -> Any | None:
+    """UUID do «Outros programas» do plano, sem criá-lo."""
+    query = "SELECT id FROM demandas.programa WHERE plano_id = %s AND sentinela"
+    with get_connection() as conn:
+        row = conn.execute(query, (plano_id,)).fetchone()
+    return row["id"] if row else None
 
 
 def delete_by_codigo(codigo: str) -> bool:

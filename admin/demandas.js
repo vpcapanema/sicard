@@ -17,27 +17,60 @@
     abrangenciaLabel,
     geometriaResumo,
     CODIGO_PLANO_OUTROS,
-    CODIGO_PROGRAMA_OUTROS,
+    isProgramaOutros,
     PLANO_PLI,
     PLANO_PEF,
   } = SLTAdminLabels;
 
   const PAGE_SIZES = [15, 25, 35, 50, 100];
   const STATUS_GEOMETRIA_EXTRAORDINARIA = new Set(["hierarq_em_andamento", "hierarq_aguardando_complementacao"]);
-  let pageSize = PAGE_SIZES[0];
   const complementacao = window.SLTComplementacaoTabela;
-  let tipo = "projeto";
+  /* Dados e referências são compartilhados pelas tabelas da página. */
+  const cache = { projeto: null, programa: null, plano: null };
+  let refPlanos = [];
+  let refProgramas = [];
+  let refsPromise;
+  const instancias = [];
+  const TITULO_TABELA = { plano: "Planos Setoriais", programa: "Programas", projeto: "Projetos" };
+
+  function ensureRefs() {
+    if (complementacao) return Promise.resolve();
+    if (!refsPromise) refsPromise = Promise.all([
+      SLTCatalog.loadCatalog("../"),
+      cache.plano || SLTAdminApi.listPlanos(),
+      cache.programa || SLTAdminApi.listProgramas(),
+    ]).then(([, planos, programas]) => {
+      cache.plano = planos;
+      cache.programa = programas;
+      refPlanos = planos.filter(p => p.id !== CODIGO_PLANO_OUTROS && p.ativo !== false);
+      refProgramas = programas.filter(p => !isProgramaOutros(p.id));
+    }).catch(error => { refsPromise = null; throw error; });
+    return refsPromise;
+  }
+
+  /* Após salvar ou excluir, todas as tabelas visíveis recarregam do servidor. */
+  async function recarregarTodas() {
+    cache.projeto = cache.programa = cache.plano = null;
+    refPlanos = [];
+    refProgramas = [];
+    refsPromise = null;
+    for (const instancia of instancias) await instancia.recarregar();
+  }
+
+  /* Uma tabela da página. `root` é o bloco; `P` prefixa os ids do bloco;
+     `soPlano` fixa a tabela nos planos gerais (multisetoriais). */
+  function criarTabela(root, P, soPlano) {
+  let pageSize = PAGE_SIZES[0];
+  let tipo = soPlano ? "plano" : "projeto";
   let rows = [];
   let currentPage = 1;
   let editMode = false;
   let columnFilterOptions = [];
   const selected = new Set();
-  const cache = { projeto: null, programa: null, plano: null };
-  let refPlanos = [];
-  let refProgramas = [];
 
-  function $(sel, root) {
-    return (root || document).querySelector(sel);
+  function $(sel) {
+    if (sel.startsWith("#")) return document.getElementById(P + sel.slice(1));
+    return root.querySelector(sel);
   }
 
   function statusCell(d) {
@@ -72,7 +105,8 @@
       { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
       { label: "Projeto", value: (d) => escapeHtml(d.nome) },
       { label: "Diretoria", value: (d) => escapeHtml(diretoriaLabel(d.diretoria_id)), editable: "diretoria" },
-      { label: "Plano estratégico", value: (d) => escapeHtml(planoLabel(d.plano_id)), editable: "plano_estrategico" },
+      { label: "Plano vinculado", value: (d) => escapeHtml(planoVinculadoLabel(d.plano_id)), editable: "plano_estrategico" },
+      { label: "Plano geral", value: (d) => escapeHtml(planoGeralLabel(d.plano_id)) },
       {
         label: "Vínculo institucional",
         value: (d) => escapeHtml(vinculoInstitucionalLabel(d.vinculo_institucional, d.vinculo_tipo)),
@@ -107,6 +141,7 @@
         value: (d) => escapeHtml(planoCadastradoLabel(d)),
         editable: "plano_cadastrado",
       },
+      { label: "Plano geral", value: (d) => escapeHtml(planoGeralLabel(d.plano_codigo)) },
       {
         label: "Vínculo institucional",
         value: (d) => escapeHtml(vinculoInstitucionalLabel(d.vinculo_institucional)),
@@ -125,6 +160,9 @@
       { label: "Processo SEI", value: (d) => escapeHtml(d.origem_sei_processo || "—") },
       { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
       { label: "Plano", value: (d) => escapeHtml(d.nome) },
+      { label: "Abrangência setorial", value: (d) => escapeHtml(d.abrangencia === "setorial" ? "Setorial" : "Multisetorial") },
+      { label: "Plano geral", value: (d) => escapeHtml(d.plano_geral_nome || "—"), editable: "plano_geral" },
+      { label: "Responsáveis", value: (d) => escapeHtml((d.responsaveis || []).map((r) => r.instituicao_label).join("; ") || d.responsavel || "—") },
       { label: "Diretoria", value: (d) => escapeHtml(diretoriaLabel(d.diretoria_id)), editable: "diretoria" },
       { label: "Instituição", value: (d) => escapeHtml(instituicaoRowLabel(d)), editable: "instituicao" },
       { label: "Representante", value: (d) => escapeHtml(representanteLabel(d)), editable: "representante" },
@@ -137,7 +175,7 @@
   };
 
   function isSentinel(d) {
-    return d.id === CODIGO_PLANO_OUTROS || d.id === CODIGO_PROGRAMA_OUTROS;
+    return d.id === CODIGO_PLANO_OUTROS || isProgramaOutros(d.id);
   }
 
   function searchHaystack(d) {
@@ -201,7 +239,7 @@
         return `<span title="${value}">${value}</span>`;
       },
     }))];
-    const table = document.querySelector(`[data-demandas-table="${kind}"]`);
+    const table = root.querySelector(`[data-demandas-table="${kind}"]`);
     const heading = [...table.tHead.rows].find(row => !row.classList.contains('cg-linha-grupo'));
     heading.querySelectorAll('[data-origin-key]').forEach(cell => cell.remove());
     originFields.forEach(field => {
@@ -280,7 +318,7 @@
     const exato = !digitavel || columnFilterOptions.some(v => normalizar(v) === termo);
     const result = rows
       .filter((d) => {
-        return SLTTable.matches('filtro', column && (exato ? normalizar(columnDisplayValue(column, d)) === termo : normalizar(columnDisplayValue(column, d)).includes(termo)), Boolean(column && termo));
+        return SLTTable.matches(P + 'filtro', column && (exato ? normalizar(columnDisplayValue(column, d)) === termo : normalizar(columnDisplayValue(column, d)).includes(termo)), Boolean(column && termo));
       })
       .sort((a, b) => {
         const dataA = Date.parse(a.criadoEm || "") || 0;
@@ -306,7 +344,7 @@
   }
 
   function updateBulkButtons() {
-    SLTTable.summary("demandas-summary", selected.size, paginatedRows().length, rows.length);
+    SLTTable.summary(P + "demandas-summary", selected.size, paginatedRows().length, rows.length);
     const seletor = $("#demandas-page-size");
     if (seletor) seletor.disabled = editMode;
     if (complementacao) {
@@ -330,22 +368,6 @@
     updateBulkButtons();
   }
 
-  let refsPromise;
-  function ensureRefs() {
-    if (complementacao) return Promise.resolve();
-    if (!refsPromise) refsPromise = Promise.all([
-      SLTCatalog.loadCatalog("../"),
-      cache.plano || SLTAdminApi.listPlanos(),
-      cache.programa || SLTAdminApi.listProgramas(),
-    ]).then(([, planos, programas]) => {
-      cache.plano = planos;
-      cache.programa = programas;
-      refPlanos = planos.filter(p => p.id !== CODIGO_PLANO_OUTROS);
-      refProgramas = programas.filter(p => p.id !== CODIGO_PROGRAMA_OUTROS);
-    }).catch(error => { refsPromise = null; throw error; });
-    return refsPromise;
-  }
-
   function diretoriasOptions(selectedId) {
     const items = SLTCatalog.ativos(SLTCatalog.catalog?.diretorias);
     return items
@@ -356,33 +378,58 @@
       .join("");
   }
 
-  function planosEstrategicosOptions(diretoriaId, selectedId) {
-    const items = SLTCatalog.planosPorDiretoria(diretoriaId || "");
-    return items
-      .map(
-        (p) =>
-          `<option value="${escapeHtml(p.id)}"${p.id === selectedId ? " selected" : ""}>${escapeHtml(p.sigla)} — ${escapeHtml(p.nome_oficial)}</option>`
-      )
+  const HIERARQUIA_CAMPOS = new Set(["plano_estrategico", "plano_cadastrado", "plano_geral", "programa"]);
+
+  function planoDoPrograma(codigo) {
+    return refProgramas.find((p) => p.id === codigo)?.plano_codigo || "";
+  }
+
+  function planoPorCodigo(codigo) {
+    return (cache.plano || []).find((p) => p.id === codigo);
+  }
+
+  /* Plano setorial aparece como «Plano geral › Plano setorial». */
+  function planoVinculadoLabel(codigo) {
+    const p = planoPorCodigo(codigo);
+    if (!p) return planoLabel(codigo);
+    return p.abrangencia === "setorial" && p.plano_geral_nome ? `${p.plano_geral_nome} › ${p.nome}` : p.nome;
+  }
+
+  /* Plano geral de um plano: o do setorial, ou o próprio plano multisetorial. */
+  function planoGeralLabel(codigo) {
+    const p = planoPorCodigo(codigo);
+    if (!p) return "—";
+    if (p.id === CODIGO_PLANO_OUTROS) return NOME_PLANO_OUTROS;
+    return p.abrangencia === "setorial" ? (p.plano_geral_nome || p.plano_geral_codigo || "—") : p.nome;
+  }
+
+  /* Planos gerais (multisetoriais) para o plano setorial; o próprio fica fora. */
+  function hierPlanoGeralOptions(d) {
+    return `<option value="">Nenhum (multisetorial)</option>` + refPlanos
+      .filter((p) => p.abrangencia !== "setorial" && p.id !== d.id)
+      .map((p) => `<option value="${escapeHtml(p.id)}"${p.id === (d.plano_geral_codigo || "") ? " selected" : ""}>${escapeHtml(p.nome)} (${escapeHtml(p.id)})</option>`)
       .join("");
   }
 
-  function planosCadastradosOptions(selectedCodigo) {
-    return refPlanos
-      .map(
-        (p) =>
-          `<option value="${escapeHtml(p.id)}"${p.id === selectedCodigo ? " selected" : ""}>${escapeHtml(p.nome)} (${escapeHtml(p.id)})</option>`
-      )
+  /* Plano e programa vêm do banco. «Sem plano»/«Sem programa» = sentinela. */
+  function hierPlanoOptions(selectedCodigo) {
+    const atual = selectedCodigo === CODIGO_PLANO_OUTROS ? "" : selectedCodigo || "";
+    return `<option value="">Sem plano</option>` + refPlanos
+      .map((p) => `<option value="${escapeHtml(p.id)}"${p.id === atual ? " selected" : ""}>${escapeHtml(planoVinculadoLabel(p.id))} (${escapeHtml(p.id)})</option>`)
       .join("");
   }
 
-  function programasOptions(selectedCodigo) {
-    return refProgramas
-      .map(
-        (p) =>
-          `<option value="${escapeHtml(p.id)}"${p.id === selectedCodigo ? " selected" : ""}>${escapeHtml(p.nome)} (${escapeHtml(p.id)})</option>`
-      )
+  function hierProgramaOptions(selectedCodigo) {
+    const atual = isProgramaOutros(selectedCodigo) ? "" : selectedCodigo || "";
+    return `<option value="">Sem programa</option>` + refProgramas
+      .map((p) => `<option value="${escapeHtml(p.id)}" data-plano="${escapeHtml(p.plano_codigo || "")}"${p.id === atual ? " selected" : ""}>${escapeHtml(p.nome)} (${escapeHtml(p.id)})</option>`)
       .join("");
   }
+
+  function hierSelect(field, innerHtml) {
+    return `<div class="cell-edit-wrap"><select class="cell-select" data-permission="reorganizeHierarchy" data-edit-field="${field}">${innerHtml}</select></div>`;
+  }
+
 
   function instituicoesOptions(selectedId) {
     return SLTAdminLabels.instituicoes
@@ -492,11 +539,13 @@
       case "diretoria":
         return wrapSelect("diretoria_id", diretoriasOptions(d.diretoria_id));
       case "plano_estrategico":
-        return wrapSelect("plano_id", planosEstrategicosOptions(d.diretoria_id, d.plano_id));
+        return hierSelect("hier_plano", hierPlanoOptions(d.plano_id));
       case "plano_cadastrado":
-        return wrapSelect("plano_codigo", `<option value="">—</option>${planosCadastradosOptions(d.plano_codigo || "")}`);
+        return hierSelect("hier_plano", hierPlanoOptions(d.plano_codigo));
       case "programa":
-        return wrapSelect("programa_codigo", `<option value="">—</option>${programasOptions(d.programa_codigo || "")}`);
+        return hierSelect("hier_programa", hierProgramaOptions(d.programa_codigo));
+      case "plano_geral":
+        return isSentinel(d) ? escapeHtml(d.plano_geral_nome || "—") : hierSelect("hier_plano_geral", hierPlanoGeralOptions(d));
       case "instituicao":
         return wrapSelect("instituicao_id", `<option value="">—</option>${instituicoesOptions(d.instituicao_id)}`);
       case "representante": {
@@ -515,7 +564,8 @@
   }
 
   function renderCell(col, d) {
-    if (editMode && selected.has(d.id) && col.editable && SLTAdminAuth.can(col.editable === 'status' ? 'revertStatus' : 'editDemand')) {
+    const permissao = HIERARQUIA_CAMPOS.has(col.editable) ? 'reorganizeHierarchy' : col.editable === 'status' ? 'revertStatus' : 'editDemand';
+    if (editMode && selected.has(d.id) && col.editable && SLTAdminAuth.can(permissao)) {
       return renderEditableCell(col.editable, d);
     }
     return col.value(d);
@@ -632,14 +682,14 @@
   }
 
   function activeTable() {
-    return document.querySelector('[data-demandas-table="' + tipo + '"]');
+    return root.querySelector('[data-demandas-table="' + tipo + '"]');
   }
 
   function renderHead(filtered = filteredRows()) {
-    document.querySelectorAll("[data-demandas-table]").forEach((table) => {
+    root.querySelectorAll("[data-demandas-table]").forEach((table) => {
       table.hidden = table.dataset.demandasTable !== tipo;
     });
-    document.querySelectorAll("[data-demandas-table-wrap]").forEach((wrap) => {
+    root.querySelectorAll("[data-demandas-table-wrap]").forEach((wrap) => {
       wrap.hidden = wrap.dataset.demandasTableWrap !== tipo;
     });
     const checkbox = activeTable()?.querySelector(".select-all");
@@ -660,42 +710,38 @@
     };
   }
   function bindRowEditors(tr, d) {
-    const dirSel = tr.querySelector('[data-edit-field="diretoria_id"]');
-    if (dirSel) {
-      dirSel.addEventListener("change", () => {
-        const planoSel = tr.querySelector('[data-edit-field="plano_id"]');
-        if (planoSel) {
-          planoSel.innerHTML = planosEstrategicosOptions(dirSel.value, "");
-          const clsTd = tr.querySelector('[data-edit-field="classificacao_frente"], [data-edit-field="classificacao_eixo"]')?.closest("td");
-          if (clsTd) {
-            d = { ...d, diretoria_id: dirSel.value, plano_id: planoSel.value, classificacao: {}, complementos: {} };
-            clsTd.innerHTML = renderEditableCell("classificacao", d);
-            bindClassificacao(tr, d);
-          }
-          const compTd = tr.querySelector('[data-edit-field="complemento_modal"]')?.closest("td");
-          if (compTd) {
-            d = { ...d, plano_id: planoSel.value, complementos: {} };
-            compTd.innerHTML = renderEditableCell("complementos", d);
-          }
-        }
-      });
-    }
-
-    const planoSel = tr.querySelector('[data-edit-field="plano_id"]');
-    if (planoSel) {
-      planoSel.addEventListener("change", () => {
-        d = { ...d, plano_id: planoSel.value, classificacao: {}, complementos: {} };
-        const clsTd = tr.querySelector('[data-edit-field="classificacao_frente"], [data-edit-field="classificacao_eixo"]')?.closest("td");
-        if (clsTd) {
-          clsTd.innerHTML = renderEditableCell("classificacao", d);
-          bindClassificacao(tr, d);
-        }
-        const compTd = tr.querySelector('[data-edit-field="complemento_modal"]')?.closest("td");
-        if (compTd) {
-          compTd.innerHTML = renderEditableCell("complementos", d);
-        }
-      });
-    }
+    const planoSel = tr.querySelector('[data-edit-field="hier_plano"]');
+    const progSel = tr.querySelector('[data-edit-field="hier_programa"]');
+    const geralSel = tr.querySelector('[data-edit-field="hier_plano_geral"]');
+    const recalcularClassificacao = () => {
+      if (!planoSel || tipo !== "projeto") return;
+      d = { ...d, plano_id: planoSel.value, classificacao: {}, complementos: {} };
+      const clsTd = tr.querySelector('[data-edit-field="classificacao_frente"], [data-edit-field="classificacao_eixo"]')?.closest("td");
+      if (clsTd) {
+        clsTd.innerHTML = renderEditableCell("classificacao", d);
+        bindClassificacao(tr, d);
+      }
+      const compTd = tr.querySelector('[data-edit-field="complemento_modal"]')?.closest("td");
+      if (compTd) compTd.innerHTML = renderEditableCell("complementos", d);
+    };
+    // Programa escolhido define o plano; plano trocado solta programa de outro plano.
+    const aplicarPlano = (valor) => {
+      if (!planoSel || planoSel.value === valor) return;
+      planoSel.value = valor;
+      recalcularClassificacao();
+    };
+    planoSel?.addEventListener("change", () => {
+      if (progSel && progSel.value && planoDoPrograma(progSel.value) !== planoSel.value) progSel.value = "";
+      recalcularClassificacao();
+      replicarNoLote(tr, "hier_plano", planoSel.value);
+      if (progSel) replicarNoLote(tr, "hier_programa", progSel.value);
+    });
+    progSel?.addEventListener("change", () => {
+      if (progSel.value) aplicarPlano(planoDoPrograma(progSel.value));
+      replicarNoLote(tr, "hier_programa", progSel.value);
+      if (planoSel) replicarNoLote(tr, "hier_plano", planoSel.value);
+    });
+    geralSel?.addEventListener("change", () => replicarNoLote(tr, "hier_plano_geral", geralSel.value));
 
     bindClassificacao(tr, d);
 
@@ -707,6 +753,26 @@
           repSel.innerHTML = `<option value="">—</option>${pessoasOptions(instSel.value, "")}`;
         }
       });
+    }
+  }
+
+  /* Seleção em lote: o plano/programa escolhido numa linha vale para todas as
+     linhas marcadas em edição. */
+  let replicando = false;
+  function replicarNoLote(origem, field, valor) {
+    if (replicando) return;
+    replicando = true;
+    try {
+      root.querySelectorAll("tr.is-editing").forEach((tr) => {
+        if (tr === origem) return;
+        const sel = tr.querySelector(`[data-edit-field="${field}"]`);
+        if (sel && sel.value !== valor) {
+          sel.value = valor;
+          sel.dispatchEvent(new Event("change"));
+        }
+      });
+    } finally {
+      replicando = false;
     }
   }
 
@@ -824,6 +890,7 @@
         if (d) {
           bindRowEditors(tr, d);
           tr.initialEditPayload = collectPayload(tr, d);
+          tr.initialHierarquia = hierarquiaDaLinha(tr);
         }
       });
     }
@@ -915,18 +982,10 @@
 
     if (tipo === "projeto") {
       const dir = val(tr, "diretoria_id");
-      const plano = val(tr, "plano_id");
       if (dir) payload.diretoria_id = dir;
-      if (plano) payload.plano_id = plano;
-      const prog = val(tr, "programa_codigo");
-      if (prog) payload.programa_codigo = prog;
-      payload.classificacao = buildClassificacaoPayload(tr, plano || d.plano_id);
+      const planoTr = tr.querySelector('[data-edit-field="hier_plano"]') ? val(tr, "hier_plano") : d.plano_id;
+      payload.classificacao = buildClassificacaoPayload(tr, planoTr);
       payload.complementos = buildComplementosPayload(tr);
-    }
-
-    if (tipo === "programa") {
-      const planoCod = val(tr, "plano_codigo");
-      if (planoCod) payload.plano_codigo = planoCod;
     }
 
     const instId = val(tr, "instituicao_id");
@@ -939,6 +998,15 @@
     if (status) payload.status = status;
 
     return payload;
+  }
+
+  function hierarquiaDaLinha(tr) {
+    const plano = tr.querySelector('[data-edit-field="hier_plano"]');
+    const programa = tr.querySelector('[data-edit-field="hier_programa"]');
+    const geral = tr.querySelector('[data-edit-field="hier_plano_geral"]');
+    if (geral) return { plano_geral_codigo: geral.value || null };
+    if (!plano && !programa) return null;
+    return { plano_codigo: plano ? plano.value : null, programa_codigo: programa ? programa.value : null };
   }
 
   function collectChangedPayload(tr, d) {
@@ -968,6 +1036,21 @@
     if (!codigos.length) return;
     $("#btn-bulk-save").disabled = true;
     try {
+      const itens = codigos.flatMap((codigo) => {
+        const tr = $(`tr[data-codigo="${CSS.escape(codigo)}"]`);
+        const atual = tr && hierarquiaDaLinha(tr);
+        return atual && JSON.stringify(atual) !== JSON.stringify(tr.initialHierarquia) ? [{ codigo, ...atual }] : [];
+      });
+      if (itens.length) {
+        if (!SLTAdminAuth.can("reorganizeHierarchy")) { window.SICARDAccess?.denied("reorganizar a hierarquia"); return; }
+        const senha = await ProcessFeedback.confirmarGestor({
+          title: "Reorganizar hierarquia",
+          message: `Alterar o plano geral, o plano ou o programa de ${itens.length} registro(s).\nConfirme com a sua senha de gestor.`,
+        });
+        if (!senha.confirmed) return;
+        await SLTAdminApi.reorganizarHierarquia(tipo, itens, senha.password);
+        avisarHierarquiaAlterada();
+      }
       for (const codigo of codigos) {
         const tr = $(`tr[data-codigo="${CSS.escape(codigo)}"]`);
         const d = rows.find((r) => r.id === codigo);
@@ -980,20 +1063,19 @@
         if (Object.keys(payload).length) await SLTAdminApi.updateDemandaByTipo(tipo, codigo, payload);
       }
       SLTAdminUi.showToast("Alterações salvas.");
-      cache[tipo] = null;
-      refPlanos = [];
-      refProgramas = [];
-      refsPromise = null;
-      cache.plano = null;
-      cache.programa = null;
       editMode = false;
       selected.clear();
-      await loadTipo(tipo, true);
+      await recarregarTodas();
     } catch (err) {
       SLTAdminUi.showToast(err.message, true);
     } finally {
       updateBulkButtons();
     }
+  }
+
+  /* Painéis abertos em outras abas recarregam a árvore. */
+  function avisarHierarquiaAlterada() {
+    try { localStorage.setItem("sicard:hierarquia-alterada", String(Date.now())); } catch (_) {}
   }
 
   const ROTULO_TIPO_PLURAL = { plano: "planos", programa: "programas", projeto: "projetos" };
@@ -1026,7 +1108,7 @@
 
   async function deleteSelected() {
     if (!SLTAdminAuth.can('deleteDemand')) { window.SICARDAccess?.denied('excluir demandas'); return; }
-    const codigos = [...selected].filter((id) => id !== CODIGO_PLANO_OUTROS && id !== CODIGO_PROGRAMA_OUTROS);
+    const codigos = [...selected].filter((id) => id !== CODIGO_PLANO_OUTROS && !isProgramaOutros(id));
     if (!codigos.length) {
       SLTAdminUi.showToast("Nenhum registro válido para excluir.", true);
       return;
@@ -1045,14 +1127,8 @@
         await SLTAdminApi.deleteDemandaByTipo(tipo, codigo);
       }
       SLTAdminUi.showToast("Registro(s) excluído(s).");
-      cache[tipo] = null;
-      refPlanos = [];
-      refProgramas = [];
-      refsPromise = null;
-      cache.plano = null;
-      cache.programa = null;
       resetSelection();
-      await loadTipo(tipo, true);
+      await recarregarTodas();
     } catch (err) {
       SLTAdminUi.showToast(err.message, true);
     } finally {
@@ -1077,11 +1153,15 @@
     tipo = novoTipo;
     if (!forceReload) currentPage = 1;
     if (!forceReload) resetSelection();
-    document.querySelectorAll("#tipo-tabs .admin-tab").forEach((btn) => {
-      const active = btn.dataset.tipo === tipo;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
+    if (!soPlano) {
+      document.querySelectorAll("#tipo-tabs .admin-tab").forEach((btn) => {
+        const active = btn.dataset.tipo === tipo;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      const titulo = $("#demandas-tabela-titulo");
+      if (titulo) titulo.textContent = `Tabela de demandas de ${TITULO_TABELA[tipo]}`;
+    }
     const requestedTipo = novoTipo;
     const [loadedRows] = await Promise.all([
       !forceReload && cache[requestedTipo] ? cache[requestedTipo] :
@@ -1090,11 +1170,18 @@
     ]);
     cache[requestedTipo] = loadedRows;
     if (tipo !== requestedTipo) return;
-    rows = loadedRows;
+    rows = separarPlanos(loadedRows);
     configureOriginColumns(tipo, rows);
     fillColumnFilter();
     renderStatusLegend();
     renderTable();
+  }
+
+  /* Na aba Plano, a tabela de cima mostra os planos gerais (multisetoriais) e a
+     de baixo, os setoriais. A complementação mantém todos juntos. */
+  function separarPlanos(lista) {
+    if (tipo !== "plano" || complementacao) return lista;
+    return lista.filter((d) => (d.abrangencia === "setorial") !== Boolean(soPlano));
   }
 
   function renderStatusLegend() {
@@ -1105,7 +1192,7 @@
     });
   }
 
-  async function init() {
+  function configurar() {
     if (!complementacao) {
       const select = $("#filtro-valor");
       const input = document.createElement("input");
@@ -1113,33 +1200,18 @@
       input.type = "search";
       input.className = "filter-value-input";
       input.setAttribute("aria-label", "Valor do filtro");
-      input.setAttribute("list", "filtro-valores");
+      input.setAttribute("list", P + "filtro-valores");
       input.autocomplete = "off";
       input.disabled = true;
       const list = document.createElement("datalist");
-      list.id = "filtro-valores";
+      list.id = P + "filtro-valores";
       select.replaceWith(input, list);
       input.addEventListener("input", () => { currentPage = 1; resetSelection(); renderTable(); });
     }
-    for (const kind of ['plano','programa','projeto']) {
-      ordenadores[kind] = SLTTable.sorting(document.querySelector(`[data-demandas-table="${kind}"]`), () => [null, ...(complementacao ? [] : [null]), ...COLUMNS[kind].map(column => row => columnDisplayValue(column,row))], () => { currentPage=1; renderTable(); }, () => !editMode);
+    for (const kind of soPlano ? ['plano'] : ['plano','programa','projeto']) {
+      ordenadores[kind] = SLTTable.sorting(root.querySelector(`[data-demandas-table="${kind}"]`), () => [null, ...(complementacao ? [] : [null]), ...COLUMNS[kind].map(column => row => columnDisplayValue(column,row))], () => { currentPage=1; renderTable(); }, () => !editMode);
     }
-    const user = await SLTAdminAuth.requireAuth();
-    if (!user) return;
-    await Promise.all([
-      SLTAdminLabels.init("../"),
-      ensureRefs(),
-      complementacao ? Promise.resolve() : SLTAdminApi.listDemandasByTipo("projeto", {incluirGeometria: false})
-        .then(items => { cache.projeto = items; }),
-    ]);
-    renderStatusLegend();
-    document.querySelectorAll("#tipo-tabs .admin-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        loadTipo(btn.dataset.tipo).catch((err) => SLTAdminUi.showToast(err.message, true));
-      });
-    });
-
-    SLTTable.bindFilter('filtro', () => { currentPage = 1; resetSelection(); renderTable(); }, () => { fillColumnFilter(); });
+    SLTTable.bindFilter(P + 'filtro', () => { currentPage = 1; resetSelection(); renderTable(); }, () => { fillColumnFilter(); });
     $("#filtro-coluna").addEventListener("change", () => {
       updateColumnValueFilter();
       currentPage = 1;
@@ -1184,10 +1256,52 @@
     $("#btn-bulk-export")?.addEventListener("click", () => {
       try { exportSelected(); } catch (err) { SLTAdminUi.showToast(err.message, true); }
     });
-    document.addEventListener('complementacao-salva', () => {
-      loadTipo(tipo, true).catch(err => SLTAdminUi.showToast(err.message, true));
+  }
+
+  const instancia = {
+    configurar,
+    loadTipo,
+    renderStatusLegend,
+    get tipo() { return tipo; },
+    mostrar(visivel) { root.hidden = !visivel; },
+    recarregar() { return root.hidden ? Promise.resolve() : loadTipo(tipo, true); },
+  };
+  instancias.push(instancia);
+  return instancia;
+  }
+
+  async function init() {
+    const principal = criarTabela(document.querySelector('[data-demandas-bloco="principal"]'), "", false);
+    const blocoGeral = document.querySelector('[data-demandas-bloco="geral"]');
+    const geral = blocoGeral ? criarTabela(blocoGeral, "geral-", true) : null;
+    principal.configurar();
+    geral?.configurar();
+    const user = await SLTAdminAuth.requireAuth();
+    if (!user) return;
+    await Promise.all([
+      SLTAdminLabels.init("../"),
+      ensureRefs(),
+      complementacao ? Promise.resolve() : SLTAdminApi.listDemandasByTipo("projeto", {incluirGeometria: false})
+        .then(items => { cache.projeto = items; }),
+    ]);
+    principal.renderStatusLegend();
+    /* A tabela de planos gerais só aparece na aba Plano, acima da de setoriais. */
+    const trocarTipo = async (novoTipo) => {
+      geral?.mostrar(novoTipo === "plano");
+      await Promise.all([
+        principal.loadTipo(novoTipo),
+        novoTipo === "plano" && geral ? geral.loadTipo("plano") : null,
+      ]);
+    };
+    document.querySelectorAll("#tipo-tabs .admin-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        trocarTipo(btn.dataset.tipo).catch((err) => SLTAdminUi.showToast(err.message, true));
+      });
     });
-    await loadTipo("projeto");
+    document.addEventListener('complementacao-salva', () => {
+      principal.loadTipo(principal.tipo, true).catch(err => SLTAdminUi.showToast(err.message, true));
+    });
+    await trocarTipo("projeto");
   }
 
   init().catch((err) => {

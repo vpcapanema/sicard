@@ -12,7 +12,7 @@ const assert=require('node:assert/strict');
  return r.fulfill({json});});
 
  for(const path of ['/restrict/analise-multicriterio/central-julgamentos','/restrict/agrupamento-demandas/','/restrict/hierarquizacao/processos/','/restrict/analise-multicriterio/central-respostas']){
-  await p.goto('http://127.0.0.1:8083'+path);
+  await p.goto('http://127.0.0.1:8730'+path);
   await p.waitForSelector('table[data-smart-widths] tbody input');
   for(const viewport of [1440,390]){
    await p.setViewportSize({width:viewport,height:1000}); await p.waitForTimeout(150);

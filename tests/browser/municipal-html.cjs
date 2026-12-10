@@ -16,7 +16,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   if(path.endsWith('/geojson'))return send({type:'FeatureCollection',features:[]});
   return send([]);
  });
- await p.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-camadas-territoriais/?categoria=economico');
+ await p.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-camadas-territoriais/?categoria=economico');
  const q=key=>p.locator(`[data-mlb="${key}"]`);
  await p.waitForFunction(()=>document.querySelector('[data-mlb="source"]')&&!document.querySelector('[data-mlb="source"]').disabled);
  await p.evaluate(()=>{window.originalControls=[...document.querySelectorAll('.mlb-header,.mlb-filters select,[data-mlb="generate"],[data-mlb="results"],[data-mlb="preview"]')];});
@@ -44,7 +44,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.deepEqual(errors,[]);
  // Sem JavaScript: estrutura completa já recebida do servidor.
  const c=await b.newContext({javaScriptEnabled:false}),plain=await c.newPage();
- await plain.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-camadas-territoriais/?categoria=economico');
+ await plain.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-camadas-territoriais/?categoria=economico');
  assert.equal(await plain.locator('.mlb-title').textContent(),'Monte sua camada');
  assert.equal(await plain.locator('[data-mlb="generate"]').count(),1);
  assert.equal(await plain.locator('[data-mlb="results"]').count(),1);

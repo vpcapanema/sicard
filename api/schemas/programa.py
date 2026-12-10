@@ -17,7 +17,7 @@ class ProgramaCreateSchema(BaseModel):
         description="Ignorado na criação — o servidor gera I-PRO-XXXXXXXX",
     )
     tipo_demandante: Literal["institucional"] = "institucional"
-    plano_codigo: str | None = Field(None, description="Código legível do plano pai (opcional sem vínculo institucional)")
+    plano_codigo: str | None = Field(None, description="Código legível do plano pai, geral ou setorial (opcional sem vínculo institucional)")
     vinculo_institucional: bool = False
     nome: str = Field(..., min_length=1, max_length=200)
     origem_sei_processo: str | None = Field(None, max_length=50)
@@ -64,6 +64,8 @@ class ProgramaResponseSchema(BaseModel):
     plano_id: str | None = None
     plano_codigo: str | None = None
     plano_nome: str | None = None
+    plano_abrangencia: str | None = None
+    plano_geral_codigo: str | None = None
     diretoria_id: str | None = None
     nome: str
     origem_sei_processo: str | None = Field(None, max_length=50)

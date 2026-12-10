@@ -6,7 +6,6 @@ from datetime import date, datetime
 from typing import Any
 
 from api.codigos_demanda import gerar_codigo_programa, gerar_codigo_unico
-from api.constants import CODIGO_PROGRAMA_OUTROS, CODIGOS_SENTINELA_HIERARQUIA
 from api.constants import STATUS_INICIAL_DEMANDA, STATUS_PRE_APROVACAO, STATUS_PRE_REPROVACAO
 from api.services.campos_demanda import apenas_alteracoes
 from api.services.autoria_demanda import resolver_autor
@@ -19,7 +18,7 @@ from api.services.campos_demanda import (
     normalizar_programa,
     resolver_nomes_registros,
 )
-from api.services.hierarquia_outros import resolve_plano_pai_id
+from api.services.hierarquia_outros import is_programa_outros, resolve_plano_pai_id
 from api.services.demanda_service import geometria_desenhada_geojson
 from api.services.patch_helpers import apply_instituicao, apply_representante, resolve_representante
 from api.services.reprovacao import validar_reprovacao
@@ -81,6 +80,8 @@ def _row_to_response(
         plano_id=str(row["plano_id"]) if row.get("plano_id") else None,
         plano_codigo=row.get("plano_codigo"),
         plano_nome=row.get("plano_nome"),
+        plano_abrangencia=row.get("plano_abrangencia"),
+        plano_geral_codigo=row.get("plano_geral_codigo"),
         diretoria_id=row.get("diretoria_id"),
         nome=row["nome"],
         origem_sei_processo=row.get("origem_sei_processo"),
@@ -122,13 +123,14 @@ def criar_programa(
     criação vem da integração com o SEI-SP. Vazio por padrão."""
     autor_id = resolver_autor(usuario_id, origem)
     status_sei = status_inicial_sei() if origem.upper() == "SEI" else None
-    if payload.vinculo_institucional and not (payload.plano_codigo or "").strip():
+    plano_codigo = (payload.plano_codigo or "").strip()
+    if payload.vinculo_institucional and not plano_codigo:
         raise DemandaValidationError(
-            "Selecione o plano cadastrado ou indique que não há vínculo institucional.",
+            "Selecione o plano ou indique que não há vínculo institucional.",
             field="plano_codigo",
         )
     plano_id = resolve_plano_pai_id(
-        plano_codigo=payload.plano_codigo,
+        plano_codigo=plano_codigo,
         vinculo_institucional=bool(payload.vinculo_institucional),
     )
     codigo = gerar_codigo_unico(
@@ -177,7 +179,8 @@ def criar_programa(
 
 
 def listar_programas(*, incluir_auditoria: bool = False) -> list[ProgramaResponseSchema]:
-    rows = programa_repository.list_all()
+    # «Outros programas» é estrutura do sistema, não programa cadastrado.
+    rows = [r for r in programa_repository.list_all() if not r.get("sentinela")]
     if incluir_auditoria:
         rows = resolver_nomes_registros(rows)
     return [
@@ -289,7 +292,7 @@ def atualizar_programa(
 
 
 def excluir_programa(codigo: str) -> None:
-    if codigo in CODIGOS_SENTINELA_HIERARQUIA:
+    if is_programa_outros(codigo):
         raise DemandaValidationError(
             f"Não é permitido excluir o registro sentinela «{codigo}».",
             field="codigo",

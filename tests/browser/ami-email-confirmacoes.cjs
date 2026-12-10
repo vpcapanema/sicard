@@ -13,7 +13,7 @@ const {chromium} = require('playwright');
       if (!match) throw new Error('Credencial local indisponível.');
       return match[1].trim();
     };
-    await page.goto('http://127.0.0.1:8083/public/login/?next=%2Frestrict%2Fanalise-multicriterio%2Fcentral-julgamentos');
+    await page.goto('http://127.0.0.1:8730/public/login/?next=%2Frestrict%2Fanalise-multicriterio%2Fcentral-julgamentos');
     await page.locator('[name=login]').fill(credential('Username'));
     await page.locator('[name=senha]').fill(credential('Senha inicial'));
     await page.getByRole('button', {name: 'Entrar', exact: true}).click();

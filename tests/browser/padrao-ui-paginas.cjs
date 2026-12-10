@@ -11,11 +11,11 @@ const assert=require('node:assert/strict');
  if(path.endsWith('/ambientes'))json=[1,2].map(i=>({id:'j'+i,nome:'Julgamento '+i,status:'ativa',convites:[],criterios:[],valido_ate:'2035-01-01T00:00:00Z'}));
  return r.fulfill({json});});
  const style=async selector=>p.locator(selector).first().evaluate(e=>{const c=getComputedStyle(e);return {height:e.getBoundingClientRect().height,font:c.fontSize,family:c.fontFamily,weight:c.fontWeight,bg:c.backgroundColor,border:c.borderRadius};});
- await p.goto('http://127.0.0.1:8083/restrict/analise-multicriterio/central-julgamentos');
+ await p.goto('http://127.0.0.1:8730/restrict/analise-multicriterio/central-julgamentos');
  await p.locator('#ami-new').click();
  const reference={title:await style('h1'),primary:await style('.ahp-section-label'),sub:await style('.ahp-subsection-title'),filter:await style('#ami-filter-coluna'),th:await style('.ami-table--database th:nth-child(2)'),td:await style('#ami-judgments td:nth-child(2)'),input:await style('#ami-judgment-name'),newButton:await style('#ami-new')};
  for(const [slug,path,button,input] of [['agrupamentos','/restrict/agrupamento-demandas/','#agrupamento-new','#agrupamento-nome'],['processos','/restrict/hierarquizacao/processos/','#hier-new','#nome'],['respostas','/restrict/analise-multicriterio/central-respostas',null,null]]){
-  await p.goto('http://127.0.0.1:8083'+path);if(button)await p.locator(button).click();
+  await p.goto('http://127.0.0.1:8730'+path);if(button)await p.locator(button).click();
   if(slug==='processos')await p.locator('#hier-agrupamento').selectOption('g1');
   if(slug==='agrupamentos')await p.locator('#agrupamento-tipo').selectOption('projeto');
   assert.deepEqual(await style('h1'),reference.title,slug+' hero');

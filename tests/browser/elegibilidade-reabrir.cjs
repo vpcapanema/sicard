@@ -131,7 +131,7 @@ const assert = require('node:assert/strict');
       await dialog.locator('.ea-storage-confirm-button').click();
       await dialog.waitFor({state: 'detached'});
     }
-    await page.goto('http://127.0.0.1:8083/restrict/hierarquizacao/fase-1/', {waitUntil:'domcontentloaded'});
+    await page.goto('http://127.0.0.1:8730/restrict/hierarquizacao/fase-1/', {waitUntil:'domcontentloaded'});
     const legendaTeste = await page.evaluate(async () => {
       const {renderizarRosca} = await import('/restrict/hierarquizacao/js/sobreposicoes-rosca.js?v=20261022-legenda');
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -510,7 +510,7 @@ const assert = require('node:assert/strict');
       await page.setViewportSize({width, height:1000});
       padroesResultados.set(width, await estilos('.secao-elegibilidade-tabela:first-of-type', '.admin-actions .admin-icon-btn'));
     }
-    await page.goto('http://127.0.0.1:8083/restrict/agrupamento-demandas/', {waitUntil:'networkidle'});
+    await page.goto('http://127.0.0.1:8730/restrict/agrupamento-demandas/', {waitUntil:'networkidle'});
     await page.locator('#agrupamento-new').click();
     for (const width of [1440, 390]) {
       await page.setViewportSize({width, height:1000});

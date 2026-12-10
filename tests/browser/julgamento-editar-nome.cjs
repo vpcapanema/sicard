@@ -21,7 +21,7 @@ const assert = require('node:assert/strict');
       }
       return route.fulfill({json});
     });
-    const url = 'http://127.0.0.1:8083/restrict/analise-multicriterio/central-julgamentos';
+    const url = 'http://127.0.0.1:8730/restrict/analise-multicriterio/central-julgamentos';
     await page.goto(url);
     const row = page.locator('#ami-judgments tr').first();
     await row.filter({hasText: 'Julgamento original'}).waitFor();

@@ -3,6 +3,8 @@
 {% set navegacao = "publica" %}
 {% set somente_marca = true %}
 {% set requer_autenticacao = false %}
+{% set fila = fila | default({}) %}
+{% set inscricao = inscricao | default({}) %}
 {% block titulo %}{% if fila.situacao == "enviada" %}Resposta enviada{% else %}Fila de espera{% endif %} — SICARD{% endblock %}
 {% block classes_body %}ahp-module-page ahp-colaborativa-page ami-public-page{% endblock %}
 {% block estilos_pagina %}

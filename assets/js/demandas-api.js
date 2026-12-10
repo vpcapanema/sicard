@@ -71,7 +71,12 @@
   }
 
   async function listPlanosVinculaveis() {
-    return (await request("/api/planos/vinculaveis")).map(item => ({ id: item.codigo, nome: item.nome }));
+    return (await request("/api/planos/vinculaveis")).map(item => ({
+      id: item.codigo, nome: item.nome, diretoria_id: item.diretoria_id || null,
+      abrangencia: item.abrangencia || "multisetorial",
+      plano_geral_codigo: item.plano_geral_codigo || "", plano_geral_nome: item.plano_geral_nome || "",
+      unidades_espaciais: item.unidades_espaciais || [],
+    }));
   }
 
   async function listProgramas() {
@@ -79,7 +84,11 @@
   }
 
   async function listProgramasVinculaveis() {
-    return (await request("/api/programas/vinculaveis")).map(item => ({ id: item.codigo, nome: item.nome }));
+    return (await request("/api/programas/vinculaveis")).map(item => ({
+      id: item.codigo, nome: item.nome, diretoria_id: item.diretoria_id || null,
+      plano_codigo: item.plano_codigo || "",
+      unidades_espaciais: item.unidades_espaciais || [],
+    }));
   }
 
   async function listGeoTipos() {

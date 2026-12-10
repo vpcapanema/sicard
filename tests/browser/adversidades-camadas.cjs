@@ -37,7 +37,7 @@ const assert = require('node:assert/strict');
         ],chave_primaria:['camada_codigo'],linhas:[linha],total:1,total_tabela:1,paginas:1,dominio:true,
       });
     });
-    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
     await page.goto(`${base}/restrict/admin/?menu=__dominios__&esquema=dominios&tabela=camada_adversidade`);
     await page.locator('.admin-data-table').waitFor();
     assert.match(await page.locator('.admin-data-table').textContent(), /Perigos físicos e geotécnicos/);

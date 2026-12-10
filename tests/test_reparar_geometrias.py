@@ -111,10 +111,11 @@ def test_pasta_e_arquivo_de_saida_levam_o_nome_da_camada(tmp_path, monkeypatch):
     pasta = ciclo.pasta_de_saida(nome, '7a6610b6-7ad9-4acb-9796-7a947caf1267')
     assert pasta.name == 'restricao_juridico_ambiental_v1_7a6610b6'
 
-    arquivo = ciclo._nome_de_arquivo(pasta, nome, '.gpkg')
-    assert arquivo.name == 'restricao_juridico_ambiental_v1.gpkg'
-    arquivo.touch()
-    assert ciclo._nome_de_arquivo(pasta, nome, '.gpkg').name.endswith('_2.gpkg')
+    # O arquivo segue o padrao Nome_do_registro_produto.extensao (AGENTS.md),
+    # com os produtos que ciclo.gravar usa para vetor e raster.
+    from api.nome_arquivo import nome_arquivo
+    assert nome_arquivo(nome, 'camada vetorial', 'gpkg') == 'Restricao_juridico-ambiental_v1_camada_vetorial.gpkg'
+    assert nome_arquivo(nome, 'camada raster', 'tif') == 'Restricao_juridico-ambiental_v1_camada_raster.tif'
 
     # Duas execucoes homonimas nao podem colidir nem sobrescrever.
     outra = ciclo.pasta_de_saida(nome, '7a6610b6-0000-0000-0000-000000000000')

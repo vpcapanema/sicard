@@ -18,7 +18,7 @@ await p.route('**/api/**',async r=>{
  if(path.endsWith('/configuracoes/risco')){assert.equal(u.searchParams.get('escopo'),'bases');assert.equal(u.searchParams.get('lista'),'true');return send({chave:'risco',nome:'Risco salvo',categorias:saves.length?saves.at(-1).categorias.map(g=>({id:g.id,camadas:g.camadas.map(id=>catalog.camadas.find(c=>c.id===id))})):[{id:'risco',camadas:[catalog.camadas[0]]},{id:'social',camadas:[catalog.camadas[1]]}],ausentes:[]});}
  return send([]);
 });
-await p.goto(`${process.env.TEST_BASE_URL||'http://127.0.0.1:8083'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
+await p.goto(`${process.env.TEST_BASE_URL||'http://127.0.0.1:8730'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
 await p.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('#ea-category-select').options.length>1);
 const card=p.locator('#ea-base-list-card'),rows=card.locator('.ea-base-list-row');
 assert(!await card.isVisible());

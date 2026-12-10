@@ -6,6 +6,26 @@ from api.services import autorizacao as authz
 from api.services.solicitacao_complementacao_service import bloquear
 
 
+def _exigir_hierarquia_inalterada(tipo, codigo, campos, user):
+    """Plano/programa só mudam pela reorganização do Gestor (com senha).
+    Formulários que reenviam o valor atual continuam aceitos."""
+    from api.repositories import demanda_repository, programa_repository
+    from api.services.hierarquia_outros import is_programa_outros
+    if tipo == 'projeto':
+        atual = demanda_repository.get_by_codigo(codigo) or {}
+        programa = atual.get('programa_codigo')
+        atuais = {'plano_id': atual.get('plano_id'),
+                  'programa_codigo': None if is_programa_outros(programa) else programa}
+    elif tipo == 'programa':
+        atual = programa_repository.get_by_codigo(codigo) or {}
+        atuais = {'plano_codigo': atual.get('plano_codigo')}
+    else:
+        return
+    if any(c in campos and (campos[c] or None) != (atuais[c] or None) for c in atuais):
+        authz.negar(user, 'alterar o plano ou o programa de uma demanda', ('mocad.reorganizar_hierarquia',),
+                    'Plano e programa são alterados pelo Gestor na tabela de demandas, com confirmação de senha.')
+
+
 def atualizar(tipo, codigo, body, user):
     from api.services import demanda_service, plano_service, programa_service
     from api.schemas.demanda import DemandaUpdateSchema
@@ -15,6 +35,7 @@ def atualizar(tipo, codigo, body, user):
                        'plano': (PlanoUpdateSchema, plano_service.atualizar_plano),
                        'programa': (ProgramaUpdateSchema, programa_service.atualizar_programa)}[tipo]
     campos = body.model_dump(exclude_unset=True)
+    _exigir_hierarquia_inalterada(tipo, codigo, campos, user)
     justificativa = str(campos.pop('justificativa_status', None) or '').strip()
     reverter = 'status' in campos
     if reverter:

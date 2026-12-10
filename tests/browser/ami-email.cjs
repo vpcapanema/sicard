@@ -12,7 +12,7 @@ const fs = require('node:fs');
       if (!match) throw new Error('Credencial local indisponível.');
       return match[1].trim();
     };
-    await page.goto('http://127.0.0.1:8083/public/login/?next=%2Frestrict%2Fanalise-multicriterio%2Fcentral-julgamentos');
+    await page.goto('http://127.0.0.1:8730/public/login/?next=%2Frestrict%2Fanalise-multicriterio%2Fcentral-julgamentos');
     await page.locator('[name=login]').fill(credential('Username'));
     await page.locator('[name=senha]').fill(credential('Senha inicial'));
     await page.getByRole('button',{name:'Entrar',exact:true}).click();
@@ -75,19 +75,19 @@ const fs = require('node:fs');
       '/sicard/public/analise-multicriterio/formulario-comparacao-pareada/token-email/'
     ]){
       round.url_publica=publicUrl;
-      round.email_mensagem=round.email_mensagem.replace(/https?:\/\/[^\s]+|\/sicard\/public\/[^\s]+/,new URL(publicUrl,'http://127.0.0.1:8083').href);
-      await page.goto('http://127.0.0.1:8083/restrict/analise-multicriterio/central-julgamentos');
+      round.email_mensagem=round.email_mensagem.replace(/https?:\/\/[^\s]+|\/sicard\/public\/[^\s]+/,new URL(publicUrl,'http://127.0.0.1:8730').href);
+      await page.goto('http://127.0.0.1:8730/restrict/analise-multicriterio/central-julgamentos');
       await page.locator(`[data-select-id="${env}"]`).check();
       await page.locator('#ami-judgments-view-action').click();
       await page.waitForFunction(()=>!document.getElementById('ami-open-mail').disabled);
-      const resolvedUrl=new URL(publicUrl,'http://127.0.0.1:8083').href;
+      const resolvedUrl=new URL(publicUrl,'http://127.0.0.1:8730').href;
       assert.equal(await page.locator('#ami-email-preview-button').getAttribute('href'),resolvedUrl);
       assert.ok((await page.locator('#ami-email-template').getAttribute('data-message')).includes(resolvedUrl));
     }
     assert.equal(sends.length,0);
     round.url_publica=currentUrl;
     round.email_mensagem=round.email_mensagem.replace(/https?:\/\/[^\s]+/,currentUrl);
-    await page.goto('http://127.0.0.1:8083/restrict/analise-multicriterio/central-julgamentos');
+    await page.goto('http://127.0.0.1:8730/restrict/analise-multicriterio/central-julgamentos');
     await page.locator(`[data-select-id="${env}"]`).check();
     await page.locator('#ami-judgments-view-action').click();
     await page.waitForFunction(()=>!document.getElementById('ami-open-mail').disabled);

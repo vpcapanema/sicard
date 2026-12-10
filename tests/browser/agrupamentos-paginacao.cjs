@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const base = "http://127.0.0.1:8083";
+const base = "http://127.0.0.1:8730";
 
 (async () => {
   const browser = await chromium.launch({ channel: "msedge", headless: true });

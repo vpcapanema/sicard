@@ -36,7 +36,7 @@ await p.route('**/api/**',async r=>{
  if(path.endsWith('/pacote'))return r.fulfill({contentType:'application/zip',headers:{'Content-Disposition':'attachment; filename="resultado.zip"'},body:'fixture-download'});
  return send([]);
 });
-await p.goto('http://127.0.0.1:8083/restrict/geoespacial/extracao-atributos/',{waitUntil:'domcontentloaded'});
+await p.goto('http://127.0.0.1:8730/restrict/geoespacial/extracao-atributos/',{waitUntil:'domcontentloaded'});
 await p.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('#ea-category-select').options.length>1);
 await p.waitForFunction(()=>document.querySelector('iframe').contentWindow.gpApp?.state.map?.isStyleLoaded());
 assert.deepEqual(await p.locator('#ea-operation option').evaluateAll(ns=>ns.map(n=>n.value)),['','estatisticas','enriquecimento']);

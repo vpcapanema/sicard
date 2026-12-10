@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
       type:'Feature',properties:{nome:'Superfície de teste',favorabilidade:{classe:'Alta',estado_classe:'valido',estado_indice:'valido',indice:.8}},
       geometry:{type:'Polygon',coordinates:[[[-53.1,-25.3],[-44.2,-25.3],[-44.2,-19.8],[-53.1,-19.8],[-53.1,-25.3]]]}
     }]}}}));
-    await page.goto('http://127.0.0.1:8083/teste-zoom');
+    await page.goto('http://127.0.0.1:8730/teste-zoom');
     await page.addScriptTag({url:'/assets/vendor/leaflet/leaflet.js'});
     await page.evaluate(async()=>{
       const {criarMapaFavorabilidade}=await import('/restrict/hierarquizacao/js/favorabilidade-mapa.js');

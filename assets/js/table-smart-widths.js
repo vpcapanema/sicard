@@ -10,6 +10,24 @@
     return context.measureText(css.textTransform === 'uppercase' ? text.toLocaleUpperCase('pt-BR') : text).width
       + Math.max(0, text.length - 1) * (parseFloat(css.letterSpacing) || 0);
   }
+  // Largura natural do conteúdo, independente da largura já aplicada à célula
+  // (scrollWidth cresceria a cada ajuste e a coluna alargaria sem parar).
+  function naturalWidth(node) {
+    const children = [...node.children].filter(child => getComputedStyle(child).display !== 'none');
+    if (!children.length) return node.textContent.trim() ? measure(node.textContent.trim(), node) : 0;
+    const inline = children.map(child => {
+      const css = getComputedStyle(child);
+      if (/^(block|flex|grid|table)$/.test(css.display)) {
+        const gap = parseFloat(css.columnGap) || 0;
+        const inner = child.children.length && css.display === 'flex' && css.flexDirection.startsWith('row')
+          ? [...child.children].reduce((sum, item) => sum + item.getBoundingClientRect().width, 0) + gap * Math.max(0, child.children.length - 1)
+          : naturalWidth(child);
+        return inner + (parseFloat(css.paddingLeft) || 0) + (parseFloat(css.paddingRight) || 0);
+      }
+      return child.getBoundingClientRect().width;
+    });
+    return Math.max(...inline);
+  }
   function fit(table) {
     if (!table.getBoundingClientRect().width || !table.tHead?.rows.length) return;
     const headers = window.SLTTable?.headers ? SLTTable.headers(table) : [...[...table.tHead.rows].filter(row => !row.classList.contains('cg-linha-grupo')).at(-1).cells];
@@ -38,7 +56,7 @@
         const cell = row.cells[index];
         const primary = compactAttributes ? cell.querySelector('.atributo-valor-normalizado, .objeto-codigo') : null;
         const measured = measure((primary || cell).textContent.trim(), cell);
-        const rendered = neverClip ? Math.max(cell.scrollWidth, cell.firstElementChild?.scrollWidth || 0) : 0;
+        const rendered = neverClip ? naturalWidth(cell) : 0;
         return Math.max(max, measured, rendered);
       }, 0);
       const stickyIdentity = compactAttributes && header.classList.contains('col-objeto')
@@ -62,7 +80,10 @@
       ? Math.max(1, parseFloat(tableStyle.borderLeftWidth) || 0, parseFloat(tableStyle.borderRightWidth) || 0) : 0;
     const available = Math.max(0, table.parentElement.clientWidth - borderAllowance);
     const compactAttributes = table.dataset.compactAttributes === 'true';
-    const fits = prioritizeDemand || (!compactAttributes && specifications.reduce((sum,s)=>sum+s.preferred,0)<=available);
+    // Tabelas com grupos de colunas: cada coluna fica com a largura do seu
+    // conteúdo, sem sobra distribuída, para não mudar ao ocultar um grupo.
+    const grouped = Boolean(table.dataset.cgId);
+    const fits = grouped || prioritizeDemand || (!compactAttributes && specifications.reduce((sum,s)=>sum+s.preferred,0)<=available);
     const widths = specifications.map(s=>fits?s.preferred:s.compact);
     const initialTotal = widths.reduce((a,b) => a+b, 0), flexible = widths.filter((_,i) => !specifications[i].hidden && !(i === 0 && headers[i].querySelector('input[type=checkbox]'))).length;
     const spare = Math.max(0, available-initialTotal) / Math.max(1, flexible);
@@ -73,7 +94,7 @@
     widths.forEach((width,i)=>{
       const spec=specifications[i];
       if(!spec.label)return; // Selectors remain exactly 44px.
-      widths[i]=width+(prioritizeDemand ? Math.max(0, available-initialTotal) * weights[i] / Math.max(1, weightTotal) : compactAttributes ? (i === 1 ? spare * flexible : 0) : spare);
+      widths[i]=width+(grouped ? 0 : prioritizeDemand ? Math.max(0, available-initialTotal) * weights[i] / Math.max(1, weightTotal) : compactAttributes ? (i === 1 ? spare * flexible : 0) : spare);
       const missing=spec.full+32-widths[i];
       const tolerance=Math.max(measure(spec.title.slice(-3),headers[i]),spec.full/Math.max(1,spec.title.length)*3);
       if(missing>0 && missing<=tolerance)widths[i]=Math.ceil(spec.full+32);
@@ -116,7 +137,7 @@
       table.querySelectorAll('thead th[colspan]').forEach(h=>{set(h,'white-space','normal');set(h,'overflow','visible');set(h,'text-overflow','clip');});
     }
     table.querySelectorAll('th.col-select, td.col-select').forEach(cell => { ['width', 'min-width', 'max-width'].forEach(property => set(cell, property, '44px')); });
-    set(table,'table-layout','fixed'); set(table,'width',Math.max(total,available)+'px'); set(table,'min-width','0'); set(table,'max-width','none');
+    set(table,'table-layout','fixed'); set(table,'width',(grouped ? total : Math.max(total,available))+'px'); set(table,'min-width','0'); set(table,'max-width','none');
     table.dataset.smartWidths = 'true';
     let stripe = 0;
     rows.forEach(row => { if (!row.hidden && getComputedStyle(row).display !== 'none') row.dataset.tableStripe = (++stripe % 2) ? 'odd' : 'even'; });

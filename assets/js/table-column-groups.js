@@ -43,11 +43,22 @@
       ]
     },
     {
+      nome: "planos",
+      assinatura: ["Vigência", "Responsáveis", "Objetivo estratégico"],
+      grupos: [
+        grupo("principal", "Plano", ["Status", "Processo SEI", "Código", "Plano"], PRINCIPAL, true),
+        { ...grupo("vinculo", "Abrangência e vínculo institucional", ["Abrangência setorial", "Plano geral", "Responsáveis", "Diretoria", "Instituição", "Representante"], PALETA[0]), visivelInicialmente: true },
+        grupo("escopo", "Objetivo e escopo", ["Objetivo estratégico", "Vigência", "Valor global", "Abrangência"], PALETA[1]),
+        grupo("cadastro", "Cadastro", ["Criado por", "Cadastro", "Atualizado por", "Atualização"], PALETA[2]),
+        grupo("aprovacao", "Aprovação e reprovação", ["Aprovado por", "Aprovação", "Reprovado por", "Reprovação"], PALETA[3])
+      ]
+    },
+    {
       nome: "projetos",
       assinatura: ["Processo SEI", "Projeto", "Geometria"],
       grupos: [
         grupo("principal", "Projeto", ["Status", "Processo SEI", "Código", "Projeto"], PRINCIPAL, true),
-        grupo("vinculo", "Vínculo institucional", ["Diretoria", "Plano estratégico", "Vínculo institucional", "Programa vinculado", "Instituição", "Representante"], PALETA[0]),
+        grupo("vinculo", "Vínculo institucional", ["Diretoria", "Plano vinculado", "Plano geral", "Vínculo institucional", "Programa vinculado", "Instituição", "Representante"], PALETA[0]),
         grupo("classificacao", "Classificação e geometria", ["Classificação", "Complementos", "Geometria"], PALETA[1]),
         grupo("cadastro", "Cadastro", ["Criado por", "Cadastro", "Atualizado por", "Atualização"], PALETA[2]),
         grupo("aprovacao", "Aprovação e reprovação", ["Aprovado por", "Aprovação", "Reprovado por", "Reprovação"], PALETA[3])
@@ -226,41 +237,21 @@
     atualizarRegras(tabela, tabela.dataset.cgId, ocultos);
     Array.prototype.forEach.call(linha.cells, function (celula, indice) { celula.hidden = !visivel[indice]; });
 
-    var faixa = document.createElement("tr");
-    faixa.className = "cg-linha-grupo";
-    tabela.tHead.querySelectorAll(":scope > tr.cg-linha-grupo").forEach(function (antiga) {
-      Array.prototype.forEach.call(antiga.cells, function (celula) {
-        if (!celula.classList.contains("cg-grupo") && !celula.classList.contains("cg-vazio")) faixa.appendChild(celula);
-      });
-      antiga.remove();
-    });
-    var visiveis = [];
-    grupos.forEach(function (grupo, indice) { if (visivel[indice]) visiveis.push(indice); });
-    var posicao = 0;
-    while (posicao < visiveis.length) {
-      var atual = grupos[visiveis[posicao]], fim = posicao;
-      while (fim + 1 < visiveis.length && mesmoGrupo(grupos[visiveis[fim + 1]], atual)) fim++;
-      var celula = document.createElement("th");
-      celula.colSpan = fim - posicao + 1;
-      if (atual) {
-        celula.textContent = atual.titulo;
-        celula.style.setProperty("--cg-cor", atual.cor);
-        celula.style.setProperty("background", atual.cor, "important");
+    /* Sem faixa de grupo: o cabeçalho de cada coluna recebe a cor do botão
+       do seu grupo; as colunas principais mantêm o cabeçalho padrão. */
+    tabela.tHead.querySelectorAll(":scope > tr.cg-linha-grupo").forEach(function (antiga) { antiga.remove(); });
+    Array.prototype.forEach.call(linha.cells, function (celula, indice) {
+      var grupo = grupos[indice];
+      if (grupo && !grupo.principal) {
+        celula.dataset.cgGrupo = grupo.id;
+        celula.style.setProperty("background", grupo.cor, "important");
         celula.style.setProperty("color", "#ffffff", "important");
-        celula.className = "cg-grupo";
-        celula.dataset.grupo = atual.id;
-      } else {
-        celula.style.setProperty("background", "var(--pli-deep, #123b56)", "important");
-        celula.className = "cg-vazio";
-        var abaixo = linha.cells[visiveis[posicao]];
-        if (abaixo && abaixo.classList.contains("col-select")) {
-          ["width", "min-width", "max-width"].forEach(function (propriedade) { celula.style.setProperty(propriedade, "44px", "important"); });
-        }
+      } else if (celula.dataset.cgGrupo) {
+        delete celula.dataset.cgGrupo;
+        celula.style.removeProperty("background");
+        celula.style.removeProperty("color");
       }
-      faixa.appendChild(celula);
-      posicao = fim + 1;
-    }
-    tabela.tHead.insertBefore(faixa, tabela.tHead.firstChild);
+    });
     window.SLTTableFit?.();
   }
 

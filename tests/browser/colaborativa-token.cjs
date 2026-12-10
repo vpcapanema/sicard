@@ -11,7 +11,7 @@ const chaveIndividual = 'a'.repeat(43);
     const meta = {token: 'fixture-token', escopo: 'Teste', objetivo: 'Comparar critérios',
       criterios: [], valido_ate: '2035-12-31', status: 'ativa', email_autorizado: false};
     page.on('pageerror', error => errors.push(error.message));
-    await page.route('http://127.0.0.1:8083/**', async route => {
+    await page.route('http://127.0.0.1:8730/**', async route => {
       const request = route.request(), url = new URL(request.url()), path = url.pathname;
       if (!path.startsWith(prefix + '/api/')) {
         if (prefix && path.startsWith(prefix + '/')) {
@@ -38,7 +38,7 @@ const chaveIndividual = 'a'.repeat(43);
       return route.fulfill({json: {id: 'resposta', status: path.endsWith('/respostas') ? 'enviada' : 'em_preenchimento',
         matriz_comparacao: [[1, 1], [1, 1]]}});
     });
-    await page.goto('http://127.0.0.1:8083' + prefix + '/public/analise-multicriterio/formulario-comparacao-pareada/fixture-token/');
+    await page.goto('http://127.0.0.1:8730' + prefix + '/public/analise-multicriterio/formulario-comparacao-pareada/fixture-token/');
     assert.equal(await page.locator('#collab-form-section').isVisible(), false);
     await page.locator('#colab-nome').fill('Nome livre do participante');
     await page.locator('#colab-inst').fill('Instituição de teste');
@@ -68,7 +68,7 @@ const chaveIndividual = 'a'.repeat(43);
     assert.equal(new URL(page.url()).searchParams.has('token_acesso'), false);
     assert.deepEqual(await page.evaluate(chave => Object.values(localStorage).filter(value => value.includes(chave)), chaveIndividual), []);
     requests.length = 0;
-    await page.goto('http://127.0.0.1:8083' + prefix + '/public/analise-multicriterio/formulario-comparacao-pareada/fixture-token/?c=confirmacao#acesso=' + chaveIndividual);
+    await page.goto('http://127.0.0.1:8730' + prefix + '/public/analise-multicriterio/formulario-comparacao-pareada/fixture-token/?c=confirmacao#acesso=' + chaveIndividual);
     await page.waitForFunction(() => !location.hash);
     assert.equal(await page.locator('#colab-token').isVisible(), false);
     await page.locator('#colab-nome').fill('Nome do participante');

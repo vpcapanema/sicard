@@ -113,6 +113,8 @@ def _row_to_item(row: dict[str, Any]) -> PainelDemandaSchema:
         plano_nome=row.get("plano_nome"),
         programa_id=str(row["programa_id"]) if row.get("programa_id") else None,
         programa_nome=row.get("programa_nome"),
+        plano_abrangencia=row.get("plano_abrangencia"),
+        plano_geral_codigo=row.get("plano_geral_codigo"),
         abrangencia=list(abr),
         instituicao_id=str(row["sigma_instituicao_id"]) if row.get("sigma_instituicao_id") else None,
         instituicao_label=row.get("instituicao_nome"),

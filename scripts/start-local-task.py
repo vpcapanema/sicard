@@ -16,7 +16,7 @@ from urllib.error import HTTPError, URLError
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = 'http://127.0.0.1:8083'
+URL = 'http://127.0.0.1:8730'
 
 
 def say(message):
@@ -122,7 +122,7 @@ def verificar_prontidao():
     except URLError as error:
         if isinstance(error.reason, ConnectionRefusedError):
             raise SystemExit(
-                'Nenhum servidor SICARD está escutando na porta 8083. '
+                'Nenhum servidor SICARD está escutando na porta 8730. '
                 'Execute a tarefa "SICARD: Iniciar servidor local".'
             ) from None
         raise SystemExit(f'Falha na conexão com {URL}: {error.reason}') from None
@@ -151,7 +151,7 @@ def main():
     counts = confirmar_bancos()
     say(f"Banco oficial confirmado por TLS: slt_db ({counts['slt_db']} projetos) e SIGMA ({counts['sigma_pli_qr53']} usuários).")
     try:
-        with socket.create_connection(('127.0.0.1', 8083), timeout=1):
+        with socket.create_connection(('127.0.0.1', 8730), timeout=1):
             occupied = True
     except OSError:
         occupied = False
@@ -165,19 +165,19 @@ def main():
         except (OSError, ValueError):
             healthy = False
         if healthy:
-            say('Servidor SICARD já disponível na porta 8083; reutilizando a instância existente.')
+            say('Servidor SICARD já disponível na porta 8730; reutilizando a instância existente.')
             say('Esta execução não administra nem encerra a instância existente.')
             if not options.no_browser:
                 open_browsers()
             return
-        raise SystemExit('Porta 8083 ocupada por um serviço que não respondeu como SICARD saudável. Encerre esse serviço antes de iniciar a task.')
+        raise SystemExit('Porta 8730 ocupada por um serviço que não respondeu como SICARD saudável. Encerre esse serviço antes de iniciar a task.')
     import uvicorn
     from uvicorn.supervisors import ChangeReload
     # Sem migrations ou processos extras de servidor. O auto-reload observa
     # apenas o codigo Python da aplicacao: os templates ja recarregam pelo Jinja
     # e vigiar a arvore inteira (dados, .venv, saidas) dispararia reinicios.
     config = uvicorn.Config(
-        'api.server:app', host='127.0.0.1', port=8083, env_file='.env',
+        'api.server:app', host='127.0.0.1', port=8730, env_file='.env',
         reload=True, reload_dirs=[str(ROOT / 'api')],
     )
     # Vincular a porta antes de supervisionar: se outro processo ja a ocupa, o

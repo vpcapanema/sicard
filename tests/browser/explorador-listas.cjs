@@ -16,7 +16,7 @@ await p.route('**/api/**',async r=>{
  if(path.endsWith('/configuracoes/risco'))return send({nome:'Risco',escopo:'analise',categorias:[{id:'risco',camadas:[{id:'base',nome:'Base'}]}],entradas:[{id:'nao-restaurar'}],operacao:'enriquecimento',nome_saida:'Não substituir',ausentes:[]});
  return send([]);
 });
-await p.goto('http://127.0.0.1:8083/restrict/geoespacial/extracao-atributos/',{waitUntil:'domcontentloaded'});
+await p.goto('http://127.0.0.1:8730/restrict/geoespacial/extracao-atributos/',{waitUntil:'domcontentloaded'});
 await p.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('#ea-category-select').options.length>1);
 await p.locator('#ea-input-browse').click();const d=p.locator('dialog.ea-storage-dialog');await d.locator('[data-file]').waitFor();
 assert.deepEqual(browse,['false']);assert.deepEqual(inventory,[]);assert.deepEqual(reads,[]);

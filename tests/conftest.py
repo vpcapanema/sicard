@@ -98,9 +98,9 @@ def politicas_sinteticas(monkeypatch):
     from api.repositories import usuario_politica_repository
     from uuid import uuid5, NAMESPACE_OID
     politicas = {
-        'ADMIN': {'area_restrita.visualizar': 'todos', 'administracao.configurar': 'todos', 'administracao.manter': 'todos'},
-        'GESTOR': {k: 'todos' for k in ('mad.visualizar','mad.operar','mocad.visualizar','mocad.reverter_status_inline','ferramentas.visualizar','ferramentas.operar')},
-        'ANALISTA': {k: 'todos' for k in ('mocad.visualizar','mocad.analisar','mocad.cadastrar_demanda','mocad.cadastrar_lote','mocad.solicitar_complementacao','mocad.excluir','mad.visualizar','operador.visualizar','ferramentas.visualizar','ferramentas.operar')},
+        'ADMIN': {'area_restrita.visualizar': 'todos', 'administracao.configurar': 'todos', 'administracao.manter': 'todos', 'mocad.excluir': 'todos'},
+        'GESTOR': {k: 'todos' for k in ('mad.visualizar','mad.operar','mocad.visualizar','mocad.reverter_status_inline','mocad.reorganizar_hierarquia','ferramentas.visualizar','ferramentas.operar')},
+        'ANALISTA': {k: 'todos' for k in ('mocad.visualizar','mocad.analisar','mocad.cadastrar_demanda','mocad.cadastrar_lote','mocad.solicitar_complementacao','mad.visualizar','operador.visualizar','ferramentas.visualizar','ferramentas.operar')},
         'OPERADOR': {k: 'proprios' for k in ('mocad.visualizar','mocad.cadastrar_demanda','operador.visualizar','operador.executar_acoes','solicitacao.cumprir')},
         'VISUALIZADOR': {'area_restrita.visualizar': 'todos'},
     }

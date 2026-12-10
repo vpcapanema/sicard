@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
         const dados = route.request().postDataJSON(); chamadas.push(dados);
         return route.fulfill({json:dados.versao ? {registrado:true} : {versao:'v1', hierarquizacao:'H', demandas:3}});
       });
-      await page.goto('http://127.0.0.1:8083/teste-registro');
+      await page.goto('http://127.0.0.1:8730/teste-registro');
       await page.evaluate(async fase => {
         const {instalarRegistro} = await import('/restrict/hierarquizacao/js/registrar-resultados-fase.js');
         window.confirmar = false;

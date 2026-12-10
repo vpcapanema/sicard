@@ -13,13 +13,167 @@
   const CODIGO_PLANO_OUTROS = "PLANO-OUTROS";
   const CODIGO_PROGRAMA_OUTROS = "PROG-OUTROS";
 
+  function isPlanoSetorial(plano) {
+    return plano?.abrangencia === "setorial";
+  }
+
+  /**
+   * Planos ativos que podem receber vínculo (gerais e setoriais), sem «Outros planos».
+   * Cada plano setorial vem logo depois do seu plano geral.
+   */
   function planosParaVinculo(list) {
-    return (list || []).filter((p) => p.id !== CODIGO_PLANO_OUTROS);
+    const planos = (list || []).filter((p) => p.id !== CODIGO_PLANO_OUTROS);
+    const setoriais = planos.filter(isPlanoSetorial);
+    const ordenados = [];
+    planos.filter((p) => !isPlanoSetorial(p)).forEach((geral) => {
+      ordenados.push(geral, ...setoriais.filter((s) => s.plano_geral_codigo === geral.id));
+    });
+    // Plano setorial cujo plano geral não está na lista continua selecionável.
+    return ordenados.concat(setoriais.filter((s) => !ordenados.includes(s)));
+  }
+
+  /** Planos gerais (multisetoriais) ativos: os únicos que podem ser pai de um plano setorial. */
+  function planosGeraisParaPlano(list) {
+    return (list || []).filter((p) => p.id !== CODIGO_PLANO_OUTROS && !isPlanoSetorial(p));
   }
 
   function programasParaVinculo(list) {
-    return (list || []).filter((p) => p.id !== CODIGO_PROGRAMA_OUTROS);
+    return (list || []).filter((p) => p.id !== CODIGO_PROGRAMA_OUTROS && !p.id?.startsWith(`${CODIGO_PROGRAMA_OUTROS}-`));
   }
+
+  function getPlanoVinculo(codigo) {
+    return planosCache.find((p) => p.id === codigo) || null;
+  }
+
+  function getProgramaVinculo(codigo) {
+    return programasCache.find((p) => p.id === codigo) || null;
+  }
+
+  /** Rótulo da opção: o plano setorial aparece como «Plano geral › Plano setorial». */
+  function planoOpcaoLabel(plano) {
+    if (!isPlanoSetorial(plano)) return plano.nome;
+    const geral = plano.plano_geral_nome || plano.plano_geral_codigo;
+    return geral ? `${geral} › ${plano.nome}` : plano.nome;
+  }
+
+  function planoNomeLabel(codigo, nome) {
+    if (!codigo) return "—";
+    const planoCat = SLTCatalog.getPlano(codigo);
+    if (planoCat) return `${planoCat.sigla} — ${planoCat.nome_oficial}`;
+    if (codigo === CODIGO_PLANO_OUTROS) return "Outros planos";
+    return nome || getPlanoVinculo(codigo)?.nome || codigo;
+  }
+
+  /** Plano geral e plano setorial do plano escolhido (geral ou setorial). */
+  function hierarquiaDoPlano(codigo) {
+    const plano = getPlanoVinculo(codigo);
+    if (isPlanoSetorial(plano)) {
+      return {
+        geral: planoNomeLabel(plano.plano_geral_codigo, plano.plano_geral_nome),
+        setorial: planoNomeLabel(plano.id, plano.nome),
+      };
+    }
+    return { geral: planoNomeLabel(codigo), setorial: "—" };
+  }
+
+  /** Programas vinculáveis do plano escolhido; sem plano, todos. */
+  function programasDoPlano(planoCodigo) {
+    const planos = new Set(planosParaVinculo(planosCache).map((p) => p.id));
+    return programasParaVinculo(programasCache).filter((p) => {
+      // Programa sem plano («Outros planos») só aparece enquanto nenhum plano é escolhido.
+      const planoValido = planos.has(p.plano_codigo) || (!planoCodigo && p.plano_codigo === CODIGO_PLANO_OUTROS);
+      return planoValido && (!planoCodigo || p.plano_codigo === planoCodigo);
+    });
+  }
+
+  /**
+   * Liga o plano (geral ou setorial) ao programa opcional do projeto:
+   * - a lista de programas mostra só os do plano escolhido;
+   * - programa escolhido preenche o plano;
+   * - plano trocado limpa o programa de outro plano.
+   */
+  function createPlanoProgramaCascade({ plano, programa, isAtivo, onChange }) {
+    const refresh = () => {
+      const planoCodigo = plano.value;
+      const programas = programasDoPlano(planoCodigo);
+      const atual = programa.value;
+      fillSelect(
+        programa,
+        programas,
+        "id",
+        (p) => p.nome,
+        programas.length
+          ? "Sem programa"
+          : planoCodigo ? "Nenhum programa cadastrado neste plano" : "Nenhum programa cadastrado"
+      );
+      programa.value = programas.some((p) => p.id === atual) ? atual : "";
+      programa.disabled = !isAtivo() || programas.length === 0;
+      syncFieldFilledState(programa);
+    };
+    plano.addEventListener("change", () => {
+      if (programa.value && getProgramaVinculo(programa.value)?.plano_codigo !== plano.value) programa.value = "";
+      refresh();
+      onChange();
+    });
+    programa.addEventListener("change", () => {
+      const prog = getProgramaVinculo(programa.value);
+      if (prog && [...plano.options].some((o) => o.value === prog.plano_codigo)) {
+        plano.value = prog.plano_codigo;
+        syncFieldFilledState(plano);
+      }
+      refresh();
+      onChange();
+    });
+    return { refresh };
+  }
+
+  /**
+   * «Plano geral» e «Plano setorial» visíveis gravam no select oculto do plano
+   * (`alvo`), que segue como valor efetivo do vínculo: setorial, se escolhido;
+   * senão, o geral.
+   */
+  function createPlanoGeralSetorialPicker({ alvo, geral, setorial }) {
+    const setoriaisDe = (codigo) => planosParaVinculo(planosCache).filter((p) => isPlanoSetorial(p) && p.plano_geral_codigo === codigo);
+    const preencherSetorial = () => {
+      const lista = geral.value ? setoriaisDe(geral.value) : [];
+      const atual = setorial.value;
+      fillSelect(setorial, lista, "id", (p) => p.nome,
+        !geral.value ? "Selecione primeiro o plano geral"
+          : lista.length ? "Nenhum — vínculo direto ao plano geral" : "Nenhum plano setorial neste plano geral");
+      setorial.value = lista.some((p) => p.id === atual) ? atual : "";
+      setorial.disabled = alvo.disabled || lista.length === 0;
+      syncFieldFilledState(setorial);
+    };
+    const gravar = () => {
+      alvo.value = setorial.value || geral.value;
+      syncFieldFilledState(alvo);
+      alvo.dispatchEvent(new Event("change"));
+    };
+    /* Reflete o valor efetivo (programa escolhido, link do catálogo, reset). */
+    const sincronizar = () => {
+      const plano = getPlanoVinculo(alvo.value);
+      geral.value = isPlanoSetorial(plano) ? plano.plano_geral_codigo || "" : alvo.value || "";
+      geral.disabled = alvo.disabled;
+      geral.required = alvo.required;
+      syncFieldFilledState(geral);
+      preencherSetorial();
+      setorial.value = isPlanoSetorial(plano) ? plano.id : "";
+      syncFieldFilledState(setorial);
+    };
+    const preencher = () => {
+      const gerais = planosParaVinculo(planosCache).filter((p) => !isPlanoSetorial(p));
+      fillSelect(geral, gerais, "id", (p) => p.nome, gerais.length ? "Selecione o plano geral…" : "Nenhum plano cadastrado");
+      sincronizar();
+    };
+    geral.addEventListener("change", () => { setorial.value = ""; preencherSetorial(); gravar(); });
+    setorial.addEventListener("change", gravar);
+    alvo.addEventListener("change", sincronizar);
+    return { preencher, sincronizar };
+  }
+
+  let pgPlanoPicker = null;
+  let pjPlanoPicker = null;
+  let pjHierarquia = null;
   let plAbr = null;
   let pgAbr = null;
   let currentProjetoStep = 1;
@@ -31,6 +185,7 @@
   let currentTipoDemandante = "institucional";
 
   const TERRITORIO_TIPO_NOME = {
+    estado: "Estado",
     municipio: "Município",
     regiao_governo: "Região de Governo",
     regiao_administrativa: "Região Administrativa",
@@ -659,31 +814,35 @@
     if (choice === "sim") revealProgramaStep(2);
   }
 
+  /** Programa escolhido: vínculo ao programa. Sem programa: vínculo direto ao plano (geral ou setorial). */
   function getPjVinculoTipo() {
-    return document.querySelector('input[name="pj-vinculo-tipo"]:checked')?.value || "programa";
+    return $("#programa")?.value ? "programa" : "plano";
   }
 
   function getProjetoPlanoId() {
     if (isPjVinculoAtivo()) {
-      if (getPjVinculoTipo() === "plano") {
-        return $("#pj-plano-vinculo")?.value || null;
-      }
-      const prog = getSelectedPrograma();
-      return prog?.plano_codigo || "";
+      return $("#pj-plano-vinculo")?.value || getSelectedPrograma()?.plano_codigo || "";
     }
     return CODIGO_PLANO_OUTROS;
   }
 
   function getProjetoDiretoriaId() {
     if (isPjVinculoAtivo()) {
-      if (getPjVinculoTipo() === "plano") {
-        const planoApi = planosCache.find((p) => p.id === $("#pj-plano-vinculo")?.value);
-        return planoApi?.diretoria_id || "";
-      }
       const prog = getSelectedPrograma();
-      return prog?.diretoria_id || "";
+      if (prog?.diretoria_id) return prog.diretoria_id;
+      return planosCache.find((p) => p.id === getProjetoPlanoId())?.diretoria_id || "";
     }
     return planosCache.find((p) => p.id === CODIGO_PLANO_OUTROS)?.diretoria_id || "DIR-PLAN";
+  }
+
+  function resetHierarquiaSelects(selects) {
+    selects.forEach((sel) => {
+      if (!sel) return;
+      sel.value = "";
+      sel.required = false;
+      sel.disabled = true;
+      syncFieldFilledState(sel);
+    });
   }
 
   function updatePgVinculoPanel() {
@@ -691,72 +850,38 @@
     const sel = $("#pg-plano");
     if (!sel) return;
     if (!active) {
-      sel.value = "";
-      sel.required = false;
-      sel.disabled = true;
-      syncFieldFilledState(sel);
+      resetHierarquiaSelects([sel]);
+      pgPlanoPicker?.sincronizar();
       updateProgramaStrategicContext();
       syncProgramaPanelsVisibility();
       loadParentSpatialConstraint(null);
       return;
     }
-    sel.disabled = planosCache.length === 0;
+    sel.disabled = planosParaVinculo(planosCache).length === 0;
     sel.required = true;
     syncFieldFilledState(sel);
+    pgPlanoPicker?.sincronizar();
     syncProgramaPanelsVisibility();
   }
 
   function updatePjVinculoPanel() {
     const active = isPjVinculoAtivo();
-    const tipo = getPjVinculoTipo();
-    $("#pj-bloco-programa")?.classList.toggle("hidden", tipo !== "programa");
-    $("#pj-bloco-plano")?.classList.toggle("hidden", tipo !== "plano");
-
-    const progSel = $("#programa");
     const planoSel = $("#pj-plano-vinculo");
-
     if (!active) {
-      if (progSel) {
-        progSel.value = "";
-        progSel.required = false;
-        progSel.disabled = true;
-      }
-      if (planoSel) {
-        planoSel.value = "";
-        planoSel.required = false;
-        planoSel.disabled = true;
-      }
-      syncFieldFilledState(progSel);
-      syncFieldFilledState(planoSel);
+      resetHierarquiaSelects([planoSel, $("#programa")]);
+      pjPlanoPicker?.sincronizar();
       updateProjetoStrategicContext();
       syncProjetoPanelsVisibility();
       loadParentSpatialConstraint(null);
       return;
     }
-
-    if (tipo === "programa") {
-      if (progSel) {
-        progSel.disabled = programasCache.length === 0;
-        progSel.required = true;
-      }
-      if (planoSel) {
-        planoSel.value = "";
-        planoSel.required = false;
-        planoSel.disabled = true;
-      }
-    } else {
-      if (planoSel) {
-        planoSel.disabled = planosCache.length === 0;
-        planoSel.required = true;
-      }
-      if (progSel) {
-        progSel.value = "";
-        progSel.required = false;
-        progSel.disabled = true;
-      }
+    if (planoSel) {
+      planoSel.disabled = planosParaVinculo(planosCache).length === 0;
+      planoSel.required = true;
+      syncFieldFilledState(planoSel);
     }
-    syncFieldFilledState(progSel);
-    syncFieldFilledState(planoSel);
+    pjPlanoPicker?.sincronizar();
+    pjHierarquia?.refresh();
     updateProjetoStrategicContext();
     syncProjetoPanelsVisibility();
   }
@@ -776,12 +901,9 @@
 
     if (step === 2) {
       if (!isPjVinculoAtivo()) return true;
-      if (getPjVinculoTipo() === "programa" && !$("#programa").value) {
-        showToast("Selecione o programa de referência estratégica.");
-        return false;
-      }
-      if (getPjVinculoTipo() === "plano" && !$("#pj-plano-vinculo").value) {
-        showToast("Selecione o plano de referência estratégica.");
+      // Programa sem plano («Outros planos») dispensa a escolha do plano.
+      if (!$("#pj-plano-vinculo").value && !$("#programa").value) {
+        showToast("Selecione o plano ou o programa do vínculo.");
         return false;
       }
       return true;
@@ -1083,7 +1205,10 @@
     if (!vinculoAtivo) return;
 
     if (!plano) {
-      hint.textContent = "Selecione o plano ou o programa do vínculo para classificar a demanda.";
+      // Plano cadastrado fora do catálogo SLT não tem frente nem eixo.
+      hint.textContent = planoId
+        ? `O plano ${planoNomeLabel(planoId)} não possui frente ou eixo para classificar a demanda.`
+        : "Selecione o plano ou o programa do vínculo para classificar a demanda.";
       hint.classList.remove("hidden");
       return;
     }
@@ -1196,14 +1321,9 @@
     renderInheritedBlock(
       block,
       [
-        { label: "Diretoria", value: dir?.nome_oficial || planoApi.diretoria_id },
-        {
-          label: "Plano",
-          value: planoCat
-            ? `${planoCat.sigla} — ${planoCat.nome_oficial}`
-            : planoApi.nome,
-        },
-        { label: "Instituição interessada", value: planoApi.responsavel || "—" },
+        { label: "Diretoria", value: dir?.nome_oficial || planoApi.diretoria_id || "—" },
+        { label: "Plano geral", value: hierarquiaDoPlano(planoCodigo).geral },
+        { label: "Plano setorial", value: hierarquiaDoPlano(planoCodigo).setorial },
         {
           label: "Horizonte",
           value: planoCat?.horizonte ? `Até ${planoCat.horizonte}` : "—",
@@ -1229,70 +1349,38 @@
       return;
     }
 
-    const tipo = getPjVinculoTipo();
-
-    if (tipo === "programa") {
-      const prog = getSelectedPrograma();
-      if (!prog) {
-        renderInheritedBlock(block, []);
-        if (empty) empty.classList.remove("hidden");
-        updateClassificacaoUI();
-        updateCarteiras();
-        syncProjetoParentSpatialConstraint();
-        return;
-      }
-
-      if (empty) empty.classList.add("hidden");
-      const dir = cat.diretorias.find((x) => x.id === prog.diretoria_id);
-      const planoCat = SLTCatalog.getPlano(prog.plano_codigo);
-
-      renderInheritedBlock(
-        block,
-        [
-          { label: "Programa", value: prog.nome },
-          { label: "Plano", value: prog.plano_nome || planoCat?.nome_oficial || prog.plano_codigo },
-          { label: "Diretoria", value: dir?.nome_oficial || prog.diretoria_id || "—" },
-          {
-            label: "Classificação do plano",
-            value: planoCat
-              ? `${planoCat.sigla} (${planoCat.classificacao_pos_projeto || "—"})`
-              : "—",
-          },
-        ],
-        buildPlanoCatalogLinks(prog.plano_codigo, prog.diretoria_id)
-      );
-    } else {
-      const planoCodigo = $("#pj-plano-vinculo")?.value;
-      const planoApi = planosCache.find((p) => p.id === planoCodigo);
-      const planoCat = SLTCatalog.getPlano(planoCodigo);
-
-      if (!planoCodigo || !planoApi) {
-        renderInheritedBlock(block, []);
-        if (empty) empty.classList.remove("hidden");
-        updateClassificacaoUI();
-        updateCarteiras();
-        syncProjetoParentSpatialConstraint();
-        return;
-      }
-
-      if (empty) empty.classList.add("hidden");
-      const dir = cat.diretorias.find((x) => x.id === planoApi.diretoria_id);
-
-      renderInheritedBlock(
-        block,
-        [
-          { label: "Plano", value: planoCat ? `${planoCat.sigla} — ${planoCat.nome_oficial}` : planoApi.nome },
-          { label: "Diretoria", value: dir?.nome_oficial || planoApi.diretoria_id || "—" },
-          {
-            label: "Classificação do plano",
-            value: planoCat
-              ? `${planoCat.sigla} (${planoCat.classificacao_pos_projeto || "—"})`
-              : "—",
-          },
-        ],
-        buildPlanoCatalogLinks(planoCodigo, planoApi.diretoria_id)
-      );
+    const prog = getSelectedPrograma();
+    const planoCodigo = getProjetoPlanoId();
+    if (!prog && !planoCodigo) {
+      renderInheritedBlock(block, []);
+      if (empty) empty.classList.remove("hidden");
+      updateClassificacaoUI();
+      updateCarteiras();
+      syncProjetoParentSpatialConstraint();
+      return;
     }
+
+    if (empty) empty.classList.add("hidden");
+    const diretoriaId = getProjetoDiretoriaId();
+    const dir = cat.diretorias.find((x) => x.id === diretoriaId);
+    const planoCat = SLTCatalog.getPlano(planoCodigo);
+    const hierarquia = hierarquiaDoPlano(planoCodigo);
+    renderInheritedBlock(
+      block,
+      [
+        { label: "Plano geral", value: hierarquia.geral },
+        { label: "Plano setorial", value: hierarquia.setorial },
+        { label: "Programa", value: prog ? prog.nome : "Outros programas do plano" },
+        { label: "Diretoria", value: dir?.nome_oficial || diretoriaId || "—" },
+        {
+          label: "Classificação do plano",
+          value: planoCat
+            ? `${planoCat.sigla} (${planoCat.classificacao_pos_projeto || "—"})`
+            : "—",
+        },
+      ],
+      buildPlanoCatalogLinks(planoCodigo, diretoriaId)
+    );
 
     updateClassificacaoUI();
     updateCarteiras();
@@ -1308,11 +1396,9 @@
       updatePjVinculoPanel();
       $("#programa").value = programa;
       $("#programa").dispatchEvent(new Event("change"));
-    } else if (planoParam && planosCache.some((p) => p.id === planoParam)) {
+    } else if (planoParam && planosParaVinculo(planosCache).some((p) => p.id === planoParam)) {
       // Links dos catálogos: vínculo direto ao plano + frente/eixo/corredor TIC já escolhidos.
       setPjVinculo(true);
-      const tipoPlano = document.querySelector('input[name="pj-vinculo-tipo"][value="plano"]');
-      if (tipoPlano) tipoPlano.checked = true;
       updatePjVinculoPanel();
       $("#pj-plano-vinculo").value = planoParam;
       $("#pj-plano-vinculo").dispatchEvent(new Event("change"));
@@ -1396,8 +1482,8 @@
       await loadParentSpatialConstraint(null);
       return;
     }
-    if (getPjVinculoTipo() === "programa") {
-      const prog = getSelectedPrograma();
+    const prog = getSelectedPrograma();
+    if (prog) {
       if (!prog?.unidades_espaciais?.length) {
         await loadParentSpatialConstraint(null);
         return;
@@ -1409,7 +1495,7 @@
       });
       return;
     }
-    const plano = planosCache.find((p) => p.id === $("#pj-plano-vinculo")?.value);
+    const plano = planosCache.find((p) => p.id === getProjetoPlanoId());
     if (!plano?.unidades_espaciais?.length) {
       await loadParentSpatialConstraint(null);
       return;
@@ -1616,15 +1702,11 @@
     );
 
     const planoApi = planosCache.find((p) => p.id === $("#pg-plano")?.value);
-    const planoCat = SLTCatalog.getPlano($("#pg-plano")?.value);
     $("#pg-review-sec-contexto")?.classList.toggle("hidden", !vinculoAtivo);
     if (vinculoAtivo) {
-      setPgReviewText(
-        "pg-review-plano",
-        planoCat
-          ? `${planoCat.sigla} — ${planoCat.nome_oficial}`
-          : planoApi?.nome || "—"
-      );
+      const hierarquia = planoApi ? hierarquiaDoPlano(planoApi.id) : { geral: "—", setorial: "—" };
+      setPgReviewText("pg-review-plano", hierarquia.geral);
+      setPgReviewText("pg-review-plano-setorial", hierarquia.setorial);
       const cat = SLTCatalog.catalog;
       const dir = planoApi ? cat.diretorias.find((x) => x.id === planoApi.diretoria_id) : null;
       setPgReviewText("pg-review-diretoria", dir?.nome_oficial || planoApi?.diretoria_id || "—");
@@ -1645,6 +1727,14 @@
     setPgReviewText("pg-review-email", $("#pg-rep_email")?.value || "—");
     setPgReviewText("pg-review-telefone", $("#pg-rep_telefone")?.value || "—");
 
+    const capex = parseMoedaBr($("#pg-capex")?.value);
+    const prazo = $("#pg-prazo")?.value;
+    setPgReviewText("pg-review-maturidade", $("#pg-maturidade")?.value || "—");
+    setPgReviewText("pg-review-capex", capex != null ? formatMoedaBr(capex) : "—");
+    setPgReviewText("pg-review-base-capex", $("#pg-base-capex")?.value || "—");
+    setPgReviewText("pg-review-prazo", prazo ? `${prazo} meses` : "—");
+    setPgReviewText("pg-review-base-prazo", $("#pg-base-prazo")?.value || "—");
+
     renderProgramaAbrangenciaReview();
 
     const containment = pgAbr?.getContainment?.();
@@ -1659,8 +1749,11 @@
     const form = $("#form-programa");
     if (!form) return;
 
-    ["pg-nome", "pg-descricao", "pg-objetivo"].forEach((id) => {
+    ["pg-nome", "pg-descricao", "pg-objetivo", "pg-capex", "pg-prazo"].forEach((id) => {
       form.querySelector(`#${id}`)?.addEventListener("input", renderProgramaReview);
+    });
+    ["pg-maturidade", "pg-base-capex", "pg-base-prazo"].forEach((id) => {
+      form.querySelector(`#${id}`)?.addEventListener("change", renderProgramaReview);
     });
 
     $$('input[name="pg-vinculo"]').forEach((el) => {
@@ -1707,20 +1800,12 @@
 
     const contextoRows = [];
     if (isPjVinculoAtivo()) {
-      if (getPjVinculoTipo() === "programa") {
-        contextoRows.push(reviewRow("Programa vinculado", escapeHtml(prog?.nome || "—")));
-        contextoRows.push(
-          reviewRow(
-            "Plano (herdado)",
-            plano
-              ? escapeHtml(`${plano.sigla} — ${plano.nome_oficial}`)
-              : escapeHtml(prog?.plano_nome || "—")
-          )
-        );
-      } else {
-        const planoApi = planosCache.find((p) => p.id === $("#pj-plano-vinculo")?.value);
-        contextoRows.push(reviewRow("Plano vinculado", escapeHtml(planoApi?.nome || "—")));
-      }
+      const planoCodigo = getProjetoPlanoId();
+      const hierarquia = planoCodigo ? hierarquiaDoPlano(planoCodigo) : { geral: "—", setorial: "—" };
+      const programaLabel = prog ? prog.nome : planoCodigo ? "Outros programas do plano" : "—";
+      contextoRows.push(reviewRow("Plano geral", escapeHtml(hierarquia.geral)));
+      contextoRows.push(reviewRow("Plano setorial", escapeHtml(hierarquia.setorial)));
+      contextoRows.push(reviewRow("Programa", escapeHtml(programaLabel)));
     } else {
       contextoRows.push(
         reviewRow(
@@ -1728,12 +1813,7 @@
           escapeHtml(labelById(cat.diretorias, getProjetoDiretoriaId(), "nome_oficial"))
         )
       );
-      contextoRows.push(
-        reviewRow(
-          "Plano",
-          plano ? escapeHtml(`${plano.sigla} — ${plano.nome_oficial}`) : "—"
-        )
-      );
+      contextoRows.push(reviewRow("Plano", escapeHtml(planoNomeLabel(CODIGO_PLANO_OUTROS))));
     }
 
     const proponenteRows = [
@@ -1767,10 +1847,15 @@
     const valorGlobal = parseMoedaBr($("#prj-capex").value);
     const fmtDataBr = (v) => { const p = String(v).slice(0, 10).split("-"); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : v; };
     const fmtMoedaBr = (v) => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const prazo = $("#prj-prazo").value;
     const vigenciaRows = [
       reviewRow("Vigência início", escapeHtml(vigIni ? fmtDataBr(vigIni) : "—")),
       reviewRow("Vigência fim", escapeHtml(vigFim ? fmtDataBr(vigFim) : "—")),
+      reviewRow("Grau de maturidade do projeto", escapeHtml($("#prj-maturidade").value || "—")),
       reviewRow("Capex — custo estimado para implantação", escapeHtml(valorGlobal != null ? fmtMoedaBr(valorGlobal) : "—")),
+      reviewRow("Grau de definição do custo de implantação", escapeHtml($("#prj-base-capex").value || "—")),
+      reviewRow("Prazo estimado até a entrada em operação", escapeHtml(prazo !== "" ? `${prazo} meses` : "—")),
+      reviewRow("Grau de definição do prazo de implantação", escapeHtml($("#prj-base-prazo").value || "—")),
     ];
 
     const containment = SLTGeometria.getContainment?.();
@@ -1841,8 +1926,7 @@
       vinculo_tipo: isPjVinculoAtivo() ? getPjVinculoTipo() : null,
       diretoria_id: getProjetoDiretoriaId(),
       plano_id: getProjetoPlanoId(),
-      programa_codigo:
-        isPjVinculoAtivo() && getPjVinculoTipo() === "programa" ? $("#programa").value : null,
+      programa_codigo: isPjVinculoAtivo() ? $("#programa").value || null : null,
       nome: $("#nome").value.trim(),
       descricao: $("#descricao").value.trim(),
       geometria: geom ? { tipo: geom.tipo, coordinates: geom.coordinates } : null,
@@ -1910,52 +1994,27 @@
     if (demandaPrivada) selectTipo("projeto");
   }
 
-  function updateProgramasSelect() {
-    const sel = $("#programa");
-    const items = programasParaVinculo(programasCache);
-    const placeholder = items.length
-      ? "Selecione o programa…"
-      : "Nenhum programa cadastrado";
-    fillSelect(sel, items, "id", (p) => {
-      const plano = p.plano_nome ? ` (${p.plano_nome})` : "";
-      return `${p.nome}${plano}`;
-    }, placeholder);
-    if (!isPjVinculoAtivo() || getPjVinculoTipo() !== "programa") {
-      sel.disabled = true;
-      sel.required = false;
-    } else {
-      sel.disabled = items.length === 0;
-      sel.required = true;
-    }
-  }
-
   async function loadPlanosCache() {
     try {
       planosCache = await SLTDemandasApi.listPlanosVinculaveis();
     } catch (err) {
       planosCache = [];
     }
-    const pgSel = $("#pg-plano");
     const planosVinculo = planosParaVinculo(planosCache);
-    if (pgSel) {
+    ["#pg-plano", "#pj-plano-vinculo"].forEach((selector) => {
+      const sel = $(selector);
+      if (!sel) return;
       fillSelect(
-        pgSel,
+        sel,
         planosVinculo,
         "id",
-        (p) => p.nome,
-        planosVinculo.length ? "Selecione um plano cadastrado…" : "Nenhum plano cadastrado"
+        planoOpcaoLabel,
+        planosVinculo.length ? "Selecione o plano…" : "Nenhum plano cadastrado"
       );
-    }
-    const pjSel = $("#pj-plano-vinculo");
-    if (pjSel) {
-      fillSelect(
-        pjSel,
-        planosVinculo,
-        "id",
-        (p) => p.nome,
-        planosVinculo.length ? "Selecione um plano cadastrado…" : "Nenhum plano cadastrado"
-      );
-    }
+    });
+    fillPlanoGeralSelect();
+    pgPlanoPicker?.preencher();
+    pjPlanoPicker?.preencher();
     updatePgVinculoPanel();
     updatePjVinculoPanel();
   }
@@ -1966,7 +2025,8 @@
     } catch (err) {
       programasCache = [];
     }
-    updateProgramasSelect();
+    if (isPjVinculoAtivo()) pjHierarquia?.refresh();
+    else resetHierarquiaSelects([$("#programa")]);
   }
 
   function initTipoSelector() {
@@ -1981,10 +2041,100 @@
     });
   }
 
+  const ABRANGENCIA_SETORIAL_LABEL = {
+    multisetorial: "Multisetorial (plano geral)",
+    setorial: "Setorial (plano setorial)",
+  };
+
+  function getPlanoAbrangenciaSetorial() {
+    return $("#pl-abrangencia-setorial")?.value === "setorial" ? "setorial" : "multisetorial";
+  }
+
+  /** Plano geral só existe para o plano setorial: o campo aparece e passa a ser obrigatório. */
+  function syncPlanoAbrangenciaSetorial() {
+    const setorial = getPlanoAbrangenciaSetorial() === "setorial";
+    const sel = $("#pl-plano-geral");
+    $("#pl-plano-geral-campo")?.classList.toggle("hidden", !setorial);
+    if (!sel) return;
+    if (!setorial) sel.value = "";
+    sel.required = setorial;
+    sel.disabled = !setorial || planosGeraisParaPlano(planosCache).length === 0;
+    syncFieldFilledState(sel);
+  }
+
+  function fillPlanoGeralSelect() {
+    const sel = $("#pl-plano-geral");
+    if (!sel) return;
+    const atual = sel.value;
+    const gerais = planosGeraisParaPlano(planosCache);
+    fillSelect(sel, gerais, "id", (p) => p.nome, gerais.length ? "Selecione o plano geral…" : "Nenhum plano geral cadastrado");
+    sel.value = gerais.some((p) => p.id === atual) ? atual : "";
+    syncPlanoAbrangenciaSetorial();
+  }
+
+  function renderPlanoReview() {
+    const review = $("#pl-review");
+    if (!review) return;
+    const cat = SLTCatalog.catalog;
+    const inst = SLTSigmaRead.findInstituicao(instituicoes, $("#pl-instituicao").value);
+    const rep = representanteSelecionado($("#pl-representante").value);
+    const abrangencia = getPlanoAbrangenciaSetorial();
+    const planoGeral = getPlanoVinculo($("#pl-plano-geral").value);
+    const vigIni = $("#pl-vig-ini").value;
+    const vigFim = $("#pl-vig-fim").value;
+    const valor = parseMoedaBr($("#pl-valor").value);
+    const prazo = $("#pl-prazo").value;
+    const fmtDataBr = (v) => v.split("-").reverse().join("/");
+
+    const contextoRows = [reviewRow("Abrangência setorial", escapeHtml(ABRANGENCIA_SETORIAL_LABEL[abrangencia]))];
+    if (abrangencia === "setorial") {
+      contextoRows.push(reviewRow("Plano geral", escapeHtml(planoGeral ? planoGeral.nome : "—")));
+    }
+    contextoRows.push(
+      reviewRow("Diretoria", escapeHtml(labelById(cat.diretorias, $("#pl-diretoria").value, "nome_oficial")))
+    );
+
+    review.innerHTML = [
+      reviewSection(
+        "Informações cadastrais",
+        [
+          reviewRow("Nome do plano", escapeHtml($("#pl-nome").value.trim() || "—")),
+          reviewRow("Descrição", escapeHtml($("#pl-descricao").value.trim() || "—")),
+          reviewRow("Objetivo estratégico", escapeHtml($("#pl-objetivo").value.trim() || "—")),
+        ].join("")
+      ),
+      reviewSection("Contexto institucional estratégico", contextoRows.join("")),
+      reviewSection(
+        "Proponente do cadastro",
+        [
+          reviewRow("Instituição interessada", escapeHtml(inst ? SLTSigmaRead.labelInstituicao(inst) : "—")),
+          reviewRow("CNPJ", escapeHtml($("#pl-cnpj").value || "—")),
+          reviewRow("Representante", escapeHtml(rep.nome || "—")),
+          reviewRow("E-mail", escapeHtml($("#pl-rep_email").value || "—")),
+          reviewRow("Telefone", escapeHtml($("#pl-rep_telefone").value || "—")),
+        ].join("")
+      ),
+      reviewSection(
+        "Vigência e recursos",
+        [
+          reviewRow("Vigência início", escapeHtml(vigIni ? fmtDataBr(vigIni) : "—")),
+          reviewRow("Vigência fim", escapeHtml(vigFim ? fmtDataBr(vigFim) : "—")),
+          reviewRow("Valor total previsto para execução do plano", escapeHtml(valor != null ? formatMoedaBr(valor) : "—")),
+          reviewRow("Grau de maturidade do plano", escapeHtml($("#pl-maturidade").value || "—")),
+          reviewRow("Prazo estimado até a aprovação ou início da vigência", escapeHtml(prazo !== "" ? `${prazo} meses` : "—")),
+          reviewRow("Grau de definição do horizonte temporal", escapeHtml($("#pl-base-prazo").value || "—")),
+        ].join("")
+      ),
+      reviewSection("Área de abrangência", formatAbrangenciaPrincipalRows(plAbr?.getSelectedItems?.()).join("")),
+    ].join("");
+  }
+
   function validarPlano() {
     let erro = null;
     if (!$("#pl-nome").value.trim() || !$("#pl-descricao").value.trim() || !$("#pl-diretoria").value) {
       erro = "Preencha nome, descrição e diretoria do plano.";
+    } else if (getPlanoAbrangenciaSetorial() === "setorial" && !$("#pl-plano-geral").value) {
+      erro = "Selecione o plano geral do plano setorial.";
     } else if (!$("#pl-instituicao").value) {
       erro = "Selecione a instituição interessada.";
     } else if (!$("#pl-representante").value) {
@@ -2005,6 +2155,12 @@
       nome: $("#pl-nome").value.trim(),
       descricao: $("#pl-descricao").value.trim(),
       objetivo_estrategico: $("#pl-objetivo").value.trim() || null,
+      abrangencia: getPlanoAbrangenciaSetorial(),
+      plano_geral_codigo: getPlanoAbrangenciaSetorial() === "setorial" ? $("#pl-plano-geral").value : null,
+      // A instituição responsável pelo plano é a instituição interessada.
+      responsaveis: inst.instituicao_id
+        ? [{ instituicao_id: inst.instituicao_id, instituicao_label: inst.instituicao_label, instituicao_cnpj: inst.instituicao_cnpj }]
+        : [],
       ...inst,
       pessoa_id: rep.pessoa_id,
       representante: rep.representante,
@@ -2060,6 +2216,11 @@
     $("#pl-representante").addEventListener("change", () =>
       onRepresentanteFieldChange("#pl-representante", "#pl-rep_email", "#pl-rep_telefone")
     );
+    $("#pl-abrangencia-setorial").addEventListener("change", syncPlanoAbrangenciaSetorial);
+    // A revisão acompanha o preenchimento; o clique cobre unidades e responsáveis removidos.
+    ["input", "change", "click"].forEach((evento) =>
+      $("#form-plano").addEventListener(evento, () => requestAnimationFrame(renderPlanoReview))
+    );
 
     $("#form-plano").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -2107,6 +2268,10 @@
     $$('input[name="pg-vinculo"]').forEach((el) => {
       el.addEventListener("change", onPgVinculoChoice);
     });
+    pgPlanoPicker = createPlanoGeralSetorialPicker({
+      alvo: $("#pg-plano"), geral: $("#pg-plano-geral"), setorial: $("#pg-plano-setorial"),
+    });
+    pgPlanoPicker.preencher();
     $("#pg-plano")?.addEventListener("change", updateProgramaStrategicContext);
     $("#pg-instituicao").addEventListener("change", onProgramaInstituicaoChange);
     $("#pg-representante").addEventListener("change", () => {
@@ -2169,11 +2334,16 @@
     $$('input[name="pj-vinculo"]').forEach((el) => {
       el.addEventListener("change", onPjVinculoChoice);
     });
-    $$('input[name="pj-vinculo-tipo"]').forEach((el) => {
-      el.addEventListener("change", updatePjVinculoPanel);
+    pjPlanoPicker = createPlanoGeralSetorialPicker({
+      alvo: $("#pj-plano-vinculo"), geral: $("#pj-plano-geral"), setorial: $("#pj-plano-setorial"),
     });
-    $("#programa").addEventListener("change", updateProjetoStrategicContext);
-    $("#pj-plano-vinculo")?.addEventListener("change", updateProjetoStrategicContext);
+    pjPlanoPicker.preencher();
+    pjHierarquia = createPlanoProgramaCascade({
+      plano: $("#pj-plano-vinculo"),
+      programa: $("#programa"),
+      isAtivo: isPjVinculoAtivo,
+      onChange: () => { pjPlanoPicker.sincronizar(); updateProjetoStrategicContext(); },
+    });
 
     updateClassificacaoUI();
 

@@ -25,7 +25,7 @@ from api.services.campos_demanda import (
     normalizar_projeto,
     resolver_nomes_registros,
 )
-from api.services.hierarquia_outros import resolve_programa_pai_id
+from api.services.hierarquia_outros import resolve_plano_pai_id, resolve_programa_pai_id
 from api.services.patch_helpers import apply_instituicao, apply_representante, resolve_representante
 from api.services.reprovacao import validar_reprovacao
 from api.schemas.demanda import DemandaCreateSchema, DemandaResponseSchema, DemandaUpdateSchema, GeometriaSchema, RepresentanteSchema
@@ -154,23 +154,27 @@ def _build_persist_row(
     geom_tipo, geom_json = _geometria_to_geojson_str(
         payload.geometria.model_dump() if payload.geometria else None
     )
-    if payload.vinculo_institucional and payload.vinculo_tipo not in {"programa", "plano"}:
+    vinculo_tipo = payload.vinculo_tipo
+    if payload.vinculo_institucional and vinculo_tipo not in {"programa", "plano"}:
         raise DemandaValidationError("Selecione o tipo de vínculo institucional.", field="vinculo_tipo")
 
-    programa_id = resolve_programa_pai_id(
-        programa_codigo=payload.programa_codigo,
-        vinculo_institucional=bool(payload.vinculo_institucional),
-        vinculo_tipo=payload.vinculo_tipo,
-    )
     plano_id = (payload.plano_id or "").strip()
     diretoria_id = (payload.diretoria_id or "").strip()
-    if payload.vinculo_institucional and payload.vinculo_tipo == "programa":
+    programa_codigo = (payload.programa_codigo or "").strip() or None
+
+    if payload.vinculo_institucional and vinculo_tipo == "programa":
+        if not programa_codigo:
+            raise DemandaValidationError(
+                "Selecione o programa cadastrado ou indique que não há vínculo institucional.",
+                field="programa_codigo",
+            )
         from api.repositories import programa_repository
-        parent = programa_repository.get_by_codigo(payload.programa_codigo)
+        # Valida existência e elegibilidade antes de herdar plano e diretoria.
+        resolve_programa_pai_id(programa_codigo=programa_codigo, vinculo_institucional=True, vinculo_tipo="programa")
+        parent = programa_repository.get_by_codigo(programa_codigo)
         plano_id = parent["plano_codigo"]
         diretoria_id = str(parent["diretoria_id"])
-    if payload.vinculo_institucional and payload.vinculo_tipo == "plano":
-        from api.services.hierarquia_outros import resolve_plano_pai_id
+    if payload.vinculo_institucional and vinculo_tipo == "plano":
         resolve_plano_pai_id(plano_codigo=plano_id, vinculo_institucional=True)
         diretoria_id = str(plano_repository.get_by_codigo(plano_id)["diretoria_id"])
     classificacao = payload.classificacao
@@ -185,21 +189,19 @@ def _build_persist_row(
         diretoria_id = str(plano_outros["diretoria_id"])
         classificacao = None
 
-    if (
-        payload.vinculo_institucional
-        and payload.vinculo_tipo == "programa"
-        and not (payload.programa_codigo or "").strip()
-    ):
-        raise DemandaValidationError(
-            "Selecione o programa cadastrado ou indique que não há vínculo institucional.",
-            field="programa_codigo",
-        )
+    # Sem programa, o projeto vai para o «Outros programas» do seu plano.
+    programa_id = resolve_programa_pai_id(
+        programa_codigo=programa_codigo,
+        vinculo_institucional=bool(payload.vinculo_institucional),
+        vinculo_tipo=vinculo_tipo,
+        plano_codigo=plano_id,
+    )
 
     if not diretoria_id:
         raise DemandaValidationError("Diretoria é obrigatória.", field="diretoria_id")
     if not plano_id:
         raise DemandaValidationError("Plano é obrigatório.", field="plano_id")
-    if payload.vinculo_tipo and payload.vinculo_tipo not in {"programa", "plano"}:
+    if vinculo_tipo and vinculo_tipo not in {"programa", "plano"}:
         raise DemandaValidationError("Tipo de vínculo inválido.", field="vinculo_tipo")
 
     if not (payload.representante.nome or "").strip():
@@ -222,7 +224,7 @@ def _build_persist_row(
         "plano_id": plano_id,
         "programa_id": programa_id,
         "vinculo_institucional": bool(payload.vinculo_institucional),
-        "vinculo_tipo": payload.vinculo_tipo,
+        "vinculo_tipo": vinculo_tipo,
         "nome": payload.nome.strip(),
         "origem_sei_processo": (payload.origem_sei_processo or "").strip() or None,
         "descricao": payload.descricao,
@@ -363,10 +365,15 @@ def atualizar_demanda(
             resolve_plano_pai_id(plano_codigo=parent_code, vinculo_institucional=True)
             data.pop("programa_codigo", None)
             data["diretoria_id"] = plano_repository.get_by_codigo(parent_code)["diretoria_id"]
+            data["programa_id"] = resolve_programa_pai_id(
+                programa_codigo=None, vinculo_institucional=True, vinculo_tipo="plano",
+                plano_codigo=parent_code)
         else:
             data.pop("programa_codigo", None)
             data["plano_id"] = CODIGO_PLANO_OUTROS
             data["diretoria_id"] = plano_repository.get_by_codigo(CODIGO_PLANO_OUTROS)["diretoria_id"]
+            data["programa_id"] = resolve_programa_pai_id(
+                programa_codigo=None, vinculo_institucional=False, vinculo_tipo=None)
 
     apply_instituicao(data, data)
     apply_representante(data, data)

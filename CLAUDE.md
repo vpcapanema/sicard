@@ -1,5 +1,11 @@
 # SICARD — instruções do projeto
 
+## Comunicação
+
+Respostas curtas e objetivas: poucas linhas, só o essencial e a decisão
+pedida. Sem listas longas, contexto repetido ou explicação não solicitada.
+Detalhe só quando o usuário pedir.
+
 ## Credenciais de acesso para agentes
 
 Sempre que uma tarefa exigir login, em qualquer contexto de atuação neste
@@ -69,18 +75,26 @@ trata `_` como curinga e já apagou registro real neste projeto.
 
 Antes de declarar tarefa concluída, rodar os testes que cobrem a área alterada:
 
-No VS Code, executar os testes **sempre** pelo painel **Testing** e pela
-ferramenta `runTests`, com selecao dos arquivos ou casos relevantes. Antes do
-deploy, executar a suite completa de `tests` pela mesma integracao. A
-descoberta em `python.testing.pytestArgs` deve apontar para `tests`, usando o
-interpretador `.venv`.
+O Claude Code não tem acesso ao painel **Testing** do VS Code, então roda os
+testes pelo terminal, com o mesmo interpretador e a mesma raiz de descoberta do
+painel (`python.testing.pytestArgs` aponta para `tests`):
 
-Verificar o tunel e os bancos oficiais antes dos testes que dependem de banco.
-Se a execucao ficar esperando conexao, interromper e diagnosticar o bloqueio;
-nao iniciar outra suite concorrente nem publicar com validacao incompleta.
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests\test_arquivo.py -q
+```
 
-Nao usar pytest pelo terminal como substituto. Se a integracao nao executar os
-testes (ids nao encontrados, descoberta desatualizada, interpretador errado),
-corrigir a causa e reexecutar pela extensao. Ids de parametrizacao devem ser
+Selecionar os arquivos ou casos que cobrem a alteração. Antes do deploy, rodar a
+suíte completa (`.\.venv\Scripts\python.exe -m pytest tests -q`). Execuções
+longas vão em segundo plano, e o resultado é relatado com a saída real.
+
+Parte da suíte grava no banco oficial, que é o mesmo da produção. Rodar só pelo
+`.venv`, com o `.env` do projeto, nunca apontando os testes para outro banco por
+conta própria, e não acrescentar escrita em dados reais para fazer um teste
+passar.
+
+Verificar o acesso aos bancos oficiais (gateway TLS do `.env`) antes dos testes
+que dependem de banco. Se a execução ficar esperando conexão, interromper e
+diagnosticar o bloqueio; não iniciar outra suíte concorrente, inclusive pelo
+painel, nem publicar com validação incompleta. Ids de parametrizacao devem ser
 estaveis entre descoberta e execucao: nao usar `uuid4()`, horario, bytes
 variaveis ou objetos sem `ids=` explicitos em `@pytest.mark.parametrize`.

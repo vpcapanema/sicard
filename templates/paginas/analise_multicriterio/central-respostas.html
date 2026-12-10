@@ -43,7 +43,7 @@
   <p class="ami-page-intro" id="ami-page-intro">{% if modo_pagina == 'julgamentos' %}Nesta página, você acompanha a participação dos especialistas, examina as comparações recebidas e avalia a consistência das matrizes. Os resultados da análise permitem consolidar e homologar os pesos para a finalidade do julgamento.{% elif modo_pagina == 'formulario' %}Nesta página, você localiza o julgamento e abre o endereço de participação associado ao registro selecionado.{% else %}Crie e gerencie os julgamentos colaborativos do Método de Análise Hierárquica (AHP). Nesta página, você define o que será comparado, organiza o acesso dos colaboradores e acompanha a coleta de respostas que servirá de base para o cálculo dos pesos.{% endif %}</p>
   {% set tabela_colaborativa_id = "ami-judgments" %}{% set tabela_colaborativa_respostas = modo_pagina == 'julgamentos' %}{% set tabela_colaborativa_comparacao = modo_pagina == 'espaco' %}{% include "componentes/_tabela_colaborativa.html" %}
   {% if tabela_colaborativa_respostas %}
-  <section class="ami-environment-content is-hidden" id="ami-analysis-summary" aria-labelledby="ami-analysis-title">
+  <section class="secao-analise-resumo ami-environment-content is-hidden" id="ami-analysis-summary" aria-labelledby="ami-analysis-title">
     <h2 class="ami-environment-title" id="ami-analysis-title"><i class="fas fa-chart-line" aria-hidden="true"></i> <span>Análise e consolidação das respostas</span></h2>
     <p class="ami-section-intro">Consulte o resumo da participação no julgamento selecionado. Os indicadores mostram quantos colaboradores ainda não começaram, quantos estão preenchendo o formulário e quantas respostas foram enviadas e classificadas quanto à consistência.</p>
     <div class="ami-status-cards" id="ami-analysis-participation" aria-label="Participação na rodada"></div>
@@ -102,7 +102,7 @@
                   <div id="ami-email-preview-exemplos" class="ami-email-preview-exemplos" hidden></div>
                   <div id="ami-email-preview-consistencia" class="ami-email-preview-consistencia" hidden></div>
                   <div id="ami-email-preview-exemplos-consistencia" class="ami-email-preview-exemplos" hidden></div>
-                  <section class="ami-email-preview-access" id="ami-email-preview-access">
+                  <section class="secao-email-previa ami-email-preview-access" id="ami-email-preview-access">
                     <h4 id="ami-email-preview-access-title">Prazo para contribuir</h4>
                     <div class="ami-email-preview-access-body"><div id="ami-email-preview-deadline"></div><a class="ami-email-preview-button" id="ami-email-preview-button" href="#" target="_blank" rel="noopener">Acessar formulário</a></div>
                   </section>
@@ -174,7 +174,7 @@
   </div>
   {% include "componentes/analise_multicriterio/_previa_colaboradores.html" %}
   <div class="json-modal-backdrop ami-data-modal is-hidden" id="ami-exogenous-modal" role="dialog" aria-modal="true" aria-labelledby="ami-exogenous-title" aria-describedby="ami-exogenous-description" hidden>
-    <section class="json-modal ami-data-modal__card">
+    <section class="secao-dados-modal json-modal ami-data-modal__card">
       <header class="json-modal-head ami-data-modal__head">
         <h2 id="ami-exogenous-title">Comparação dos julgamentos</h2>
         <button type="button" class="json-modal-close" id="ami-exogenous-close" aria-label="Fechar comparação" title="Fechar comparação"><i class="fas fa-xmark" aria-hidden="true"></i></button>
@@ -204,7 +204,7 @@
     <div class="ahp-section-body">
       <p class="ami-section-intro">Teste comparações usando os critérios ou as dimensões do julgamento selecionado. A simulação mostra como diferentes escolhas afetam a matriz e sua consistência.</p>
       <p class="form-help">Os valores simulados ficam disponíveis nesta sessão e são descartados ao recarregar a página.</p>
-      <section class="ahp-subcard info-card info-card--spaced" id="saaty-scale-subcard">
+      <section class="secao-escala-saaty ahp-subcard info-card info-card--spaced" id="saaty-scale-subcard">
         <div class="ahp-subsection-title"><span class="ahp-subsection-num">{{ '1' if indicacao_processos else '3.1' }}</span><span>Escala de intensidade de importância</span></div>
         <div class="info-card-content">
           <p class="ami-section-intro">Use a escala de Saaty para indicar qual item do par é mais importante e com que intensidade.</p>

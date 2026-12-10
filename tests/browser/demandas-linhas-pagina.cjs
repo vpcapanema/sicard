@@ -21,7 +21,7 @@ const assert = require('node:assert/strict');
         : path === '/api/programas/internas' ? dados('programa') : [];
       return route.fulfill({json});
     });
-    await page.goto('http://127.0.0.1:8083/restrict/demandas/');
+    await page.goto('http://127.0.0.1:8730/restrict/demandas/');
     const seletor = page.getByRole('combobox', {name: 'Linhas por página', exact: true});
     const linhas = tipo => page.locator(`[data-demandas-body="${tipo}"] tr`);
     const aguardar = (tipo, quantidade) => page.waitForFunction(({tipo, quantidade}) =>

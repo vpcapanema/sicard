@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
-from pydantic import ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from api.responses import model_json_response
 from api.services import autorizacao as authz
@@ -145,6 +145,67 @@ def reprovar_demanda(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except DatabaseUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+class _ItemHierarquia(BaseModel):
+    codigo: str = Field(min_length=1, max_length=80)
+    plano_codigo: str | None = Field(default=None, max_length=80)
+    programa_codigo: str | None = Field(default=None, max_length=80)
+    plano_geral_codigo: str | None = Field(default=None, max_length=80)
+
+
+class ReorganizarHierarquiaSchema(BaseModel):
+    tipo: str = Field(pattern="^(plano|programa|projeto)$")
+    senha: str = Field(min_length=1, max_length=200)
+    itens: list[_ItemHierarquia] = Field(min_length=1, max_length=1000)
+
+
+@router.post("/hierarquia")
+async def reorganizar_hierarquia(
+    body: ReorganizarHierarquiaSchema,
+    user: SessionUser = Depends(require_gestor),
+) -> dict[str, int]:
+    """Gestor troca o plano geral de planos, o plano de programas ou o plano/programa de projetos (com senha)."""
+    from api.exceptions import AuthError
+    from api.services.auth_service import confirmar_senha
+    from api.services.hierarquia_reorganizacao import reorganizar
+    try:
+        await confirmar_senha(user, body.senha)
+    except AuthError as exc:
+        raise HTTPException(status_code=401, detail="Senha incorreta.") from exc
+    try:
+        alterados = reorganizar(body.tipo, [i.model_dump(exclude_unset=True) for i in body.itens],
+                                usuario_id=user.id, usuario_nome=user.nome)
+    except DemandaNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except DemandaValidationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except DatabaseUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {"alterados": alterados}
+
+
+class AlterarVinculoAnaliseSchema(_ItemHierarquia):
+    tipo: str = Field(pattern="^(plano|programa|projeto)$")
+
+
+@router.post("/analise/vinculo")
+def alterar_vinculo_na_analise(
+    body: AlterarVinculoAnaliseSchema,
+    user: SessionUser = Depends(require_demand_analyst),
+) -> dict[str, bool]:
+    """Analista troca o vínculo (plano geral, plano ou programa) da demanda em análise."""
+    from api.services.hierarquia_reorganizacao import alterar_vinculo_na_analise as alterar
+    item = body.model_dump(exclude_unset=True, exclude={"tipo", "codigo"})
+    try:
+        alterado = alterar(body.tipo, body.codigo, item, usuario_id=user.id, usuario_nome=user.nome)
+    except DemandaNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except DemandaValidationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except DatabaseUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {"alterado": alterado}
 
 
 @router.patch("/{codigo}", response_model=DemandaResponseSchema)

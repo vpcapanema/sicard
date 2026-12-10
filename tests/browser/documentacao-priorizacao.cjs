@@ -1,7 +1,7 @@
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8084';
+const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
 const route = '/public/documentacao/priorizacao-atributos/';
 const output = '.git/fase3-documentacao';
 

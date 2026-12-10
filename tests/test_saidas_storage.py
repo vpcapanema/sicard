@@ -332,7 +332,9 @@ def test_salvar_no_destino_escolhido_reabre_e_recusa_sobrescrita(exportacao_sele
     relative = 'saidas-geoespaciais/Projeto do usuário'
     result = asyncio.run(geo.salvar_camada('entrada', relative, f'Minha saída.{extensao}', 'auto', formato))
     nome = PurePosixPath(result['caminho']).name
-    assert nome == f'Minha saída.{extensao}'
+    # Padrão Nome_do_registro_produto.extensao (AGENTS.md, api/nome_arquivo.py).
+    produto = 'exportacao_raster' if raster else 'exportacao_vetorial'
+    assert nome == f'Minha_saida_{produto}.{extensao}'
     assert inserts[0][3] == result['caminho']
     path = folder / nome
     before = {p.name: p.read_bytes() for p in folder.iterdir()}
@@ -358,9 +360,10 @@ def test_elementos_distintos_homonimos_nao_se_substituem(exportacao_selecionada)
         geo._metadados[recurso] = {'tipo': 'vetorial'}
         asyncio.run(geo.salvar_camada(recurso, 'saidas-geoespaciais/Projeto do usuário',
                                      'Mesmo nome.gpkg', 'auto', 'gpkg'))
-    assert sorted(p.name for p in folder.iterdir()) == ['Mesmo nome.gpkg', 'Mesmo nome_2.gpkg']
-    assert gpd.read_file(folder / 'Mesmo nome.gpkg').valor.tolist() == [1]
-    assert gpd.read_file(folder / 'Mesmo nome_2.gpkg').valor.tolist() == [2]
+    primeiro, segundo = 'Mesmo_nome_exportacao_vetorial.gpkg', 'Mesmo_nome_exportacao_vetorial_2.gpkg'
+    assert sorted(p.name for p in folder.iterdir()) == [primeiro, segundo]
+    assert gpd.read_file(folder / primeiro).valor.tolist() == [1]
+    assert gpd.read_file(folder / segundo).valor.tolist() == [2]
 
 
 def test_homonimos_automaticos_na_mesma_execucao_tambem_sao_distintos(exportacao_selecionada, tmp_path):
@@ -422,7 +425,7 @@ def test_relatorio_json_segue_destino_nome_e_catalogo(exportacao_selecionada):
                                      'saidas-geoespaciais/Projeto do usuário', 'Diagnóstico', 'entrada')
     import json
     nome = PurePosixPath(result['caminho']).name
-    assert nome == 'Diagnóstico.json'
+    assert nome == 'Diagnostico_relatorio_de_geoprocessamento.json'
     assert json.loads((folder / nome).read_text(encoding='utf-8')) == {'valido': True, 'erros': []}
     assert inserts[0][5].obj['reaberto_json'] is True
 
@@ -455,7 +458,7 @@ def test_op03_completa_grava_reabre_e_reprocessa_pasta_selecionada(exportacao_se
                                  SimpleNamespace(id='teste'))
         source = result['camada']
         assert str(PurePosixPath(source['arquivo']).parent) == 'saidas-geoespaciais/Projeto do usuário'
-        assert PurePosixPath(source['arquivo']).name == f'Reprojeção.v{index}.{extensao}'
+        assert PurePosixPath(source['arquivo']).name == f'Reprojecao_v{index}_exportacao_vetorial.{extensao}'
         assert source['geojson']['features'][0]['properties']['valor'] == 7
         assert source['geojson']['features'][0]['geometry']['coordinates'] == pytest.approx([-46, -23])
         reread = bancada.carregar_para_execucao(source['arquivo'], source['revisao'])

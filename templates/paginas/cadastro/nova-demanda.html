@@ -41,10 +41,10 @@
         <h3 id="titulo-categoria-demanda"><span class="classificacao-etapa-numero">2</span> Categoria da demanda</h3>
         <div class="tipo-demanda-selector" id="tipo-selector" role="tablist" aria-label="Categoria da demanda">
           <button type="button" class="card-categoria-plano tipo-card is-active" data-tipo="plano" role="tab" aria-selected="true">
-            <strong>Plano</strong><span>Nível 1 — diretriz estratégica da diretoria</span>
+            <strong>Plano</strong><span>Nível 1 — plano geral ou plano setorial, diretriz estratégica da diretoria</span>
           </button>
           <button type="button" class="card-categoria-programa tipo-card" data-tipo="programa" role="tab" aria-selected="false">
-            <strong>Programa</strong><span>Nível 2 — vinculado a um plano</span>
+            <strong>Programa</strong><span>Nível 2 — vinculado a um plano geral ou setorial</span>
           </button>
           <button type="button" class="card-categoria-projeto tipo-card" data-tipo="projeto" role="tab" aria-selected="false">
             <strong>Projeto</strong><span>Nível 3 — vinculado a um programa</span>
@@ -83,7 +83,7 @@
         <div class="cadastro-vinculo-pergunta cadastro-vinculo-pergunta--embedded">
           <h3>Vínculo institucional</h3>
           <p class="cadastro-vinculo-pergunta-enunciado">
-            Este projeto possui vínculo a um programa ou plano já cadastrado?
+            Este projeto possui vínculo a um plano ou programa já cadastrado?
           </p>
           <div class="cadastro-vinculo-resposta" role="radiogroup" aria-label="Vínculo institucional do projeto">
             <label>
@@ -105,59 +105,46 @@
       <!-- Passo 2 — contexto institucional (somente se marcou vínculo) -->
       <section class="card-1-contexto-institucional-estrategico secao-1-contexto-institucional-estrategico card step-panel cadastro-section hidden" data-step="2" id="pj-vinculo-inst-step">
         <h2><span class="cadastro-sec-num">2</span>. <span data-section-title>Contexto institucional estratégico</span></h2>
-        <p class="step-intro">Selecione o programa ou o plano cadastrado que enquadra este projeto e confira o contexto herdado.</p>
+        <p class="step-intro">Selecione o plano e, se houver, o programa que enquadram este projeto. Confira o contexto herdado.</p>
 
-        <div class="form-subsection">
-          <h3><span class="cadastro-subsec-num">2.1</span> <span data-subsection-title>Tipo de vínculo</span></h3>
-          <p class="step-intro">Indique se o projeto se vincula a um programa cadastrado ou diretamente a um plano (ex.: PLI-SP sem programa intermediário).</p>
-          <div class="cadastro-vinculo-tipo" role="radiogroup" aria-label="Tipo de vínculo institucional">
-            <label>
-              <input type="radio" name="pj-vinculo-tipo" value="programa" checked>
-              Programa cadastrado
-            </label>
-            <label>
-              <input type="radio" name="pj-vinculo-tipo" value="plano">
-              Plano cadastrado (direto)
-            </label>
-          </div>
-        </div>
-
-        <div class="form-subsection" id="pj-bloco-programa">
-          <h3><span class="cadastro-subsec-num">2.2</span> <span data-subsection-title>Vínculo ao programa</span></h3>
-          <p class="step-intro">Selecione o programa cadastrado que enquadra este projeto no contexto estratégico maior.</p>
+        <div class="form-subsection" id="pj-bloco-hierarquia">
+          <h3><span class="cadastro-subsec-num">2.1</span> <span data-subsection-title>Vínculo ao plano geral, ao plano setorial e ao programa</span></h3>
+          <p class="step-intro">Escolha o plano geral e, se for o caso, o plano setorial. A lista de programas mostra só os do plano escolhido (o setorial, quando houver); sem programa, o projeto fica em «Outros programas» do plano.</p>
           <div class="form-grid">
             <div class="full">
-              <label for="programa">Programa <span class="req pj-req-vinculo">*</span></label>
-              <select id="programa" name="programa" disabled>
-                <option value="">Carregando programas…</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-subsection hidden" id="pj-bloco-plano">
-          <h3><span class="cadastro-subsec-num">2.2</span> <span data-subsection-title>Vínculo ao plano</span></h3>
-          <p class="step-intro">Selecione o plano cadastrado ao qual este projeto se vincula diretamente.</p>
-          <div class="form-grid">
-            <div class="full">
-              <label for="pj-plano-vinculo">Plano <span class="req pj-req-vinculo">*</span></label>
-              <select id="pj-plano-vinculo" disabled>
+              <label for="pj-plano-geral">Plano geral <span class="req pj-req-vinculo">*</span></label>
+              <select id="pj-plano-geral" disabled>
                 <option value="">Carregando planos…</option>
               </select>
               <div class="field-help-row">
                 <a class="link-catalogo" href="/public/cadastro/catalogo-planos/" target="_blank" rel="noopener">
-                  Consulte os planos PLI-SP 2050 e PEF-SP 2050 ↗
+                  Consulte o catálogo de planos ↗
                 </a>
               </div>
+            </div>
+            <div class="full">
+              <label for="pj-plano-setorial">Plano setorial</label>
+              <select id="pj-plano-setorial" disabled>
+                <option value="">Selecione primeiro o plano geral</option>
+              </select>
+              <p class="field-help">Opcional. Sem plano setorial, o vínculo é direto ao plano geral.</p>
+            </div>
+            <select id="pj-plano-vinculo" class="hidden" hidden aria-hidden="true" tabindex="-1" disabled></select>
+            <div class="full">
+              <label for="programa">Programa</label>
+              <select id="programa" name="programa" disabled>
+                <option value="">Carregando programas…</option>
+              </select>
+              <p class="field-help">Opcional. Escolher o programa preenche o plano; sem programa, o projeto se vincula diretamente ao plano.</p>
             </div>
           </div>
         </div>
 
         <div class="form-subsection">
-          <h3><span class="cadastro-subsec-num">2.3</span> <span data-subsection-title>Contexto estratégico herdado</span></h3>
+          <h3><span class="cadastro-subsec-num">2.2</span> <span data-subsection-title>Contexto estratégico herdado</span></h3>
           <p class="step-intro">Confira abaixo o enquadramento institucional definido pela seleção acima (somente leitura).</p>
           <div id="pj-contexto-estrategico" class="cadastro-inherited-block hidden" aria-live="polite"></div>
-          <p id="pj-contexto-vazio" class="field-help">Selecione um programa ou plano acima para visualizar diretoria e demais dados herdados.</p>
+          <p id="pj-contexto-vazio" class="field-help">Selecione o plano ou o programa acima para visualizar a diretoria e demais dados herdados.</p>
         </div>
 
         <div class="btn-row">
@@ -438,7 +425,28 @@
         <p class="step-intro">Defina o enquadramento institucional que programas e projetos vinculados irão herdar.</p>
 
         <div class="form-subsection">
-          <h3><span class="cadastro-subsec-num">2.1</span> Diretoria</h3>
+          <h3><span class="cadastro-subsec-num">2.1</span> Abrangência setorial</h3>
+          <p class="step-intro">Indique se este é um plano geral, que abrange vários setores, ou um plano setorial, que detalha um setor de um plano geral.</p>
+          <div class="form-grid">
+            <div class="full">
+              <label for="pl-abrangencia-setorial">Abrangência setorial <span class="req">*</span></label>
+              <select id="pl-abrangencia-setorial" required>
+                <option value="multisetorial" selected>Multisetorial (plano geral)</option>
+                <option value="setorial">Setorial (plano setorial)</option>
+              </select>
+            </div>
+            <div class="full hidden" id="pl-plano-geral-campo">
+              <label for="pl-plano-geral">Plano geral <span class="req">*</span></label>
+              <select id="pl-plano-geral" disabled>
+                <option value="">Carregando planos gerais…</option>
+              </select>
+              <p class="field-help">Plano geral (multisetorial) ativo do qual este plano setorial faz parte.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-subsection">
+          <h3><span class="cadastro-subsec-num">2.2</span> Diretoria</h3>
           <p class="step-intro">Selecione a diretoria da SLT responsável por este plano — ela estabelece o âmbito institucional e a linha estratégica herdada pelos níveis abaixo.</p>
           <div class="form-grid">
             <div class="full">
@@ -461,7 +469,7 @@
           <div class="proponente-grupo proponente-grupo--instituicao">
             <label for="pl-instituicao">Instituição interessada <span class="req">*</span></label>
             <div class="campo-com-acao">
-              <select id="pl-instituicao" disabled>
+              <select id="pl-instituicao" required disabled>
                 <option value="">Carregando instituições…</option>
               </select>
               <button type="button" class="btn-atualizar-lista" data-lista="instituicoes" title="Atualizar a lista de instituições" aria-label="Atualizar a lista de instituições"><i class="fas fa-rotate" aria-hidden="true"></i></button>
@@ -538,6 +546,12 @@
         <p class="step-intro">Defina a granularidade territorial e confira o preview da área no mapa.</p>
         <div id="pl-abrangencia"></div>
       </section>
+
+      <section class="card-6-revisao secao-6-revisao card">
+        <h2>6. Revisão</h2>
+        <p class="step-intro">Confira os dados informados nas seções anteriores. Os valores são atualizados automaticamente conforme você preenche o formulário.</p>
+        <div id="pl-review" class="review-panel" aria-live="polite"></div>
+      </section>
       <div class="btn-row">
         <button type="submit" class="btn btn-primary">Cadastrar plano</button>
       </div>
@@ -586,22 +600,30 @@
 
       <section class="card-1-contexto-institucional-estrategico secao-1-contexto-institucional-estrategico card step-panel pg-step-panel cadastro-section cadastro-section--vinculo hidden" data-step="2" id="pg-vinculo-inst-step">
         <h2><span class="cadastro-sec-num">2</span>. <span data-section-title>Contexto institucional estratégico</span></h2>
-        <p class="step-intro">Selecione o plano cadastrado que servirá de referência estratégica para este programa.</p>
+        <p class="step-intro">Selecione o plano geral e, se for o caso, o plano setorial que servirá de referência estratégica para este programa.</p>
 
         <div class="form-subsection">
-          <h3><span class="cadastro-subsec-num">2.1</span> <span data-subsection-title>Vínculo ao plano</span></h3>
+          <h3><span class="cadastro-subsec-num">2.1</span> <span data-subsection-title>Vínculo ao plano geral e ao plano setorial</span></h3>
           <div class="form-grid">
             <div class="full">
-              <label for="pg-plano">Plano <span class="req pg-req-vinculo">*</span></label>
-              <select id="pg-plano" disabled>
+              <label for="pg-plano-geral">Plano geral <span class="req pg-req-vinculo">*</span></label>
+              <select id="pg-plano-geral" disabled>
                 <option value="">Carregando planos…</option>
               </select>
               <div class="field-help-row">
                 <a class="link-catalogo" id="pg-link-planos" href="/public/cadastro/catalogo-planos/" target="_blank" rel="noopener">
-                  Consulte os planos PLI-SP 2050 e PEF-SP 2050 ↗
+                  Consulte o catálogo de planos ↗
                 </a>
               </div>
             </div>
+            <div class="full">
+              <label for="pg-plano-setorial">Plano setorial</label>
+              <select id="pg-plano-setorial" disabled>
+                <option value="">Selecione primeiro o plano geral</option>
+              </select>
+              <p class="field-help">Opcional. Sem plano setorial, o vínculo é direto ao plano geral.</p>
+            </div>
+            <select id="pg-plano" class="hidden" hidden aria-hidden="true" tabindex="-1" disabled></select>
           </div>
         </div>
 
@@ -609,7 +631,7 @@
           <h3><span class="cadastro-subsec-num">2.2</span> <span data-subsection-title>Contexto estratégico herdado</span></h3>
           <p class="step-intro">Confira abaixo o enquadramento institucional definido pelo plano (somente leitura).</p>
           <div id="pg-contexto-estrategico" class="cadastro-inherited-block hidden" aria-live="polite"></div>
-          <p id="pg-contexto-vazio" class="field-help">Selecione um plano acima para visualizar a diretoria e demais dados herdados.</p>
+          <p id="pg-contexto-vazio" class="field-help">Selecione o plano acima para visualizar a diretoria e demais dados herdados.</p>
         </div>
 
         <div class="btn-row">
@@ -625,7 +647,7 @@
           <div class="proponente-grupo proponente-grupo--instituicao">
             <label for="pg-instituicao">Instituição interessada <span class="req">*</span></label>
             <div class="campo-com-acao">
-              <select id="pg-instituicao" disabled>
+              <select id="pg-instituicao" required disabled>
                 <option value="">Carregando instituições…</option>
               </select>
               <button type="button" class="btn-atualizar-lista" data-lista="instituicoes" title="Atualizar a lista de instituições" aria-label="Atualizar a lista de instituições"><i class="fas fa-rotate" aria-hidden="true"></i></button>
@@ -731,8 +753,12 @@
               </div>
               <div class="review-rows">
                 <div class="review-row" id="pg-review-plano-row">
-                  <span class="review-label">Plano vinculado</span>
+                  <span class="review-label">Plano geral</span>
                   <span class="review-value" id="pg-review-plano">—</span>
+                </div>
+                <div class="review-row" id="pg-review-plano-setorial-row">
+                  <span class="review-label">Plano setorial</span>
+                  <span class="review-value" id="pg-review-plano-setorial">—</span>
                 </div>
                 <div class="review-row" id="pg-review-diretoria-row">
                   <span class="review-label">Diretoria (herdada)</span>
@@ -776,6 +802,35 @@
                 <div class="review-row review-row--warn pg-review-conditional hidden" id="pg-review-containment-row">
                   <span class="review-label">Confronto com a abrangência do plano vinculado</span>
                   <span class="review-value" id="pg-review-containment">—</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="secao-pg-review-atributos review-section">
+              <div class="review-section-label">
+                <i class="fas fa-sliders" aria-hidden="true"></i>
+                <span class="review-section-title">Atributos de programa</span>
+              </div>
+              <div class="review-rows">
+                <div class="review-row">
+                  <span class="review-label">Grau de maturidade do programa</span>
+                  <span class="review-value" id="pg-review-maturidade">—</span>
+                </div>
+                <div class="review-row">
+                  <span class="review-label">Capex — custo estimado para implantação</span>
+                  <span class="review-value" id="pg-review-capex">—</span>
+                </div>
+                <div class="review-row">
+                  <span class="review-label">Grau de definição do custo de implantação</span>
+                  <span class="review-value" id="pg-review-base-capex">—</span>
+                </div>
+                <div class="review-row">
+                  <span class="review-label">Prazo estimado para implantação do programa</span>
+                  <span class="review-value" id="pg-review-prazo">—</span>
+                </div>
+                <div class="review-row">
+                  <span class="review-label">Grau de definição do prazo de implantação</span>
+                  <span class="review-value" id="pg-review-base-prazo">—</span>
                 </div>
               </div>
             </section>
@@ -823,10 +878,10 @@
   <script src="/assets/js/status-colors.js"></script>
   <script src="/assets/js/sigma-read.js"></script>
   <script src="/assets/js/storage.js"></script>
-  <script src="/assets/js/demandas-api.js"></script>
+  <script src="/assets/js/demandas-api.js?v=20261210-plano-abrangencia"></script>
   <script src="/assets/js/catalog.js"></script>
   <script src="/public/cadastro/spatial-constraint.js"></script>
   <script src="/public/cadastro/geometria.js"></script>
   <script src="/public/cadastro/abrangencia.js"></script>
-  <script src="/public/cadastro/cadastro.js?v=20261106-feedback"></script>
+  <script src="/public/cadastro/cadastro.js?v=20261210-plano-geral-setorial"></script>
 {% endblock %}

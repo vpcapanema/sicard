@@ -480,5 +480,235 @@
     bindGroupLabelToggle(container, options);
   }
 
-  global.SLTGroupedSidebar = { renderGroupedDemandasSidebar, resultadosHierarquizacaoHtml };
+  /* Árvore única de demandas: plano > programa > projeto, sem grupos por tipo.
+     options.records: lista plana; options.getRecordParentKey(r) devolve a chave
+     (getRecordKey) do pai ou null; pai ausente ou oculto sobe para o avô/raiz.
+     options.isRecordHidden(r): nó que não aparece (filhos sobem de nível).
+     options.groupNodes: [{key, label, parentKey, tag}] nós de agrupamento sem
+     registro próprio (ex.: plano setorial); só aparecem quando têm filhos. */
+  function renderTreeDemandasSidebar(options) {
+    const container = document.querySelector(options.containerSelector || "#records-list");
+    if (!container) return;
+    container.classList.add("demandas-tree");
+
+    const grupos = (options.groupNodes || []).map((g) => ({ ...g, __grupoNo: true }));
+    const records = [...grupos, ...(options.records || [])];
+    const getRecordId = options.getRecordId || ((r) => r.id);
+    const recordKeyOf = options.getRecordKey || ((r) => String(getRecordId(r)));
+    const recordParentOf = options.getRecordParentKey || (() => null);
+    const isGrupo = (r) => r?.__grupoNo === true;
+    const getRecordKey = (r) => (isGrupo(r) ? r.key : recordKeyOf(r));
+    const getParentKey = (r) => (isGrupo(r) ? r.parentKey || null : recordParentOf(r));
+    const getRecordGroupId = options.getRecordGroupId || (() => "");
+    const isHidden = options.isRecordHidden || (() => false);
+    const getRecordLabel = options.getRecordLabel || ((r) => r.nome || getRecordId(r));
+    const getRecordBadgeHtml = options.getRecordBadgeHtml || (() => "");
+    const selectedId = options.selectedId ?? null;
+    const visibility = options.visibility;
+
+    const byKey = new Map(records.map((r) => [getRecordKey(r), r]));
+    const visibleParentKey = (r) => {
+      const seen = new Set();
+      let key = getParentKey(r);
+      while (key && byKey.has(key) && !seen.has(key)) {
+        seen.add(key);
+        const parent = byKey.get(key);
+        if (!isHidden(parent)) return key;
+        key = getParentKey(parent);
+      }
+      return null;
+    };
+    const placed = records.filter((r) => isGrupo(r) || !isHidden(r));
+    const children = new Map();
+    let roots = [];
+    placed.forEach((r) => {
+      const pk = visibleParentKey(r);
+      if (pk) {
+        if (!children.has(pk)) children.set(pk, []);
+        children.get(pk).push(r);
+      } else {
+        roots.push(r);
+      }
+    });
+    // Nó de agrupamento sem descendentes não aparece.
+    const temConteudo = (r) => !isGrupo(r) || (children.get(r.key) || []).some(temConteudo);
+    children.forEach((lista, k) => children.set(k, lista.filter(temConteudo)));
+    roots = roots.filter(temConteudo);
+    const shown = placed.filter((r) => !isGrupo(r));
+
+    const countEl = document.querySelector(options.countSelector || "#records-count");
+    if (countEl) countEl.textContent = shown.length ? String(shown.length) : "";
+    const emptyEl = options.emptySelector ? document.querySelector(options.emptySelector) : null;
+    if (emptyEl) emptyEl.classList.toggle("hidden", shown.length > 0);
+    if (!shown.length) {
+      container.innerHTML = `<p class="layers-empty">${escapeHtml(options.emptyMessage || "Nenhuma demanda registrada.")}</p>`;
+      return;
+    }
+
+    const expandState = expandStateForContainer(container);
+    // Caminho até a demanda selecionada fica aberto.
+    const selected = shown.find((r) => getRecordId(r) === selectedId);
+    for (let k = selected && visibleParentKey(selected); k; k = visibleParentKey(byKey.get(k))) {
+      expandState[`no:${k}`] = true;
+    }
+
+    const algumVisivel = (r) => (isGrupo(r)
+      ? (children.get(r.key) || []).some(algumVisivel)
+      : (visibility ? visibility.isRecordVisible(getRecordGroupId(r), getRecordId(r)) : true));
+
+    const grupoHtml = (r, depth) => {
+      const key = r.key;
+      const kids = children.get(key) || [];
+      const open = expandState[`no:${key}`] ?? depth === 0;
+      const visible = algumVisivel(r);
+      const vis = visibility
+        ? visibilityToggleHtml("record", { "instance-id": key, "record-key": key }, visible, `Exibir ${r.label} no mapa`)
+        : "";
+      return `<div class="layer-group layer-group--record demandas-tree-node demandas-tree-node--grupo${open ? "" : " is-branch-collapsed"}${visible ? "" : " is-map-hidden"}"
+          data-record-key="${escapeAttr(key)}" role="listitem">
+        <div class="layer-group-header-row">
+          <button type="button" class="demandas-tree-toggle" aria-expanded="${open}" aria-label="${open ? "Recolher" : "Expandir"} ${escapeAttr(r.label)}"><span class="layer-group-toggle" aria-hidden="true">▼</span></button>${vis}
+          <button type="button" class="layer-group-header layer-group-header--record layer-group-header--grupo" aria-expanded="${open}">
+            <span class="layer-group-name" title="${escapeAttr(r.label)}">${escapeHtml(r.label)}</span>
+            <span class="layer-group-active-count">${kids.length}</span>
+            ${r.tag ? `<span class="demandas-tree-tag">${escapeHtml(r.tag)}</span>` : ""}
+          </button>
+        </div>
+        <div class="layer-group-body demandas-tree-children" role="list">${kids.map((c) => nodeHtml(c, depth + 1)).join("")}</div>
+      </div>`;
+    };
+
+    const nodeHtml = (r, depth) => {
+      if (isGrupo(r)) return grupoHtml(r, depth);
+      const key = getRecordKey(r);
+      const id = getRecordId(r);
+      const groupId = getRecordGroupId(r);
+      const kids = children.get(key) || [];
+      const open = kids.length ? (expandState[`no:${key}`] ?? depth === 0) : false;
+      const visible = visibility ? visibility.isRecordVisible(groupId, id) : true;
+      const isSel = id === selectedId;
+      const toggle = kids.length
+        ? `<button type="button" class="demandas-tree-toggle" aria-expanded="${open}" aria-label="${open ? "Recolher" : "Expandir"} ${escapeAttr(getRecordLabel(r))}"><span class="layer-group-toggle" aria-hidden="true">▼</span></button>`
+        : `<span class="demandas-tree-toggle demandas-tree-toggle--leaf" aria-hidden="true"></span>`;
+      const vis = visibility
+        ? visibilityToggleHtml("record", { "record-id": id, "group-id": groupId, "record-key": key }, visible, `Exibir ${getRecordLabel(r)} no mapa`)
+        : "";
+      return `<div class="layer-group layer-group--record demandas-tree-node${kids.length && !open ? " is-branch-collapsed" : ""}${isSel ? " is-selected" : ""}${visible ? "" : " is-map-hidden"}"
+          data-record-id="${escapeAttr(id)}" data-record-key="${escapeAttr(key)}" data-group-id="${escapeAttr(groupId)}" role="listitem">
+        <div class="layer-group-header-row">
+          ${toggle}${vis}
+          <button type="button" class="layer-group-header layer-group-header--record">
+            <span class="layer-group-name" title="${escapeAttr(getRecordLabel(r))}">${escapeHtml(getRecordLabel(r))}</span>
+            ${kids.length ? `<span class="layer-group-active-count">${kids.length}</span>` : ""}
+            ${getRecordBadgeHtml(r)}
+          </button>
+        </div>
+        ${kids.length ? `<div class="layer-group-body demandas-tree-children" role="list">${kids.map((c) => nodeHtml(c, depth + 1)).join("")}</div>` : ""}
+      </div>`;
+    };
+
+    const labelsBtn = options.onLabelsToggle
+      ? `<div class="demandas-tree-toolbar"><button type="button" class="layer-group-label-toggle demandas-tree-labels${options.labelsOn ? " is-active" : ""}" aria-pressed="${!!options.labelsOn}" title="Rótulos no mapa" aria-label="Exibir rótulos das demandas no mapa"><span class="layer-group-label-toggle-icon layer-group-label-toggle-icon--plano" aria-hidden="true"></span></button><span>Rótulos no mapa</span></div>`
+      : "";
+    container.innerHTML = labelsBtn + roots.map((r) => nodeHtml(r, 0)).join("");
+
+    container.querySelectorAll(".demandas-tree-toggle[aria-expanded]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const node = btn.closest(".demandas-tree-node");
+        const collapsed = node.classList.toggle("is-branch-collapsed");
+        btn.setAttribute("aria-expanded", String(!collapsed));
+        expandState[`no:${node.dataset.recordKey}`] = !collapsed;
+      });
+    });
+    // Clicar no nome de um nó de agrupamento abre/fecha o nó.
+    container.querySelectorAll(".layer-group-header--grupo").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.closest(".demandas-tree-node").querySelector(":scope > .layer-group-header-row > .demandas-tree-toggle")?.click();
+      });
+    });
+
+    container.querySelector(".demandas-tree-labels")?.addEventListener("click", (ev) => {
+      const btn = ev.currentTarget;
+      const next = !btn.classList.contains("is-active");
+      btn.classList.toggle("is-active", next);
+      btn.setAttribute("aria-pressed", String(next));
+      options.onLabelsToggle(next);
+    });
+
+    const findRecord = (id) => shown.find((r) => getRecordId(r) === id);
+    container.querySelectorAll(".demandas-tree-node > .layer-group-header-row > .layer-group-header--record").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.closest(".demandas-tree-node").dataset.recordId;
+        options.onSelect?.(id, findRecord(id), btn);
+      });
+    });
+
+    // Marcar/desmarcar um nó aplica o mesmo estado a toda a sua descendência.
+    if (visibility && options.onRecordVisibilityChange) {
+      container.querySelectorAll(".layer-visibility-input--record").forEach((input) => {
+        input.addEventListener("click", (ev) => ev.stopPropagation());
+        input.addEventListener("change", (ev) => {
+          ev.stopPropagation();
+          const node = input.closest(".demandas-tree-node");
+          [node, ...node.querySelectorAll(".demandas-tree-node")].forEach((n) => {
+            const cb = n.querySelector(":scope > .layer-group-header-row .layer-visibility-input--record");
+            if (cb) cb.checked = input.checked;
+            n.classList.toggle("is-map-hidden", !input.checked);
+            if (n.dataset.recordId) options.onRecordVisibilityChange(n.dataset.groupId, n.dataset.recordId, input.checked);
+          });
+        });
+      });
+    }
+  }
+
+  /* Destaca a demanda e abre os nós acima dela na árvore. */
+  function revealTreeRecord(id) {
+    document.querySelectorAll(".demandas-tree-node").forEach((el) => {
+      el.classList.toggle("is-selected", el.dataset.recordId === id);
+    });
+    const hit = document.querySelector(`.demandas-tree-node[data-record-id="${CSS.escape(id)}"]`);
+    for (let n = hit?.parentElement?.closest(".demandas-tree-node"); n; n = n.parentElement?.closest(".demandas-tree-node")) {
+      n.classList.remove("is-branch-collapsed");
+      n.querySelector(":scope > .layer-group-header-row > .demandas-tree-toggle")?.setAttribute("aria-expanded", "true");
+    }
+    hit?.querySelector(":scope > .layer-group-header-row")?.scrollIntoView({ block: "nearest" });
+  }
+
+  /* Plano «Outros planos» e programas «Outros programas» são classificação
+     interna: não aparecem como nó; seus filhos sobem de nível. */
+  function isSentinelaHierarquia(tipo, codigo) {
+    const c = String(codigo || "");
+    if (tipo === "plano") return c === "PLANO-OUTROS";
+    if (tipo === "programa") return c === "PROG-OUTROS" || c.startsWith("PROG-OUTROS-");
+    return false;
+  }
+
+  /* Chave do pai na árvore. kindKey(tipo, codigo) monta a chave do painel;
+     programasPorUuid: Map uuid do programa -> codigo. Plano setorial fica no
+     seu plano geral; projeto em programa sentinela fica direto no seu plano. */
+  function hierarquiaParentKey(tipo, item, programasPorUuid, kindKey) {
+    // Plano setorial fica dentro do seu plano geral.
+    if (tipo === "plano") return item.plano_geral_codigo ? kindKey("plano", item.plano_geral_codigo) : null;
+    if (tipo === "programa") {
+      const plano = item.plano_codigo || item.plano_id;
+      return plano && !isSentinelaHierarquia("plano", plano) ? kindKey("plano", plano) : null;
+    }
+    if (tipo === "projeto") {
+      const programa = item.programa_id ? programasPorUuid.get(String(item.programa_id)) : null;
+      if (programa && !isSentinelaHierarquia("programa", programa)) return kindKey("programa", programa);
+      return item.plano_id && !isSentinelaHierarquia("plano", item.plano_id) ? kindKey("plano", item.plano_id) : null;
+    }
+    return null;
+  }
+
+  /* Etiqueta do plano setorial na árvore. */
+  function planoSetorialTagHtml(item) {
+    return item?.plano_abrangencia === "setorial" ? '<span class="demandas-tree-tag">Plano setorial</span>' : "";
+  }
+
+  global.SLTGroupedSidebar = {
+    renderGroupedDemandasSidebar, renderTreeDemandasSidebar, revealTreeRecord, resultadosHierarquizacaoHtml,
+    isSentinelaHierarquia, hierarquiaParentKey, planoSetorialTagHtml,
+  };
 })(window);

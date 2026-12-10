@@ -79,7 +79,7 @@
       entries.push({
         kind: "objeto",
         id: o.codigo,
-        data: cadastro ? {...o, status: cadastro.status, hierarquizacoes: cadastro.hierarquizacoes, dados_origem: cadastro.dados_origem} : o,
+        data: cadastro ? {...o, status: cadastro.status, hierarquizacoes: cadastro.hierarquizacoes, dados_origem: cadastro.dados_origem, plano_id: cadastro.plano_id, programa_id: cadastro.programa_id, plano_abrangencia: cadastro.plano_abrangencia, plano_geral_codigo: cadastro.plano_geral_codigo} : o,
         sortAt: o.statusAtualizadoEm || o.aprovadoEm || "",
       });
     });
@@ -489,32 +489,35 @@
     row?.classList.toggle("is-map-hidden", !visible || !layerVisibility.isGroupVisible(groupId));
   }
 
+  /* Árvore única: cada projeto dentro do seu programa (ou do plano, quando
+     não tem programa), cada programa dentro do seu plano e cada plano
+     setorial dentro do seu plano geral. */
   function renderEntriesList() {
-    SLTGroupedSidebar.renderGroupedDemandasSidebar({
+    const G = SLTGroupedSidebar;
+    const records = filteredEntries().map(sidebarRecord);
+    const programasPorUuid = new Map(
+      entries.filter((e) => e.kind === "programa" && e.data.programa_id).map((e) => [String(e.data.programa_id), e.id])
+    );
+    const tipoDe = (r) => SLTPainelMapControls.groupIdFromKind(r.__kind);
+    const ordem = { plano: 0, programa: 1, projeto: 2 };
+    records.sort((a, b) => ordem[tipoDe(a)] - ordem[tipoDe(b)] || String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR"));
+    G.renderTreeDemandasSidebar({
       containerSelector: "#layers-container",
       countSelector: "#projetos-count",
       emptySelector: "#lista-vazia-projetos",
-      defaultGroupsExpanded: true,
-      groups: SIDEBAR_GRUPOS.map((g) => ({
-        id: g.id,
-        label: g.label,
-        records: filteredEntries().filter(g.match).map(sidebarRecord),
-      })),
+      records,
       selectedId: selectedIdFromKey(),
       getRecordId: (r) => r.id,
-      getRecordGroupId: (r) => SLTPainelMapControls.groupIdFromKind(r.__kind),
+      getRecordKey: (r) => itemKey(r.__kind, r.id),
+      getRecordGroupId: tipoDe,
+      getRecordParentKey: (r) => G.hierarquiaParentKey(tipoDe(r), r, programasPorUuid, itemKey),
+      isRecordHidden: (r) => G.isSentinelaHierarquia(tipoDe(r), r.id),
       getRecordLabel: (r) => r.nome,
-      getRecordSubgroups: r => r.hierarquizacoes,
-      getRecordBadgeHtml: (r) => statusBadgeFor(r.__kind, r),
-      sectionsFor: () => [],
+      getRecordBadgeHtml: (r) => G.planoSetorialTagHtml(r) + statusBadgeFor(r.__kind, r),
       emptyMessage: "Nenhuma demanda registrada.",
       visibility: visibilityApi(),
-      recordOrder,
-      getRecordKey: (r) => itemKey(r.__kind, r.id),
-      onRecordReorder,
-      groupLabelsOn,
-      onGroupLabelToggle,
-      onGroupVisibilityChange,
+      labelsOn: SIDEBAR_GRUPOS.some((g) => groupLabelsOn[g.id]),
+      onLabelsToggle: (on) => SIDEBAR_GRUPOS.forEach((g) => onGroupLabelToggle(g.id, on)),
       onRecordVisibilityChange,
       onSelect: (id, record, anchorEl) => {
         if (!record) return;
@@ -525,19 +528,7 @@
 
   function highlightSidebar(kind, id) {
     selectedKey = itemKey(kind, id);
-    document.querySelectorAll(".layer-group--record").forEach((el) => {
-      const on = el.dataset.recordId === id;
-      el.classList.toggle("is-selected", on);
-      el.classList.toggle("collapsed", !on);
-      el.querySelector(".layer-group-header-row .layer-group-header--record")?.setAttribute("aria-expanded", String(on));
-    });
-    document.querySelectorAll(".layer-group--tipo, .layer-group--hierarquizacao").forEach((grp) => {
-      const hit = grp.querySelector(`.layer-group--record[data-record-id="${CSS.escape(id)}"]`);
-      if (hit) {
-        grp.classList.remove("collapsed");
-        grp.querySelector(".layer-group-header")?.setAttribute("aria-expanded", "true");
-      }
-    });
+    SLTGroupedSidebar.revealTreeRecord(id);
   }
 
   function initLayersSectionCollapse() {
@@ -763,6 +754,22 @@
       document.querySelector(`.layer-group--record[data-record-id="${CSS.escape(requestedEntry.id)}"]`)?.scrollIntoView({ block: "nearest" });
     }
   }
+
+  /* A tabela de demandas avisa quando o Gestor reorganiza a hierarquia:
+     relê só os vínculos e remonta a árvore, sem recarregar o mapa. */
+  const CAMPOS_HIERARQUIA = ["plano_id", "plano_codigo", "plano_nome", "programa_id", "programa_nome", "plano_abrangencia", "plano_geral_codigo"];
+  async function recarregarHierarquia() {
+    const novos = await SLTAdminApi.listPainelDemandas({ incluirGeometria: false });
+    const porCodigo = new Map(novos.map((d) => [d.id, d]));
+    entries.forEach((e) => {
+      const fonte = porCodigo.get(e.kind === "objeto" ? e.data.demanda_codigo : e.id);
+      if (fonte) CAMPOS_HIERARQUIA.forEach((c) => { e.data[c] = fonte[c]; });
+    });
+    renderEntriesList();
+  }
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === "sicard:hierarquia-alterada") recarregarHierarquia().catch(console.error);
+  });
 
   init().catch((err) => {
     console.error(err);

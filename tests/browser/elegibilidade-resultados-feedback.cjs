@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
     const errors = [];
     let releaseView, failView = false, views = 0;
     let releasePackage, failPackage = false, packages = 0, registrations = 0;
-    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+    const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
     if (process.env.SICARD_BROWSER_SESSION) {
       await page.context().addCookies([{name:'slt_session', value:process.env.SICARD_BROWSER_SESSION, url:base}]);
     }

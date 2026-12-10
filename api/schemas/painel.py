@@ -50,6 +50,8 @@ class PainelDemandaSchema(BaseModel):
     plano_nome: str | None = None
     programa_id: str | None = None
     programa_nome: str | None = None
+    plano_abrangencia: str | None = None
+    plano_geral_codigo: str | None = None
     abrangencia: list[str] = Field(default_factory=list)
     instituicao_id: str | None = None
     instituicao_label: str | None = None

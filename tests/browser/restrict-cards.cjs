@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const browser = await chromium.launch({channel: 'msedge', headless: true});
-  const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8083';
+  const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
   try {
     const page = await browser.newPage();
     await page.route('**/api/**', route => {

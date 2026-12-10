@@ -255,6 +255,18 @@ async def login_usuario(
     )
 
 
+
+async def confirmar_senha(user: SessionUser, password: str) -> None:
+    """Confirma a senha do usuário da sessão antes de uma ação restrita.
+
+    Usa o mesmo fluxo do login (API SIGMA, banco como reserva); o token
+    gerado é descartado. Levanta AuthError se a senha não conferir.
+    """
+    confirmado, _token = await login_usuario(user.username, password)
+    if str(confirmado.id) != str(user.id):
+        raise AuthError("Credenciais inválidas.")
+
+
 def authenticate_usuario(
     username: str,
     password: str,

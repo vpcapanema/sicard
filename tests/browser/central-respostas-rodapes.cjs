@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
   try {
     const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
     const errors = [];
-    if (process.env.SICARD_BROWSER_SESSION) await page.context().addCookies([{name: 'slt_session', value: process.env.SICARD_BROWSER_SESSION, url: 'http://127.0.0.1:8083'}]);
+    if (process.env.SICARD_BROWSER_SESSION) await page.context().addCookies([{name: 'slt_session', value: process.env.SICARD_BROWSER_SESSION, url: 'http://127.0.0.1:8730'}]);
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/api/**', route => {
       const path = new URL(route.request().url()).pathname;
@@ -14,7 +14,7 @@ const assert = require('node:assert/strict');
       if (path.endsWith('/auth/session')) return route.fulfill({json: {authenticated: true, user: {id: 'u', tipo_usuario: 'ANALISTA'}}});
       return route.fulfill({json: []});
     });
-    await page.goto('http://127.0.0.1:8083/restrict/analise-multicriterio/central-respostas');
+    await page.goto('http://127.0.0.1:8730/restrict/analise-multicriterio/central-respostas');
     await page.waitForFunction(() => typeof SLTAnalysisTable === 'function');
     // Exercise the same component on each record-table structure in the workspace.
     await page.evaluate(() => {

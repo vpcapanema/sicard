@@ -12,7 +12,7 @@ from api.services.campos_demanda import apenas_alteracoes
 from api.services.autoria_demanda import resolver_autor
 from api.services.status_transicoes import status_inicial_sei
 from api.exceptions import DemandaNotFoundError, DemandaValidationError
-from api.repositories import dominio_repository, plano_repository, programa_repository
+from api.repositories import demanda_repository, dominio_repository, plano_repository, programa_repository
 from api.schemas.demanda import RepresentanteSchema
 from api.schemas.plano import PlanoCreateSchema, PlanoResponseSchema, PlanoUpdateSchema
 from api.services.campos_demanda import (
@@ -64,6 +64,11 @@ def _row_to_response(
     return PlanoResponseSchema(
         id=row["codigo"],
         status=row["status"],
+        ativo=row.get("ativo", True),
+        abrangencia=row.get("abrangencia") or "multisetorial",
+        plano_geral_codigo=row.get("plano_geral_codigo"),
+        plano_geral_nome=row.get("plano_geral_nome"),
+        responsaveis=list(row.get("responsaveis") or []),
         criadoEm=_iso(row.get("criado_em")) or "",
         atualizadoEm=_iso(row.get("atualizado_em")),
         criado_por=str(row["criado_por"]) if incluir_auditoria and row.get("criado_por") else None,
@@ -126,14 +131,18 @@ def criar_plano(
     instituicao_id = _resolve_instituicao_id(payload)
     if not (payload.representante.nome or "").strip():
         raise DemandaValidationError("Nome do representante legal é obrigatório.", field="representante.nome")
+    plano_geral_id = _resolve_plano_geral(payload)
+    responsaveis = _responsaveis(payload.responsaveis)
     row = {
         "codigo": codigo,
+        "abrangencia": payload.abrangencia,
+        "plano_geral_id": plano_geral_id,
         "diretoria_id": payload.diretoria_id,
         "nome": payload.nome.strip(),
         "origem_sei_processo": (payload.origem_sei_processo or "").strip() or None,
         "descricao": payload.descricao.strip(),
         "objetivo_estrategico": payload.objetivo_estrategico,
-        "responsavel": payload.responsavel,
+        "responsavel": _texto_responsavel(payload.responsavel, responsaveis),
         "sigma_instituicao_id": instituicao_id,
         "instituicao_nome": payload.instituicao_label,
         "instituicao_razao_social": payload.instituicao_razao_social,
@@ -159,8 +168,45 @@ def criar_plano(
         payload.unidades_espaciais,
         geometria_geojson=geometria_desenhada_geojson(payload.geometria),
         arquivo_geometria=arquivo_geometria,
+        responsaveis=responsaveis,
     )
     return _row_to_response(inserted, incluir_auditoria=True)
+
+
+def _resolve_plano_geral(payload: PlanoCreateSchema) -> str | None:
+    """Plano setorial exige um plano geral multisetorial ativo; o geral não tem."""
+    geral = (payload.plano_geral_codigo or "").strip()
+    if payload.abrangencia == "multisetorial":
+        if geral:
+            raise DemandaValidationError("Plano multisetorial não tem plano geral.", field="plano_geral_codigo")
+        return None
+    if not geral:
+        raise DemandaValidationError("Selecione o plano geral do plano setorial.", field="plano_geral_codigo")
+    if geral in CODIGOS_SENTINELA_HIERARQUIA:
+        raise DemandaValidationError("«Outros planos» não é plano geral.", field="plano_geral_codigo")
+    plano_geral_id = plano_repository.plano_geral_id(geral)
+    if not plano_geral_id:
+        raise DemandaValidationError(f"Plano geral não encontrado, inativo ou setorial: {geral}.",
+                                     field="plano_geral_codigo")
+    return str(plano_geral_id)
+
+
+def _responsaveis(itens) -> list[dict[str, Any]]:
+    vistos, saida = set(), []
+    for item in itens or []:
+        inst = _parse_uuid(str(item.instituicao_id), "responsaveis")
+        if inst in vistos:
+            continue
+        vistos.add(inst)
+        saida.append({"instituicao_id": inst, "instituicao_label": (item.instituicao_label or "").strip(),
+                      "instituicao_cnpj": (item.instituicao_cnpj or "").strip()})
+    return saida
+
+
+def _texto_responsavel(texto: str | None, responsaveis: list[dict[str, Any]]) -> str | None:
+    """plano.responsavel guarda os nomes das instituições responsáveis, quando informadas."""
+    nomes = [r["instituicao_label"] for r in responsaveis if r["instituicao_label"]]
+    return "; ".join(nomes) if nomes else texto
 
 
 def listar_planos(*, incluir_auditoria: bool = False) -> list[PlanoResponseSchema]:
@@ -253,6 +299,14 @@ def atualizar_plano(
     existing = plano_repository.get_by_codigo(codigo)
     if not existing:
         raise DemandaNotFoundError(codigo)
+    if "responsaveis" in data:
+        responsaveis = _responsaveis(payload.responsaveis)
+        data.pop("responsaveis")
+        if [r["instituicao_id"] for r in responsaveis] != [r["instituicao_id"] for r in existing.get("responsaveis") or []]:
+            plano_repository.substituir_responsaveis(codigo, responsaveis)
+            data["responsavel"] = _texto_responsavel(existing.get("responsavel"), responsaveis)
+            if not responsaveis:
+                data.pop("responsavel")
     data = apenas_alteracoes(data, existing)
     if not data:
         return obter_plano(codigo, incluir_auditoria=True)
@@ -278,6 +332,13 @@ def excluir_plano(codigo: str) -> None:
         raise DemandaValidationError(
             "Não é possível excluir o plano: existem programas vinculados. "
             "Remova ou reassocie os programas antes de excluir o plano.",
+            field="codigo",
+        )
+    outros_id = programa_repository.outros_id_do_plano_id(row["id"])
+    if outros_id and demanda_repository.list_codigos_by_programa_id(outros_id):
+        raise DemandaValidationError(
+            "Não é possível excluir o plano: existem projetos vinculados a ele. "
+            "Remova ou reassocie os projetos antes de excluir o plano.",
             field="codigo",
         )
 

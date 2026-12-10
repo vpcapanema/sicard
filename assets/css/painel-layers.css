@@ -104,6 +104,59 @@
   margin-top: 0.1rem;
 }
 
+/* Árvore única: plano > programa > projeto, recuo por nível */
+.demandas-tree-children {
+  margin-left: calc(var(--tree-step) * 0.75);
+  padding-left: 0.35rem;
+  border-left: 1px solid var(--tree-guide);
+}
+.demandas-tree-node.is-branch-collapsed > .demandas-tree-children {
+  display: none;
+}
+.demandas-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--sb-layer-toggle-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.demandas-tree-toggle--leaf {
+  cursor: default;
+}
+.demandas-tree-node.is-branch-collapsed > .layer-group-header-row .demandas-tree-toggle .layer-group-toggle {
+  transform: rotate(-90deg);
+}
+.demandas-tree .demandas-tree-node > .layer-group-header-row {
+  padding-left: 0;
+  gap: 0.2rem;
+}
+.demandas-tree-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.15rem 0.3rem;
+  font-size: var(--sb-badge-size);
+  color: rgba(255, 255, 255, 0.72);
+}
+.demandas-tree-tag {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0 0.35rem;
+  border: 1px solid var(--tree-guide);
+  border-radius: 999px;
+  font-size: var(--sb-badge-size);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+.demandas-tree-toolbar .layer-group-label-toggle {
+  margin-left: 0;
+}
+
 .layer-group--tipo.collapsed .layer-group-toggle {
   transform: rotate(-90deg);
 }

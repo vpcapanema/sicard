@@ -6,7 +6,7 @@ const fs = require('fs');
 const { criarCenario, instalarRotas, analisar } = require('./fixtures/central-respostas-dados.cjs');
 const motor = require('../../assets/js/paginas/mesa-consolidacao-motor.js');
 
-const PAGINA = 'http://127.0.0.1:8083/restrict/analise-multicriterio/mesa-consolidacao';
+const PAGINA = 'http://127.0.0.1:8730/restrict/analise-multicriterio/mesa-consolidacao';
 const capturas = process.env.MESA_CAPTURAS;
 
 function mediaGeometrica(respostas) {

@@ -160,8 +160,14 @@
     return "—";
   }
 
+  /* PROG-OUTROS ou o «Outros programas» de um plano (PROG-OUTROS-<plano>). */
+  function isProgramaOutros(codigo) {
+    const c = String(codigo || "");
+    return c === CODIGO_PROGRAMA_OUTROS || c.startsWith(`${CODIGO_PROGRAMA_OUTROS}-`);
+  }
+
   function programaCadastradoLabel(row) {
-    if (row?.programa_codigo === CODIGO_PROGRAMA_OUTROS) return NOME_PROGRAMA_OUTROS;
+    if (isProgramaOutros(row?.programa_codigo)) return NOME_PROGRAMA_OUTROS;
     if (row?.programa_codigo) {
       return row.programa_nome
         ? `${row.programa_codigo} — ${row.programa_nome}`
@@ -268,6 +274,7 @@
     CODIGO_PROGRAMA_OUTROS,
     NOME_PLANO_OUTROS,
     NOME_PROGRAMA_OUTROS,
+    isProgramaOutros,
     init,
     escapeHtml,
     formatDate,

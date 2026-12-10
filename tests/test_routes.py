@@ -466,7 +466,7 @@ def test_julgamentos_reusam_tabela_padrao_e_origem_das_hierarquizacoes() -> None
     assert "wireSaatyFormPair" in julgamentos_js
     assert 'class="ami-pairwise-form-row"' not in julgamentos_js
     assert 'id="ami-email-draft-card"' in html
-    assert "Mensagem de email" in html
+    assert "Mensagem de e-mail e notificação" in html
     assert "Enviar e-mail" in html
     assert "Atualizar confirmações" in html
     assert "Abrir aplicativo de e-mail" not in html
@@ -609,7 +609,7 @@ def test_julgamentos_reusam_tabela_padrao_e_origem_das_hierarquizacoes() -> None
     assert '>2</span><span id="ami-deadline-section-title">Data limite da coleta' in html
     assert 'id="ami-criteria-matrix-summary"' in html
     assert ">2</span><span>Monitoramento das atividades" in html
-    assert ">1</span><span>Mensagem de email" in html
+    assert ">1</span><span>Mensagem de e-mail e notificação" in html
     assert html.count("ami-config-field") == 6
     assert 'id="ami-modo-comparacao"' in html
     for field_id, help_id in (

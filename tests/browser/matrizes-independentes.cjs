@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const BASE = process.env.SICARD_BROWSER_BASE_URL || 'http://127.0.0.1:8083';
+const BASE = process.env.SICARD_BROWSER_BASE_URL || 'http://127.0.0.1:8730';
 const MATRIZES = '/api/ahp/comparacao-colaborativa/matrizes';
 const AMBIENTES = '/api/ahp/comparacao-colaborativa/ambientes';
 const HIER = '/api/ahp/hierarquizacoes';

@@ -65,12 +65,19 @@ def listar_planos() -> list[PlanoResponseSchema]:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
-@router.get("/vinculaveis", response_model=list[OpcaoVinculacaoSchema])
+@router.get("/vinculaveis", response_model=list[OpcaoVinculacaoSchema], response_model_exclude_none=True)
 def listar_planos_vinculaveis() -> list[OpcaoVinculacaoSchema]:
-    """Lista os planos que podem ser selecionados como pai no cadastro."""
+    """Lista os planos ativos (gerais e setoriais) que podem ser selecionados como pai no cadastro.
+
+    Abrangência e plano geral permitem montar «Plano geral › Plano setorial» no formulário."""
     try:
-        return [OpcaoVinculacaoSchema(codigo=r["codigo"], nome=r["nome"])
-                for r in plano_repository.list_all() if elegivel(r)]
+        return [OpcaoVinculacaoSchema(codigo=r["codigo"], nome=r["nome"],
+                                      diretoria_id=r.get("diretoria_id"),
+                                      abrangencia=r.get("abrangencia"),
+                                      plano_geral_codigo=r.get("plano_geral_codigo"),
+                                      plano_geral_nome=r.get("plano_geral_nome"),
+                                      unidades_espaciais=r.get("unidades_espaciais") or None)
+                for r in plano_repository.list_all() if elegivel(r) and r.get("ativo") is not False]
     except DatabaseUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 

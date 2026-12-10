@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { chromium } = require('playwright');
 
-const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
 const credentials = fs.readFileSync('credencias_sigma_agentes.txt', 'utf8');
 function credential(label) {
   const found = credentials.match(new RegExp('^' + label + '\\s*[:=]\\s*(.+)$', 'mi'));

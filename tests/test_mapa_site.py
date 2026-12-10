@@ -61,6 +61,7 @@ def test_mad_reorganiza_preparacao_fases_e_julgamentos():
     assert re.findall(r"link_card\('([^']+)', '[^']+', '([^']+)'", julgamentos.group()) == [
         ("/restrict/analise-multicriterio/central-julgamentos", "Gestão de julgamentos AHP"),
         ("/restrict/analise-multicriterio/central-respostas", "Gestão de Respostas"),
+        ("/restrict/analise-multicriterio/central-lembretes", "Central de lembretes"),
     ]
     inventario = templates.env.get_template("componentes/mapa_site.html").module
     grupos_mad = dict(inventario.grupos[1][1])

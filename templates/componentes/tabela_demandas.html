@@ -1,3 +1,119 @@
+{% macro bloco_tabela(p, titulo, so_plano, modo_complementacao) %}
+      <div class="demandas-bloco-tabela" data-demandas-bloco="{{ 'geral' if so_plano else 'principal' }}" data-id-prefixo="{{ p }}"{% if so_plano %} hidden{% endif %}>
+        {% if not modo_complementacao %}<h3 id="{{ p }}demandas-tabela-titulo">{{ titulo }}</h3>{% endif %}
+        <div class="ami-filtered-table">
+        {% set filtro_prefixo = p ~ "filtro" %}
+        {% set filtro_rotulo = "Filtrar demandas" %}
+        {% include "componentes/filtro_tabela.html" %}
+
+        <div class="admin-table-wrap" data-demandas-table-wrap="plano"{% if not so_plano %} hidden{% endif %}>
+          <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else p ~ 'demandas-tabela-titulo' }}" data-demandas-table="plano"{% if not so_plano %} hidden{% endif %}>
+            <thead><tr>
+              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os planos"></th>
+              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
+              <th class="col-status" scope="col" data-column-group="principal">Status</th><th scope="col" data-column-group="principal">Processo SEI</th><th scope="col" data-column-group="principal">Código</th><th scope="col" data-column-group="principal">Plano</th>
+              <th scope="col" data-column-group="vinculo">Abrangência setorial</th><th scope="col" data-column-group="vinculo">Plano geral</th><th scope="col" data-column-group="vinculo">Responsáveis</th><th scope="col" data-column-group="vinculo">Diretoria</th><th scope="col" data-column-group="vinculo">Instituição</th><th scope="col" data-column-group="vinculo">Representante</th>
+              <th scope="col" data-column-group="escopo">Objetivo estratégico</th><th scope="col" data-column-group="escopo">Vigência</th><th scope="col" data-column-group="escopo">Valor global</th><th scope="col" data-column-group="escopo">Abrangência</th>
+              <th scope="col" data-column-group="cadastro">Criado por</th><th scope="col" data-column-group="cadastro">Cadastro</th><th scope="col" data-column-group="cadastro">Atualizado por</th><th scope="col" data-column-group="cadastro">Atualização</th>
+              <th scope="col" data-column-group="aprovacao">Aprovado por</th><th scope="col" data-column-group="aprovacao">Aprovação</th><th scope="col" data-column-group="aprovacao">Reprovado por</th><th scope="col" data-column-group="aprovacao">Reprovação</th>
+            </tr></thead>
+            <tbody data-demandas-body="plano"></tbody>
+          </table>
+        </div>
+        {% if not so_plano %}
+        <div class="admin-table-wrap" data-demandas-table-wrap="programa" hidden>
+          <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else p ~ 'demandas-tabela-titulo' }}" data-demandas-table="programa" hidden>
+            <thead><tr>
+              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os programas"></th>
+              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
+              <th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th><th scope="col">Código</th><th scope="col">Programa</th>
+              <th scope="col">Plano vinculado</th><th scope="col">Plano geral</th><th scope="col">Vínculo institucional</th><th scope="col">Diretoria</th>
+              <th scope="col">Instituição</th><th scope="col">Representante</th><th scope="col">Órgão responsável</th>
+              <th scope="col">Objetivo</th><th scope="col">Valor global</th><th scope="col">Abrangência</th>
+              <th scope="col">Criado por</th><th scope="col">Cadastro</th>
+              <th scope="col">Atualizado por</th><th scope="col">Atualização</th>
+              <th scope="col">Aprovado por</th><th scope="col">Aprovação</th>
+              <th scope="col">Reprovado por</th><th scope="col">Reprovação</th>
+            </tr></thead>
+            <tbody data-demandas-body="programa"></tbody>
+          </table>
+        </div>
+        <div class="admin-table-wrap" data-demandas-table-wrap="projeto" hidden>
+          <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else p ~ 'demandas-tabela-titulo' }}" data-demandas-table="projeto">
+            <thead><tr>
+              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os projetos"></th>
+              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
+              <th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th><th scope="col">Código</th><th scope="col">Projeto</th>
+              <th scope="col">Diretoria</th><th scope="col">Plano vinculado</th><th scope="col">Plano geral</th><th scope="col">Vínculo institucional</th>
+              <th scope="col">Programa vinculado</th><th scope="col">Instituição</th><th scope="col">Representante</th>
+              <th scope="col">Classificação</th><th scope="col">Complementos</th><th scope="col">Geometria</th>
+              <th scope="col">Criado por</th><th scope="col">Cadastro</th>
+              <th scope="col">Atualizado por</th><th scope="col">Atualização</th>
+              <th scope="col">Aprovado por</th><th scope="col">Aprovação</th>
+              <th scope="col">Reprovado por</th><th scope="col">Reprovação</th>
+            </tr></thead>
+            <tbody data-demandas-body="projeto"></tbody>
+          </table>
+        </div>
+        {% endif %}
+
+        </div>
+        {% if modo_complementacao %}
+        <div class="complementacao-controles standard-table-actions" role="group" aria-label="Tipo de complementação">
+          <button type="button" class="admin-icon-btn" data-complementacao="cadastro" title="Dados cadastrais" aria-label="Dados cadastrais" disabled><i class="fa-solid fa-address-card" aria-hidden="true"></i><span class="sr-only">Dados cadastrais</span></button>
+          <button type="button" class="admin-icon-btn" data-complementacao="geometria" title="Geometria" aria-label="Geometria" disabled><i class="fa-solid fa-draw-polygon" aria-hidden="true"></i><span class="sr-only">Geometria</span></button>
+        </div>
+        <p id="complementacao-selecao" class="field-help" aria-live="polite" hidden></p>
+        {% else %}
+        <div class="admin-bulk-actions standard-table-actions" id="{{ p }}bulk-actions" aria-label="Ações em lote">
+          <button type="button" class="admin-icon-btn" id="{{ p }}btn-bulk-edit" data-permission="editDemandTable" title="Editar selecionados" disabled>
+            <i class="fas fa-pen" aria-hidden="true"></i>
+            <span class="sr-only">Editar</span>
+          </button>
+          <button type="button" class="admin-icon-btn" id="{{ p }}btn-bulk-cancel" title="Cancelar edição" disabled>
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+            <span class="sr-only">Cancelar</span>
+          </button>
+          <button type="button" class="admin-icon-btn admin-icon-btn-primary" id="{{ p }}btn-bulk-save" data-permission="editDemandTable" title="Salvar alterações" disabled>
+            <i class="fas fa-floppy-disk" aria-hidden="true"></i>
+            <span class="sr-only">Salvar</span>
+          </button>
+          <button type="button" class="admin-icon-btn admin-icon-btn-danger" id="{{ p }}btn-bulk-delete" data-permission="deleteDemand" title="Excluir selecionados" disabled>
+            <i class="fas fa-trash" aria-hidden="true"></i>
+            <span class="sr-only">Excluir</span>
+          </button>
+          <button type="button" class="admin-icon-btn admin-icon-btn-export" id="{{ p }}btn-bulk-export" title="Exportar selecionados para XLSX" aria-label="Exportar selecionados para XLSX" disabled>
+            <i class="fas fa-file-excel" aria-hidden="true"></i>
+            <span class="sr-only">Exportar selecionados para XLSX</span>
+          </button>
+        </div>
+        {% endif %}
+
+
+        <p id="{{ p }}lista-vazia" class="hint hidden">Nenhuma demanda encontrada.</p>
+        <div class="admin-table-footer">
+        <label class="demandas-page-size" for="{{ p }}demandas-page-size">
+          <span>Linhas por página</span>
+          <select id="{{ p }}demandas-page-size">
+            <option value="15" selected>15</option>
+            <option value="25">25</option>
+            <option value="35">35</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+        <nav id="{{ p }}demandas-pagination" class="admin-pagination" aria-label="Paginação das demandas">
+          <button type="button" id="{{ p }}pagination-first" title="Primeira página" aria-label="Primeira página" disabled>&lt;&lt;</button><button type="button" id="{{ p }}pagination-prev" title="Página anterior" aria-label="Página anterior">
+            &lt;
+          </button>
+          <span id="{{ p }}pagination-info" aria-live="polite"></span>
+          <button type="button" id="{{ p }}pagination-next" title="Próxima página" aria-label="Próxima página">
+            &gt;
+          </button><button type="button" id="{{ p }}pagination-last" title="Última página" aria-label="Última página" disabled>&gt;&gt;</button>
+        </nav>
+        <p id="{{ p }}demandas-summary" class="admin-table-summary" aria-live="polite"></p></div>
+      </div>
+{% endmacro %}
     <section class="card-tipo-tabs secao-tipo-tabs card {% if modo_complementacao %}ahp-step-section ami-panel{% else %}admin-card{% endif %} standard-table-section"{% if modo_complementacao %} id="complementacao-cadastral" aria-labelledby="complementacao-cadastral-titulo"{% endif %}>
         {% if modo_complementacao %}
         <div class="ahp-section-label ami-table-heading" role="heading" aria-level="2"><i class="fa-solid fa-table" aria-hidden="true"></i><span id="complementacao-cadastral-titulo">Tabela de Complementação de Dados Cadastrais e Geometria</span></div>
@@ -12,119 +128,8 @@
           <button type="button" class="admin-tab is-active" data-tipo="projeto" data-read-control role="tab" aria-selected="true">Projeto</button>
         </div>
 
-        {% if not modo_complementacao %}<h3 id="demandas-tabela-titulo">Demandas cadastradas</h3>{% endif %}
-        <div class="ami-filtered-table">
-        {% set filtro_prefixo = "filtro" %}
-        {% set filtro_rotulo = "Filtrar demandas" %}
-        {% include "componentes/filtro_tabela.html" %}
-
-        <div class="admin-table-wrap" data-demandas-table-wrap="plano">
-          <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else 'demandas-tabela-titulo' }}" data-demandas-table="plano" hidden>
-            <thead><tr>
-              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os planos"></th>
-              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
-              <th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th><th scope="col">Código</th><th scope="col">Plano</th>
-              <th scope="col">Diretoria</th><th scope="col">Instituição</th><th scope="col">Representante</th>
-              <th scope="col">Objetivo estratégico</th><th scope="col">Vigência</th><th scope="col">Valor global</th>
-              <th scope="col">Abrangência</th><th scope="col">Criado por</th><th scope="col">Cadastro</th>
-              <th scope="col">Atualizado por</th><th scope="col">Atualização</th>
-              <th scope="col">Aprovado por</th><th scope="col">Aprovação</th>
-              <th scope="col">Reprovado por</th><th scope="col">Reprovação</th>
-            </tr></thead>
-            <tbody data-demandas-body="plano"></tbody>
-          </table>
-        </div>
-        <div class="admin-table-wrap" data-demandas-table-wrap="programa" hidden>
-          <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else 'demandas-tabela-titulo' }}" data-demandas-table="programa" hidden>
-            <thead><tr>
-              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os programas"></th>
-              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
-              <th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th><th scope="col">Código</th><th scope="col">Programa</th>
-              <th scope="col">Plano vinculado</th><th scope="col">Vínculo institucional</th><th scope="col">Diretoria</th>
-              <th scope="col">Instituição</th><th scope="col">Representante</th><th scope="col">Órgão responsável</th>
-              <th scope="col">Objetivo</th><th scope="col">Valor global</th><th scope="col">Abrangência</th>
-              <th scope="col">Criado por</th><th scope="col">Cadastro</th>
-              <th scope="col">Atualizado por</th><th scope="col">Atualização</th>
-              <th scope="col">Aprovado por</th><th scope="col">Aprovação</th>
-              <th scope="col">Reprovado por</th><th scope="col">Reprovação</th>
-            </tr></thead>
-            <tbody data-demandas-body="programa"></tbody>
-          </table>
-        </div>
-        <div class="admin-table-wrap" data-demandas-table-wrap="projeto" hidden>
-          <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else 'demandas-tabela-titulo' }}" data-demandas-table="projeto">
-            <thead><tr>
-              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os projetos"></th>
-              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
-              <th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th><th scope="col">Código</th><th scope="col">Projeto</th>
-              <th scope="col">Diretoria</th><th scope="col">Plano estratégico</th><th scope="col">Vínculo institucional</th>
-              <th scope="col">Programa vinculado</th><th scope="col">Instituição</th><th scope="col">Representante</th>
-              <th scope="col">Classificação</th><th scope="col">Complementos</th><th scope="col">Geometria</th>
-              <th scope="col">Criado por</th><th scope="col">Cadastro</th>
-              <th scope="col">Atualizado por</th><th scope="col">Atualização</th>
-              <th scope="col">Aprovado por</th><th scope="col">Aprovação</th>
-              <th scope="col">Reprovado por</th><th scope="col">Reprovação</th>
-            </tr></thead>
-            <tbody data-demandas-body="projeto"></tbody>
-          </table>
-        </div>
-
-
-        </div>
-        {% if modo_complementacao %}
-        <div class="complementacao-controles standard-table-actions" role="group" aria-label="Tipo de complementação">
-          <button type="button" class="admin-icon-btn" data-complementacao="cadastro" title="Dados cadastrais" aria-label="Dados cadastrais" disabled><i class="fa-solid fa-address-card" aria-hidden="true"></i><span class="sr-only">Dados cadastrais</span></button>
-          <button type="button" class="admin-icon-btn" data-complementacao="geometria" title="Geometria" aria-label="Geometria" disabled><i class="fa-solid fa-draw-polygon" aria-hidden="true"></i><span class="sr-only">Geometria</span></button>
-        </div>
-        <p id="complementacao-selecao" class="field-help" aria-live="polite" hidden></p>
-        {% else %}
-        <div class="admin-bulk-actions standard-table-actions" id="bulk-actions" aria-label="Ações em lote">
-          <button type="button" class="admin-icon-btn" id="btn-bulk-edit" data-permission="editDemandTable" title="Editar selecionados" disabled>
-            <i class="fas fa-pen" aria-hidden="true"></i>
-            <span class="sr-only">Editar</span>
-          </button>
-          <button type="button" class="admin-icon-btn" id="btn-bulk-cancel" title="Cancelar edição" disabled>
-            <i class="fas fa-xmark" aria-hidden="true"></i>
-            <span class="sr-only">Cancelar</span>
-          </button>
-          <button type="button" class="admin-icon-btn admin-icon-btn-primary" id="btn-bulk-save" data-permission="editDemandTable" title="Salvar alterações" disabled>
-            <i class="fas fa-floppy-disk" aria-hidden="true"></i>
-            <span class="sr-only">Salvar</span>
-          </button>
-          <button type="button" class="admin-icon-btn admin-icon-btn-danger" id="btn-bulk-delete" data-permission="deleteDemand" title="Excluir selecionados" disabled>
-            <i class="fas fa-trash" aria-hidden="true"></i>
-            <span class="sr-only">Excluir</span>
-          </button>
-          <button type="button" class="admin-icon-btn admin-icon-btn-export" id="btn-bulk-export" title="Exportar selecionados para XLSX" aria-label="Exportar selecionados para XLSX" disabled>
-            <i class="fas fa-file-excel" aria-hidden="true"></i>
-            <span class="sr-only">Exportar selecionados para XLSX</span>
-          </button>
-        </div>
-        {% endif %}
-
-
-        <p id="lista-vazia" class="hint hidden">Nenhuma demanda encontrada.</p>
-        <div class="admin-table-footer">
-        <label class="demandas-page-size" for="demandas-page-size">
-          <span>Linhas por página</span>
-          <select id="demandas-page-size">
-            <option value="15" selected>15</option>
-            <option value="25">25</option>
-            <option value="35">35</option>
-            <option value="50">50</option>
-            <option value="100">100</option>
-          </select>
-        </label>
-        <nav id="demandas-pagination" class="admin-pagination" aria-label="Paginação das demandas">
-          <button type="button" id="pagination-first" title="Primeira página" aria-label="Primeira página" disabled>&lt;&lt;</button><button type="button" id="pagination-prev" title="Página anterior" aria-label="Página anterior">
-            &lt;
-          </button>
-          <span id="pagination-info" aria-live="polite"></span>
-          <button type="button" id="pagination-next" title="Próxima página" aria-label="Próxima página">
-            &gt;
-          </button><button type="button" id="pagination-last" title="Última página" aria-label="Última página" disabled>&gt;&gt;</button>
-        </nav>
-        <p id="demandas-summary" class="admin-table-summary" aria-live="polite"></p></div>
+        {% if not modo_complementacao %}{{ bloco_tabela("geral-", "Tabela de demandas de Planos Gerais", true, false) }}{% endif %}
+        {{ bloco_tabela("", "Tabela de demandas de Projetos", false, modo_complementacao) }}
       </div>
     </section>
     <div id="status-legend" class="status-color-legend-host" aria-label="Legenda de cores por status"></div>

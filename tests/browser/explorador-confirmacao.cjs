@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    if(path.endsWith('/arquivo-mapa')){requests.push(route.request().postDataJSON());return route.fulfill({json:{...camada,campos:[{nome:'codigo'}],geojson:{type:'FeatureCollection',features:[{type:'Feature',properties:{codigo:'A'},geometry:{type:'Point',coordinates:[-46,-23]}}]}}});}
    return route.fulfill({json:[]});
   });
-  await page.goto(`${process.env.TEST_BASE_URL||'http://127.0.0.1:8083'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
+  await page.goto(`${process.env.TEST_BASE_URL||'http://127.0.0.1:8730'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('#ea-category-select').options.length>1);
   await page.locator('#ea-input-browse').click();
   const explorer=page.locator('dialog.ea-storage-dialog');

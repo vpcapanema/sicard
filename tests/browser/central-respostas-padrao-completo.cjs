@@ -4,7 +4,7 @@ const fs = require('fs'); const assert = require('node:assert/strict');
  const browser = await chromium.launch({channel:'msedge',headless:true});
  try {
  const page = await browser.newPage(); const errors=[],writes=[],assets=new Map();
- if (process.env.SICARD_BROWSER_SESSION) await page.context().addCookies([{name:'slt_session',value:process.env.SICARD_BROWSER_SESSION,url:'http://127.0.0.1:8083'}]);
+ if (process.env.SICARD_BROWSER_SESSION) await page.context().addCookies([{name:'slt_session',value:process.env.SICARD_BROWSER_SESSION,url:'http://127.0.0.1:8730'}]);
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',async r=>{if(/\.(css|js)(\?|$)/.test(r.url())) {try {assets.set(r.url(),await r.text());}catch{}}});
  const criteria=[{nome:'C1'},{nome:'C2'}];
@@ -26,7 +26,7 @@ const fs = require('fs'); const assert = require('node:assert/strict');
  if(path==='/api/agrupamentos-demandas/g1')json=group;
  return r.fulfill({json});});
  const out={};
- await page.goto('http://127.0.0.1:8083/restrict/analise-multicriterio/central-respostas');
+ await page.goto('http://127.0.0.1:8730/restrict/analise-multicriterio/central-respostas');
  await page.locator('#ami-filter-coluna').selectOption('finalizadas');
  await page.locator('#ami-filter-valor').selectOption('2/2 (100%)');
  assert.equal(await page.locator('#ami-judgments tr').count(),2);

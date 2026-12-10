@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const expected = [9, 7, 5, 3, 1, 1 / 3, 1 / 5, 1 / 7, 1 / 9];
 const labels = ['9', '7', '5', '3', '1', '1/3', '1/5', '1/7', '1/9'];
-const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
 
 async function checkColor(page) {
   await page.locator('.saaty-pair').first().evaluate(async pair => {

@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
-const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
 const criterios = ['Custo', 'Prazo', 'Segurança'];
 const azul = 'rgb(203, 230, 247)';
 const verde = 'rgb(220, 245, 230)';

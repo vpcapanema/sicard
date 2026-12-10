@@ -40,7 +40,7 @@ const assert = require('node:assert/strict');
       else if (path === '/api/agrupamentos-demandas/g1') json = grupo;
       return route.fulfill({ json });
     });
-    await page.goto('http://127.0.0.1:8083/restrict/hierarquizacao/processos/', {waitUntil:'domcontentloaded'});
+    await page.goto('http://127.0.0.1:8730/restrict/hierarquizacao/processos/', {waitUntil:'domcontentloaded'});
     await page.locator('#hier-tbody [data-json="relatorio_fase1"]').waitFor();
     assert.equal(await page.locator('.hier-register-table thead th').count(), 23);
     assert.equal(await page.locator('#hier-tbody tr').first().locator('td').count(), 23);
@@ -131,10 +131,10 @@ const assert = require('node:assert/strict');
     assert.match(await page.locator('[data-pfs="success-title"]').innerText(), /Hierarquização cadastrada/);
     assert.equal(requests.some(path => path.includes('/universo')), false);
     await page.route('**/sicard/restrict/hierarquizacao/processos/', async route => {
-      const response = await route.fetch({url:'http://127.0.0.1:8083/restrict/hierarquizacao/processos/'});
+      const response = await route.fetch({url:'http://127.0.0.1:8730/restrict/hierarquizacao/processos/'});
       return route.fulfill({response});
     });
-    await page.goto('http://127.0.0.1:8083/sicard/restrict/hierarquizacao/processos/', {waitUntil:'domcontentloaded'});
+    await page.goto('http://127.0.0.1:8730/sicard/restrict/hierarquizacao/processos/', {waitUntil:'domcontentloaded'});
     await page.locator('#hier-tbody [data-json="relatorio_fase1"]').click();
     assert.match(await modal.getByRole('link', {name:/Baixar relatório PDF/}).getAttribute('href'),
       /^\/sicard\/api\/ahp\/hierarquizacoes\/H1\/relatorios\/fase1\/arquivo\?/);

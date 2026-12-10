@@ -21,7 +21,7 @@ await p.route('**/api/**',async r=>{
  }
  return r.fulfill({json:[]});
 });
-await p.goto('http://127.0.0.1:8083/restrict/geoespacial/gerador-camadas-territoriais/?categoria=social',{waitUntil:'domcontentloaded'});
+await p.goto('http://127.0.0.1:8730/restrict/geoespacial/gerador-camadas-territoriais/?categoria=social',{waitUntil:'domcontentloaded'});
 await p.locator('#admin-session-bar:not(.hidden)').waitFor();
 assert.match(await p.locator('#admin-session-bar').textContent(),/Teste.*analista.*Administrador/s);
 await p.locator('#territorial-category').selectOption('social');

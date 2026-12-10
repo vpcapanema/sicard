@@ -15,7 +15,7 @@
     }
   },
   "terminal.integrated.defaultProfile.windows": "Windows PowerShell",
-  "sicardPreview.baseUrl": "http://127.0.0.1:8083",
+  "sicardPreview.baseUrl": "http://127.0.0.1:8730",
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
   "python.terminal.useEnvFile": true,
   "python.terminal.activateEnvironment": true,
@@ -90,7 +90,7 @@
   "python.testing.autoTestDiscoverOnSavePattern": "**/tests/**/*.py",
   "remote.restoreForwardedPorts": true,
   "remote.portsAttributes": {
-    "8083": {
+    "8730": {
       "label": "SICARD · Servidor local",
       "onAutoForward": "silent"
     },

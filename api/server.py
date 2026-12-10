@@ -57,7 +57,7 @@ def render_page(request: Request, template_name: str, **context: object) -> Resp
     module = module_for_path(request.url.path)
     context["access_read_only"] = read_only(user, module)
     if module == 'mocad' and user and not authz.permite(user, 'mocad.analisar'):
-        context['access_read_only'] = not (request.url.path.rstrip('/') == '/restrict/demandas' and authz.permite(user, 'mocad.reverter_status_inline'))
+        context['access_read_only'] = not (request.url.path.rstrip('/') == '/restrict/demandas' and any(authz.permite(user, c) for c in ('mocad.reverter_status_inline', 'mocad.reorganizar_hierarquia', 'mocad.excluir')))
     context["access_module"] = module or ""
     context["access_profile"] = user.tipo_usuario.strip().upper() if user else ""
     context['access_policy'] = {'modulo': module or '', 'permissoes': authz.concessoes(user),

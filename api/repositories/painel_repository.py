@@ -30,6 +30,8 @@ _PLANOS_SQL = f"""
         NULL::text AS plano_nome,
         NULL::uuid AS programa_id,
         NULL::text AS programa_nome,
+        p.abrangencia::text AS plano_abrangencia,
+        plg.codigo::text AS plano_geral_codigo,
         p.objetivo_estrategico,
         p.responsavel,
         p.vigencia_inicio,
@@ -50,12 +52,14 @@ _PLANOS_SQL = f"""
         NULL::text AS justificativa,
         {_ABRANGENCIA_GEO.format(alias="p")}
     FROM demandas.plano p
+    LEFT JOIN demandas.plano plg ON plg.id = p.plano_geral_id
     LEFT JOIN LATERAL (
         SELECT array_agg(ue.nome ORDER BY ue.nome) AS abrangencia_nomes
         FROM demandas.plano_unidade_espacial pu
         JOIN geo.unidade_espacial ue ON ue.id = pu.unidade_espacial_id
         WHERE pu.plano_id = p.id
     ) abr ON true
+    WHERE p.ativo
     ORDER BY p.criado_em DESC
 """
 
@@ -75,6 +79,8 @@ _PROGRAMAS_SQL = f"""
         pl.nome AS plano_nome,
         pg.id AS programa_id,
         pg.nome AS programa_nome,
+        NULL::text AS plano_abrangencia,
+        NULL::text AS plano_geral_codigo,
         NULL::text AS objetivo_estrategico,
         NULL::text AS responsavel,
         NULL::date AS vigencia_inicio,
@@ -102,6 +108,7 @@ _PROGRAMAS_SQL = f"""
         JOIN geo.unidade_espacial ue ON ue.id = pgu.unidade_espacial_id
         WHERE pgu.programa_id = pg.id
     ) abr ON true
+    WHERE pl.ativo IS NOT FALSE
     ORDER BY pg.criado_em DESC
 """
 
@@ -121,6 +128,8 @@ _PROJETOS_SQL = """
         NULL::text AS plano_nome,
         d.programa_id,
         NULL::text AS programa_nome,
+        NULL::text AS plano_abrangencia,
+        NULL::text AS plano_geral_codigo,
         NULL::text AS objetivo_estrategico,
         NULL::text AS responsavel,
         d.vigencia_inicio,
@@ -223,6 +232,7 @@ def list_filter_metadata() -> list[dict[str, Any]]:
     """
     projection = """codigo AS id, tipo, status, nome, plano_id, plano_codigo,
         plano_nome, programa_id::text AS programa_id, programa_nome,
+        plano_abrangencia, plano_geral_codigo,
         COALESCE(abrangencia_nomes, ARRAY[]::text[]) AS abrangencia,
         sigma_instituicao_id::text AS instituicao_id, instituicao_nome AS instituicao_label"""
     query = " UNION ALL ".join(

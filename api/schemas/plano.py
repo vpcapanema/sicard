@@ -18,6 +18,14 @@ class InstituicaoFormSchema(BaseModel):
     instituicao_nome_fantasia: str | None = None
 
 
+class ResponsavelPlanoSchema(BaseModel):
+    """Instituição (SIGMA) responsável pela execução do plano."""
+
+    instituicao_id: str
+    instituicao_label: str | None = None
+    instituicao_cnpj: str | None = None
+
+
 class PlanoCreateSchema(BaseModel):
     """Payload de cadastro de um plano (nível 1 — interno)."""
 
@@ -33,6 +41,9 @@ class PlanoCreateSchema(BaseModel):
     descricao: str = Field(..., min_length=1)
     objetivo_estrategico: str | None = None
     responsavel: str | None = None
+    abrangencia: Literal["multisetorial", "setorial"] = "multisetorial"
+    plano_geral_codigo: str | None = Field(None, description="Plano geral (multisetorial); obrigatório no plano setorial")
+    responsaveis: list[ResponsavelPlanoSchema] = Field(default_factory=list)
     instituicao_id: str
     instituicao_label: str | None = None
     instituicao_cnpj: str | None = None
@@ -57,6 +68,11 @@ class PlanoResponseSchema(BaseModel):
     id: str
     tipo_demandante: Literal["institucional"] = "institucional"
     status: str
+    ativo: bool = True
+    abrangencia: str = "multisetorial"
+    plano_geral_codigo: str | None = None
+    plano_geral_nome: str | None = None
+    responsaveis: list[ResponsavelPlanoSchema] = Field(default_factory=list)
     criadoEm: str
     atualizadoEm: str | None = None
     criado_por: str | None = None
@@ -102,6 +118,7 @@ class PlanoUpdateSchema(BaseModel):
     diretoria_id: str | None = None
     objetivo_estrategico: str | None = None
     responsavel: str | None = None
+    responsaveis: list[ResponsavelPlanoSchema] | None = None
     vigencia_inicio: str | None = None
     vigencia_fim: str | None = None
     valor_global: float | None = None

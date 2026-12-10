@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
 const route = '/public/documentacao/risco-restricao/';
 const artifacts = path.join(os.tmpdir(), 'sicard-risco-restricao-revisada');
 

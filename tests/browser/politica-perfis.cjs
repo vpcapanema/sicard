@@ -3,7 +3,7 @@
 const {chromium} = require('playwright');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
 const output = '.git/politica-perfis';
 fs.mkdirSync(output, {recursive:true});
 

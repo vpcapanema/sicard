@@ -983,7 +983,108 @@
     });
   }
 
+  // ===========================================================================
+  // Vínculo — o Analista só altera durante a análise; depois, só o Gestor,
+  // pela tabela de demandas.
+  // ===========================================================================
+  const CODIGO_PLANO_OUTROS = "PLANO-OUTROS";
+
+  function podeAlterarVinculo(d) {
+    return SLTAdminAuth.can("analyzeDemand") && d.status === "analise_em_avaliacao";
+  }
+
+  function planosVinculaveis() {
+    return (lists.plano || []).filter((p) => p.id !== CODIGO_PLANO_OUTROS && p.ativo !== false);
+  }
+
+  function planoOpcaoLabel(p) {
+    return p.abrangencia === "setorial" && p.plano_geral_nome ? `${p.plano_geral_nome} › ${p.nome}` : p.nome;
+  }
+
+  function opcoes(lista, atual, rotulo) {
+    return lista.map((x) => `<option value="${escapeHtml(x.id)}"${x.id === atual ? " selected" : ""}>${escapeHtml(rotulo(x))} (${escapeHtml(x.id)})</option>`).join("");
+  }
+
+  function programasDoPlano(planoCodigo) {
+    return (lists.programa || []).filter((p) => !String(p.id).startsWith("PROG-OUTROS") && (!planoCodigo || p.plano_codigo === planoCodigo));
+  }
+
+  function vinculoCamposHtml(d) {
+    if (tipo === "plano") {
+      const gerais = planosVinculaveis().filter((p) => p.abrangencia !== "setorial" && p.id !== d.id);
+      return `<div class="form-field span-2">
+          <label for="vinc-plano-geral">Plano geral</label>
+          <select id="vinc-plano-geral"><option value="">Nenhum (plano multisetorial)</option>${opcoes(gerais, d.plano_geral_codigo || "", (p) => p.nome)}</select>
+        </div>`;
+    }
+    const planoAtual = tipo === "programa" ? d.plano_codigo : d.plano_id;
+    const plano = `<div class="form-field span-2">
+          <label for="vinc-plano">Plano</label>
+          <select id="vinc-plano"><option value="">Sem plano</option>${opcoes(planosVinculaveis(), planoAtual === CODIGO_PLANO_OUTROS ? "" : planoAtual || "", planoOpcaoLabel)}</select>
+        </div>`;
+    if (tipo === "programa") return plano;
+    const programaAtual = String(d.programa_codigo || "").startsWith("PROG-OUTROS") ? "" : d.programa_codigo || "";
+    return `${plano}<div class="form-field span-2">
+          <label for="vinc-programa">Programa</label>
+          <select id="vinc-programa"><option value="">Sem programa</option>${opcoes(programasDoPlano(planoAtual), programaAtual, (p) => p.nome)}</select>
+        </div>`;
+  }
+
+  function vinculoSectionHtml(d) {
+    if (!podeAlterarVinculo(d)) return "";
+    return `
+      <section id="sec-vinculo" class="card admin-dashboard-section">
+        <h2>Vínculo institucional</h2>
+        <p class="field-help">Durante a análise, o analista pode corrigir o vínculo da demanda. Depois da análise, apenas o gestor altera o vínculo, pela tabela de demandas.</p>
+        <div class="admin-form-grid">${vinculoCamposHtml(d)}</div>
+        <div class="admin-dashboard-actions">
+          <button type="button" class="btn btn-primary" id="btn-salvar-vinculo">Salvar vínculo</button>
+        </div>
+      </section>`;
+  }
+
+  function bindVinculo(d) {
+    const botao = $("#btn-salvar-vinculo");
+    if (!botao) return;
+    const planoSel = $("#vinc-plano"), programaSel = $("#vinc-programa");
+    if (planoSel && programaSel) {
+      planoSel.addEventListener("change", () => {
+        const atual = programaSel.value;
+        const lista = programasDoPlano(planoSel.value);
+        programaSel.innerHTML = `<option value="">Sem programa</option>${opcoes(lista, lista.some((p) => p.id === atual) ? atual : "", (p) => p.nome)}`;
+      });
+      programaSel.addEventListener("change", () => {
+        const programa = (lists.programa || []).find((p) => p.id === programaSel.value);
+        if (programa && programa.plano_codigo !== planoSel.value) {
+          planoSel.value = planosVinculaveis().some((p) => p.id === programa.plano_codigo) ? programa.plano_codigo : "";
+        }
+      });
+    }
+    botao.addEventListener("click", async () => {
+      const vinculo = tipo === "plano"
+        ? { plano_geral_codigo: $("#vinc-plano-geral").value || null }
+        : tipo === "programa"
+          ? { plano_codigo: planoSel.value || null }
+          : { plano_codigo: planoSel.value || null, programa_codigo: programaSel.value || null };
+      botao.disabled = true;
+      try {
+        const r = await SLTAdminApi.alterarVinculoAnalise(tipo, d.id, vinculo);
+        SLTAdminUi.showToast(r.alterado ? "Vínculo alterado." : "O vínculo já estava assim.");
+        if (r.alterado) {
+          try { localStorage.setItem("sicard:hierarquia-alterada", String(Date.now())); } catch (_) {}
+          await refreshLists();
+          await selectRecord(tipo, d.id, { updateUrl: false });
+        }
+      } catch (error) {
+        SLTAdminUi.showToast(error.message, true);
+      } finally {
+        botao.disabled = false;
+      }
+    });
+  }
+
   function bindAnalise(d) {
+    bindVinculo(d);
     $("#fld-parecer-complemento")?.addEventListener("input", atualizarBotaoReprovar);
     clearTimeout(geometriaSaveTimer);
     geometriaSaveRevision += 1;
@@ -1035,6 +1136,7 @@
         ${demandHeadHtml(d)}
         <div class="admin-demand-body">
         ${projectInfoHtml(d)}
+        ${vinculoSectionHtml(d)}
         ${analiseSectionHtml(d)}
         </div>
       </div>`;
@@ -1116,6 +1218,7 @@
           </div>
         </section>
 
+        ${vinculoSectionHtml(d)}
         ${analiseSectionHtml(d)}
         </div>
       </div>`;
@@ -1215,6 +1318,7 @@
           </div>
         </section>
 
+        ${vinculoSectionHtml(d)}
         ${analiseSectionHtml(d)}
         </div>
       </div>`;

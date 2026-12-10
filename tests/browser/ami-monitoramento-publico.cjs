@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const {chromium} = require('playwright');
 const {espacoAnalitico} = require('./fixtures/central-respostas-dados.cjs');
 
-const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083';
+const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
 const dataInscricao = '2026-11-23T13:30:00Z';
 const convidados = [{nome: 'Pessoa convidada', email: 'convite@example.invalid'}];
 const inscritos = Array.from({length: 17}, (_, i) => ({

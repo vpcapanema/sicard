@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const browser = await chromium.launch({channel: 'msedge', headless: true});
-  const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8083';
+  const base = process.env.SICARD_BASE_URL || 'http://127.0.0.1:8730';
   const styles = locator => locator.evaluate(element => {
     const style = getComputedStyle(element);
     return {

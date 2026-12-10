@@ -30,7 +30,7 @@ await page.route('**/api/geoespacial/**',async r=>{
  if(path.endsWith('/arquivo-mapa'))return r.fulfill({json:{...layer,geojson:{type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[-46,-23]}}]}}});
  return r.fulfill({json:[]});
 });
-await page.goto(`${process.env.SICARD_TEST_URL||'http://127.0.0.1:8084'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded',timeout:90000});
+await page.goto(`${process.env.SICARD_TEST_URL||'http://127.0.0.1:8730'}/restrict/geoespacial/extracao-atributos/`,{waitUntil:'domcontentloaded',timeout:90000});
 await page.waitForFunction(()=>window.SICARDExtracao&&document.querySelector('#ea-catalog-status').hidden).catch(async e=>{console.log(await page.evaluate(()=>({ready:!!window.SICARDExtracao,status:document.querySelector('#ea-catalog-status')?.outerHTML,body:document.querySelector('#pfsStatusOverlay.pfs-active')?.textContent,url:location.href})),fails);throw e;});
 await page.locator('#ea-base-local-upload').click();
 const frame=page.frameLocator('iframe[title="Upload nativo do storage SICARD"]');

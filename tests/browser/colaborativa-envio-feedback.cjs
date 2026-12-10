@@ -29,7 +29,7 @@ const assert = require('node:assert/strict');
       return send({status: 'em_preenchimento', matriz_comparacao: [[1,1,1],[1,1,1],[1,1,1]],
         estatisticas: {}});
     });
-    await page.goto(`${process.env.SICARD_TEST_URL || 'http://127.0.0.1:8083'}/public/analise-multicriterio/formulario-comparacao-pareada/feedback/`);
+    await page.goto(`${process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730'}/public/analise-multicriterio/formulario-comparacao-pareada/feedback/`);
     await page.getByText('Status da rodada de julgamento: ativa', {exact: true}).waitFor();
     await page.locator('#colab-nome').fill('Especialista de teste');
     await page.locator('#colab-inst').fill('Instituição de teste');
