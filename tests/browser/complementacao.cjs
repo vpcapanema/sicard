@@ -104,7 +104,7 @@ async function capturar(alvo, nome, opcoes = {}) {
     await page.locator('#demandas-page-size').selectOption('25');
     assert.equal(await table.locator('tbody tr').count(), 18);
     await page.locator('#demandas-page-size').selectOption('15');
-    assert.equal(await table.locator('th').count(), 23);
+    assert.equal(await table.locator('th').count(), 25);
     assert.equal(await page.getByRole('heading', {name: 'Tabela de Complementação de Dados Cadastrais e Geometria', exact: true}).isVisible(), true);
     assert.equal(await page.getByRole('heading', {name: 'Tabela de Complementação de Atributos da Demanda', exact: true}).isVisible(), true);
     assert.equal(await page.locator('[data-complementacao="atributos"]').count(), 0);

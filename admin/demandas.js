@@ -129,6 +129,8 @@
         editable: "complementos",
       },
       { label: "Geometria", value: (d) => escapeHtml(geometriaResumo(d.geometria)) },
+      { label: "Vigência", value: (d) => escapeHtml(formatVigencia(d.vigencia_inicio, d.vigencia_fim)) },
+      { label: "Valor global", value: (d) => escapeHtml(formatMoney(d.valor_global)) },
       ...auditColumns,
     ],
     programa: [

@@ -60,6 +60,7 @@
         grupo("principal", "Projeto", ["Nome", "Código", "Status", "Processo SEI"], PRINCIPAL, true),
         grupo("vinculo", "Vínculo institucional", ["Diretoria", "Plano vinculado", "Plano geral", "Vínculo institucional", "Programa vinculado", "Instituição", "Representante"], PALETA[0]),
         grupo("classificacao", "Classificação e geometria", ["Classificação", "Complementos", "Geometria"], PALETA[1]),
+        grupo("recursos", "Vigência e recursos", ["Vigência", "Valor global"], PALETA[4]),
         grupo("cadastro", "Cadastro", ["Criado por", "Cadastro", "Atualizado por", "Atualização"], PALETA[2]),
         grupo("aprovacao", "Aprovação e reprovação", ["Aprovado por", "Aprovação", "Reprovado por", "Reprovação"], PALETA[3])
       ]

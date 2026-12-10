@@ -53,6 +53,9 @@
     if (!inicio && !fim) return "—";
     const fmt = (iso) => {
       if (!iso) return "—";
+      // Data pura (AAAA-MM-DD) é dia de calendário: sem conversão de fuso.
+      const dia = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
+      if (dia) return `${dia[3]}/${dia[2]}/${dia[1]}`;
       try {
         return new Date(iso).toLocaleDateString("pt-BR");
       } catch {
