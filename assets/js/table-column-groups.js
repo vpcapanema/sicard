@@ -46,7 +46,7 @@
       nome: "planos",
       assinatura: ["Vigência", "Responsáveis", "Objetivo estratégico"],
       grupos: [
-        grupo("principal", "Plano", ["Status", "Processo SEI", "Código", "Plano"], PRINCIPAL, true),
+        grupo("principal", "Plano", ["Nome", "Código", "Status", "Processo SEI"], PRINCIPAL, true),
         { ...grupo("vinculo", "Abrangência e vínculo institucional", ["Abrangência setorial", "Plano geral", "Responsáveis", "Diretoria", "Instituição", "Representante"], PALETA[0]), visivelInicialmente: true },
         grupo("escopo", "Objetivo e escopo", ["Objetivo estratégico", "Vigência", "Valor global", "Abrangência"], PALETA[1]),
         grupo("cadastro", "Cadastro", ["Criado por", "Cadastro", "Atualizado por", "Atualização"], PALETA[2]),
@@ -55,9 +55,9 @@
     },
     {
       nome: "projetos",
-      assinatura: ["Processo SEI", "Projeto", "Geometria"],
+      assinatura: ["Processo SEI", "Classificação", "Geometria"],
       grupos: [
-        grupo("principal", "Projeto", ["Status", "Processo SEI", "Código", "Projeto"], PRINCIPAL, true),
+        grupo("principal", "Projeto", ["Nome", "Código", "Status", "Processo SEI"], PRINCIPAL, true),
         grupo("vinculo", "Vínculo institucional", ["Diretoria", "Plano vinculado", "Plano geral", "Vínculo institucional", "Programa vinculado", "Instituição", "Representante"], PALETA[0]),
         grupo("classificacao", "Classificação e geometria", ["Classificação", "Complementos", "Geometria"], PALETA[1]),
         grupo("cadastro", "Cadastro", ["Criado por", "Cadastro", "Atualizado por", "Atualização"], PALETA[2]),

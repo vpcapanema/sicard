@@ -80,9 +80,9 @@ const dados = tipo => Array.from({length: 20}, (_, i) => ({
     fs.rmSync(destino, {force: true});
     assert.equal(planilha.aba, 'Projetos');
     const [cabecalho, ...linhas] = planilha.linhas;
-    assert.deepEqual(cabecalho.slice(0, 4), ['Status', 'Processo SEI', 'Código', 'Projeto']);
+    assert.deepEqual(cabecalho.slice(0, 4), ['Nome', 'Código', 'Status', 'Processo SEI']);
     assert.ok(!cabecalho.includes('Ações'), 'sem colunas de interface');
-    assert.deepEqual(linhas.map(l => l[2]), ['PROJETO-00', 'PROJETO-02', 'PROJETO-15'], 'somente selecionados, na ordem da tabela');
+    assert.deepEqual(linhas.map(l => l[1]), ['PROJETO-00', 'PROJETO-02', 'PROJETO-15'], 'somente selecionados, na ordem da tabela');
 
     // Programa: textos truncados na tela saem completos na planilha.
     await page.locator('#tipo-tabs [data-tipo="programa"]').click();

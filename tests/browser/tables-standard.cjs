@@ -193,7 +193,7 @@ const base = process.env.SICARD_TEST_URL || 'http://127.0.0.1:8730';
         await p.locator('#hier-grupo-valor').selectOption('P1');
         assert.equal(await p.locator('#hier-agrupamento-demandas tr').count(),1);
       }
-      await p.locator('#'+prefix+'-coluna').selectOption(prefix==='filtro'?'0':prefix==='ea-indice'?'operacao':'status');
+      await p.locator('#'+prefix+'-coluna').selectOption(prefix==='filtro'?'2':prefix==='ea-indice'?'operacao':'status');
       await primeiroValor();
       await p.locator('#'+prefix+'-inverter').click();
       assert.equal(await p.locator(body+' '+checkbox).count(),0,url);

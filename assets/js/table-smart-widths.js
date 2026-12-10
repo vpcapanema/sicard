@@ -137,6 +137,13 @@
       table.querySelectorAll('thead th[colspan]').forEach(h=>{set(h,'white-space','normal');set(h,'overflow','visible');set(h,'text-overflow','clip');});
     }
     table.querySelectorAll('th.col-select, td.col-select').forEach(cell => { ['width', 'min-width', 'max-width'].forEach(property => set(cell, property, '44px')); });
+    // Columns marked col-fixa stay pinned on horizontal scroll, each one after the previous ones.
+    let fixedLeft = 0;
+    headers.forEach((header, i) => {
+      if (!header.classList.contains('col-fixa') || specifications[i].hidden) return;
+      [header, ...rows.map(row => row.cells[i])].forEach(cell => { if (cell) set(cell, 'left', fixedLeft + 'px'); });
+      fixedLeft += widths[i];
+    });
     set(table,'table-layout','fixed'); set(table,'width',(grouped ? total : Math.max(total,available))+'px'); set(table,'min-width','0'); set(table,'max-width','none');
     table.dataset.smartWidths = 'true';
     let stripe = 0;

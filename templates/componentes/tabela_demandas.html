@@ -9,9 +9,9 @@
         <div class="admin-table-wrap" data-demandas-table-wrap="plano"{% if not so_plano %} hidden{% endif %}>
           <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else p ~ 'demandas-tabela-titulo' }}" data-demandas-table="plano"{% if not so_plano %} hidden{% endif %}>
             <thead><tr>
-              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os planos"></th>
-              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
-              <th class="col-status" scope="col" data-column-group="principal">Status</th><th scope="col" data-column-group="principal">Processo SEI</th><th scope="col" data-column-group="principal">Código</th><th scope="col" data-column-group="principal">Plano</th>
+              <th class="col-select col-fixa" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os planos"></th>
+              {% if not modo_complementacao %}<th class="col-actions col-fixa" scope="col">Ações</th>{% endif %}
+              <th class="col-nome col-fixa" scope="col" data-column-group="principal">Nome</th><th scope="col" data-column-group="principal">Código</th><th class="col-status" scope="col" data-column-group="principal">Status</th><th scope="col" data-column-group="principal">Processo SEI</th>
               <th scope="col" data-column-group="vinculo">Abrangência setorial</th><th scope="col" data-column-group="vinculo">Plano geral</th><th scope="col" data-column-group="vinculo">Responsáveis</th><th scope="col" data-column-group="vinculo">Diretoria</th><th scope="col" data-column-group="vinculo">Instituição</th><th scope="col" data-column-group="vinculo">Representante</th>
               <th scope="col" data-column-group="escopo">Objetivo estratégico</th><th scope="col" data-column-group="escopo">Vigência</th><th scope="col" data-column-group="escopo">Valor global</th><th scope="col" data-column-group="escopo">Abrangência</th>
               <th scope="col" data-column-group="cadastro">Criado por</th><th scope="col" data-column-group="cadastro">Cadastro</th><th scope="col" data-column-group="cadastro">Atualizado por</th><th scope="col" data-column-group="cadastro">Atualização</th>
@@ -24,9 +24,9 @@
         <div class="admin-table-wrap" data-demandas-table-wrap="programa" hidden>
           <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else p ~ 'demandas-tabela-titulo' }}" data-demandas-table="programa" hidden>
             <thead><tr>
-              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os programas"></th>
-              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
-              <th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th><th scope="col">Código</th><th scope="col">Programa</th>
+              <th class="col-select col-fixa" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os programas"></th>
+              {% if not modo_complementacao %}<th class="col-actions col-fixa" scope="col">Ações</th>{% endif %}
+              <th class="col-nome col-fixa" scope="col">Nome</th><th scope="col">Código</th><th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th>
               <th scope="col">Plano vinculado</th><th scope="col">Plano geral</th><th scope="col">Vínculo institucional</th><th scope="col">Diretoria</th>
               <th scope="col">Instituição</th><th scope="col">Representante</th><th scope="col">Órgão responsável</th>
               <th scope="col">Objetivo</th><th scope="col">Valor global</th><th scope="col">Abrangência</th>
@@ -41,9 +41,9 @@
         <div class="admin-table-wrap" data-demandas-table-wrap="projeto" hidden>
           <table class="admin-table" data-table-heading="{{ 'complementacao-cadastral-titulo' if modo_complementacao else p ~ 'demandas-tabela-titulo' }}" data-demandas-table="projeto">
             <thead><tr>
-              <th class="col-select" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os projetos"></th>
-              {% if not modo_complementacao %}<th class="col-actions" scope="col">Ações</th>{% endif %}
-              <th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th><th scope="col">Código</th><th scope="col">Projeto</th>
+              <th class="col-select col-fixa" scope="col"><input type="checkbox" class="select-all" aria-label="Selecionar todos os projetos"></th>
+              {% if not modo_complementacao %}<th class="col-actions col-fixa" scope="col">Ações</th>{% endif %}
+              <th class="col-nome col-fixa" scope="col">Nome</th><th scope="col">Código</th><th class="col-status" scope="col">Status</th><th scope="col">Processo SEI</th>
               <th scope="col">Diretoria</th><th scope="col">Plano vinculado</th><th scope="col">Plano geral</th><th scope="col">Vínculo institucional</th>
               <th scope="col">Programa vinculado</th><th scope="col">Instituição</th><th scope="col">Representante</th>
               <th scope="col">Classificação</th><th scope="col">Complementos</th><th scope="col">Geometria</th>

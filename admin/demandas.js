@@ -100,10 +100,10 @@
 
   const COLUMNS = {
     projeto: [
+      { label: "Nome", value: (d) => escapeHtml(d.nome), fixa: true },
+      { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
       { label: "Status", value: statusCell, editable: "status" },
       { label: "Processo SEI", value: (d) => escapeHtml(d.origem_sei_processo || "—") },
-      { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
-      { label: "Projeto", value: (d) => escapeHtml(d.nome) },
       { label: "Diretoria", value: (d) => escapeHtml(diretoriaLabel(d.diretoria_id)), editable: "diretoria" },
       { label: "Plano vinculado", value: (d) => escapeHtml(planoVinculadoLabel(d.plano_id)), editable: "plano_estrategico" },
       { label: "Plano geral", value: (d) => escapeHtml(planoGeralLabel(d.plano_id)) },
@@ -132,10 +132,10 @@
       ...auditColumns,
     ],
     programa: [
+      { label: "Nome", value: (d) => escapeHtml(d.nome), fixa: true },
+      { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
       { label: "Status", value: statusCell, editable: "status" },
       { label: "Processo SEI", value: (d) => escapeHtml(d.origem_sei_processo || "—") },
-      { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
-      { label: "Programa", value: (d) => escapeHtml(d.nome) },
       {
         label: "Plano vinculado",
         value: (d) => escapeHtml(planoCadastradoLabel(d)),
@@ -156,10 +156,10 @@
       ...auditColumns,
     ],
     plano: [
+      { label: "Nome", value: (d) => escapeHtml(d.nome), fixa: true },
+      { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
       { label: "Status", value: statusCell, editable: "status" },
       { label: "Processo SEI", value: (d) => escapeHtml(d.origem_sei_processo || "—") },
-      { label: "Código", value: (d) => `<code>${escapeHtml(d.id)}</code>` },
-      { label: "Plano", value: (d) => escapeHtml(d.nome) },
       { label: "Abrangência setorial", value: (d) => escapeHtml(d.abrangencia === "setorial" ? "Setorial" : "Multisetorial") },
       { label: "Plano geral", value: (d) => escapeHtml(d.plano_geral_nome || "—"), editable: "plano_geral" },
       { label: "Responsáveis", value: (d) => escapeHtml((d.responsaveis || []).map((r) => r.instituicao_label).join("; ") || d.responsavel || "—") },
@@ -819,12 +819,12 @@
           : `<input type="checkbox" class="row-select" data-codigo="${escapeHtml(d.id)}" aria-label="Selecionar ${escapeHtml(d.id)}"${checked}>`;
         return `
         <tr data-codigo="${escapeHtml(d.id)}" data-status="${escapeHtml(d.status || "")}" class="${(editing + gestor).trim()}">
-          <td class="col-select">${cb}</td>
-          ${complementacao ? "" : `<td class="col-actions">${renderActions(d)}</td>`}
+          <td class="col-select col-fixa">${cb}</td>
+          ${complementacao ? "" : `<td class="col-actions col-fixa">${renderActions(d)}</td>`}
           ${cols
             .map((c) => {
               const isEditableCell = editMode && selected.has(d.id) && c.editable;
-              const classes = [isEditableCell ? "cell-editable" : "", c.label === "Status" ? "col-status" : ""].filter(Boolean).join(" ");
+              const classes = [isEditableCell ? "cell-editable" : "", c.label === "Status" ? "col-status" : "", c.fixa ? "col-nome col-fixa" : ""].filter(Boolean).join(" ");
               return `<td${classes ? ` class="${classes}"` : ""}>${renderCell(c, d)}</td>`;
             })
             .join("")}
