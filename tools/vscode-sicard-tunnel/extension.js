@@ -80,12 +80,13 @@ function activate(context) {
     if(ensuring)return ensuring;
     ensuring=(async()=>{
       if(!vscode.workspace.isTrusted||!isProject(vscode.workspace.workspaceFolders))
-        throw new Error('Abra o workspace sad_slt e confie nele para recuperar a ponte.');
+        throw new Error('Abra o workspace sicard e confie nele para recuperar a ponte.');
       const codespace=config().get('codespace');argumentsFor(codespace);
       const probe=async()=>{
         try{
           await promisify(execFile)(gh(),['codespace','ssh','-c',codespace,'--',
-            'timeout 8 bash /workspaces/sad_slt/scripts/ssh-vm-via-windows.sh true'],
+            // Codespaces novos usam /workspaces/sicard; o atual mantém /workspaces/sad_slt.
+            'd=/workspaces/sicard; [ -d "$d" ] || d=/workspaces/sad_slt; timeout 8 bash "$d/scripts/ssh-vm-via-windows.sh" true'],
             {windowsHide:true,timeout:20000,maxBuffer:65536});
           return true;
         }catch{return false;}

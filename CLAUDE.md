@@ -4,7 +4,7 @@
 
 Sempre que uma tarefa exigir login, em qualquer contexto de atuação neste
 projeto, consultar obrigatoriamente o arquivo local
-`R:\sad_slt\credencias_sigma_agentes.txt` (na raiz do workspace:
+`R:\sicard\credencias_sigma_agentes.txt` (na raiz do workspace:
 `credencias_sigma_agentes.txt`) e utilizar automaticamente as credenciais
 adequadas ao sistema e ao perfil exigidos, pelo fluxo normal de autenticação.
 Não pedir ao usuário que faça login ou forneça novamente credenciais disponíveis.

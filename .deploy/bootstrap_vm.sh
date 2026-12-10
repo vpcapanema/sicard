@@ -13,8 +13,8 @@
 set -euo pipefail
 
 APP_DIR="/opt/sicard"
-REPO_URL="https://github.com/vpcapanema/sad_slt.git"
-EXPECTED_REPO_FRAGMENT="vpcapanema/sad_slt"
+REPO_URL="https://github.com/vpcapanema/sicard.git"
+EXPECTED_REPO_FRAGMENT="vpcapanema/sicard"
 BRANCH="${1:-main}"
 
 step() { printf "\n\033[1;36m==> %s\033[0m\n" "$1"; }

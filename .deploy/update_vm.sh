@@ -9,7 +9,7 @@ NGINX_SNIPPET_SRC="$APP_DIR/.deploy/nginx/sicard-subpath.conf"
 NGINX_SNIPPET_DST="/etc/nginx/snippets/sicard-subpath.conf"
 SIGMA_SITE="/etc/nginx/sites-available/sigma-pli-ip.conf"
 PUBLIC_URL="https://56.125.163.194/sicard"
-EXPECTED_REPO_FRAGMENT="vpcapanema/sad_slt"
+EXPECTED_REPO_FRAGMENT="vpcapanema/sicard"
 
 step() { printf "\n\033[1;36m▶ %s\033[0m\n" "$1"; }
 ok()   { printf "  \033[1;32m✓\033[0m %s\n" "$1"; }

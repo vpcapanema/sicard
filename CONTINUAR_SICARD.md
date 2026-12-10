@@ -19,7 +19,7 @@ Codespace e desenvolvimento; GitHub e repositorio; conteiner na VM e producao; s
 O usuario autorizou localizar credenciais existentes na configuracao do conteiner/VM e configurar o acesso do Codespace. Nunca mostrar senhas nem colocar no Git. O outro laptop esta em manutencao. SSH deve permanecer restrito ao IP do usuario; ele rejeitou liberar SSH para IP do Codespace e rejeitou criar WebDAV. Alteracoes no banco compartilhado atingem producao; validar inicialmente com leitura.
 
 ## Ambiente
-Repo vpcapanema/sad_slt, branch main, raiz /workspaces/sad_slt. Codespace scaling-space-giggle-g46xvg6r7vx52w7jw.
+Repo vpcapanema/sicard (antes sad_slt), branch main, raiz /workspaces/sad_slt (Codespace criado antes da renomeação). Codespace scaling-space-giggle-g46xvg6r7vx52w7jw.
 VM 56.125.163.194, SSH ubuntu. Conteiner sicard_app, projeto /opt/sicard. Confirmado arquivo /opt/sicard/.env, dono ubuntu, permissoes 0600; ultima acao confirmou existencia, ainda nao recuperou seu conteudo.
 A chave PPK do usuario esta no OneDrive do Windows, arquivo SRV-SISTEMA-30001480.ppk. A sessao local conseguiu SSH usando essa chave. Nao presumir que a extensao remota tem acesso ao Windows ou a essa chave. Nao procurar tokens pessoais do Codex.
 

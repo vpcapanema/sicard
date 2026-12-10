@@ -8,6 +8,10 @@
 # Banco:         slt_db
 # Usuário:        slt_user / slt_pass  (somente dev local — altere em produção)
 
+# Nome do projeto fixo: o volume local continua sad_slt_slt_pgdata mesmo depois
+# de renomear a pasta para sicard (sem isso o Compose criaria um banco vazio).
+name: sad_slt
+
 services:
   slt_postgres:
     image: postgis/postgis:17-3.5

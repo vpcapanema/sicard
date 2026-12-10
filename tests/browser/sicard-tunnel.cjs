@@ -6,7 +6,9 @@ test('ponte é somente loopback, sem shell e com falha explícita de encaminhame
  assert.ok(args.includes('ExitOnForwardFailure=yes'));assert.ok(args.includes('BatchMode=yes'));
  assert.throws(()=>argumentsFor('x; start evil'));
 });
-test('somente projeto sad_slt',()=>{
+test('somente projeto sicard (ou o nome anterior sad_slt)',()=>{
+ assert.ok(isProject([{uri:{path:'/workspaces/sicard'}}]));
+ assert.ok(isProject([{uri:{path:'/r:/sicard'}}]));
  assert.ok(isProject([{uri:{path:'/workspaces/sad_slt'}}]));
  assert.ok(isProject([{uri:{path:'/c:/repos/sad_slt'}}]));
  assert.equal(isProject([{uri:{path:'/workspaces/outro'}}]),false);

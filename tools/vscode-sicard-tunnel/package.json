@@ -74,7 +74,7 @@
           "type": "boolean",
           "default": true,
           "scope": "machine",
-          "description": "Iniciar automaticamente ao abrir o projeto sad_slt no VS Code Desktop do Windows."
+          "description": "Iniciar automaticamente ao abrir o projeto sicard no VS Code Desktop do Windows."
         },
         "sicardTunnel.codespace": {
           "type": "string",

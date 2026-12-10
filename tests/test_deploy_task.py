@@ -65,7 +65,7 @@ class DeployTests(unittest.TestCase):
                     raise RuntimeError('simulated failure')
                 if parts == ['rev-parse', '--absolute-git-dir']: return str(root / '.git')
                 if parts == ['branch', '--show-current']: return 'main'
-                if parts == ['remote', 'get-url', 'origin']: return 'https://github.com/vpcapanema/sad_slt.git'
+                if parts == ['remote', 'get-url', 'origin']: return 'https://github.com/vpcapanema/sicard.git'
                 if parts == ['status', '--porcelain']: return next(statuses)
                 if parts == ['rev-parse', 'HEAD']: return sha
                 if parts[0] == 'ls-remote': return sha + '\trefs/heads/main'

@@ -1,7 +1,7 @@
 # SICARD · Túnel do Windows
 
 Extensão **local do VS Code Desktop Windows**, não do servidor Codespace.
-Ao abrir uma pasta chamada `sad_slt` em um workspace confiável, inicia exatamente:
+Ao abrir uma pasta chamada `sicard` (ou `sad_slt`, nome anterior) em um workspace confiável, inicia exatamente:
 
 ```powershell
 gh codespace ssh -c scaling-space-giggle-g46xvg6r7vx52w7jw -- -T -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 127.0.0.1:10022:56.125.163.194:22
@@ -25,7 +25,7 @@ code --install-extension ms-vscode.remote-explorer
 code --install-extension "$env:USERPROFILE\Downloads\sicard-windows-tunnel-0.3.0.vsix" --force
 ```
 
-Encerre o túnel manual com `Ctrl+C` e execute **Developer: Reload Window** no VS Code. Nas próximas aberturas de `sad_slt`, a ponte inicia automaticamente. Não instale apenas no Codespace: o manifesto exige execução local (`extensionKind: ui`).
+Encerre o túnel manual com `Ctrl+C` e execute **Developer: Reload Window** no VS Code. Nas próximas aberturas de `sicard`, a ponte inicia automaticamente. Não instale apenas no Codespace: o manifesto exige execução local (`extensionKind: ui`).
 
 O Windows deve ter GitHub CLI autenticado com acesso ao Codespace (`gh auth status`, escopo `codespace`). Se necessário, `gh auth refresh -h github.com -s codespace`.
 O nome pode ser alterado na configuração **SICARD Tunnel: Codespace**. Desative **Auto Start** para não iniciar ao abrir.

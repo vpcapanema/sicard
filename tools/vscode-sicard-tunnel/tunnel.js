@@ -6,7 +6,8 @@ function argumentsFor(codespace) {
     '-o','ExitOnForwardFailure=yes','-o','ServerAliveInterval=30','-o','ServerAliveCountMax=3','-R',FORWARD];
 }
 function isProject(folders) {
-  return (folders||[]).some(f=>/(?:^|\/)sad_slt\/?$/i.test(f.uri.path));
+  // sad_slt: nome anterior do repositório, mantido pelo Codespace criado antes da renomeação.
+  return (folders||[]).some(f=>/(?:^|\/)(?:sicard|sad_slt)\/?$/i.test(f.uri.path));
 }
 function includeConfig(existing,include) {
   const line=`Include "${include.replace(/\\/g,'/')}"`;

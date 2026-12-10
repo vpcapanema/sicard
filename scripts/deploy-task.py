@@ -164,8 +164,8 @@ def main():
     if branch != "main":
         raise RuntimeError("Deploy permitido apenas na branch main.")
     origin = g("remote", "get-url", "origin", capture=True)
-    if origin not in ("https://github.com/vpcapanema/sad_slt.git", "git@github.com:vpcapanema/sad_slt.git"):
-        raise RuntimeError("origin nao corresponde a vpcapanema/sad_slt.")
+    if origin not in ("https://github.com/vpcapanema/sicard.git", "git@github.com:vpcapanema/sicard.git"):
+        raise RuntimeError("origin nao corresponde a vpcapanema/sicard.")
     for state in ("MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD"):
         if (git_dir / state).exists():
             raise RuntimeError("Conclua a operacao Git pendente antes de publicar.")

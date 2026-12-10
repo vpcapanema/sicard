@@ -3,7 +3,7 @@
 ## Credenciais de acesso para agentes
 
 As credenciais SIGMA destinadas aos agentes estão no arquivo local
-`R:\sad_slt\credencias_sigma_agentes.txt` (na raiz deste workspace:
+`R:\sicard\credencias_sigma_agentes.txt` (na raiz deste workspace:
 `credencias_sigma_agentes.txt`).
 
 Sempre que uma tarefa exigir login, em qualquer contexto de atuação neste projeto, o agente deve obrigatoriamente consultar esse arquivo e utilizar automaticamente as credenciais adequadas ao sistema e ao perfil exigidos, pelo fluxo normal de autenticação, sem pedir ao usuário que faça login ou forneça novamente as credenciais disponíveis.
