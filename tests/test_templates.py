@@ -120,6 +120,8 @@ def test_no_legacy_html_remains_outside_template_directory() -> None:
         Path("assets/_preview_atributos.html"),
         Path("documentacao/apresentacao_hierarquizacao/index.html"),
         Path("documentacao/feedback-preview.html"),
+        # Pré-visualização do kit de identidade visual; não é página servida.
+        Path("identidade-visual/preview.html"),
         Path("preview/diagramas-hierarquizacao-opcoes.html"),
         Path("tests/browser/fixtures/elegibilidade-resultados-prototipo.html"),
     }

@@ -3,7 +3,7 @@
     {% set tag_marca = 'div' if somente_marca else 'a' %}
     <{{ tag_marca }} class="marca-sicard app-header-brand"{% if not somente_marca %} href="/public/" title="Página inicial"{% endif %}>
       <span class="moldura-simbolo app-header-icon-frame" aria-hidden="true">
-        <img src="{{ simbolo_sicard | default('/assets/img/brand/sicard-simbolo.png') }}" alt="" class="simbolo-sicard app-header-icon">
+        <img src="{{ simbolo_sicard | default('/assets/img/brand/sicard-simbolo-colorido-fundo-escuro.svg') }}" alt="" class="simbolo-sicard app-header-icon">
       </span>
       <span class="identificacao-sistema app-brand">
         <span class="nome-sistema app-brand-title">SICARD</span>

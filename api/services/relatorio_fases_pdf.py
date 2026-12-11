@@ -20,7 +20,7 @@ SLOGAN = ('Inteligência territorial para apoiar as decisões da '
 
 
 def _hero(e, titulo_documento=None):
-    caminho = Path(__file__).resolve().parents[2] / 'assets' / 'img' / 'brand' / 'sicard-simbolo.png'
+    caminho = Path(__file__).resolve().parents[2] / 'assets' / 'img' / 'brand' / 'sicard-simbolo-colorido-fundo-escuro-512.png'
     # O arquivo institucional tem margens transparentes; o recorte só remove essas margens.
     with Image.open(caminho) as imagem:
         logo = imagem.convert('RGBA')

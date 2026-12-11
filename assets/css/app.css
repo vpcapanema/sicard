@@ -106,8 +106,8 @@ body:not(.layout-with-sidebar) .app-header .app-header-brand {
   top: 50%;
   left: 50%;
   display: block;
-  width: 220%;
-  height: 220%;
+  width: 140%;
+  height: 140%;
   max-width: none;
   object-fit: contain;
   transform: translate(-50%, -50%);
@@ -2875,6 +2875,9 @@ body.admin-data-page .admin-card--revisao-status {
   display: block;
   width: 40px;
   height: 40px;
+  padding: 5px;
+  box-sizing: border-box;
+  object-fit: contain;
   margin: 0 auto 0.5rem;
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(0, 59, 90, 0.22);

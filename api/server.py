@@ -149,8 +149,8 @@ def pagina_login_storage(area: str, _user: SessionUser = Depends(require_admin))
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon() -> FileResponse:
     return FileResponse(
-        project_path("assets/img/brand/sicard-simbolo.png"),
-        media_type="image/png",
+        project_path("assets/img/brand/sicard-favicon.ico"),
+        media_type="image/x-icon",
         headers={"Cache-Control": "public, max-age=86400"},
     )
 
