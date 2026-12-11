@@ -7,6 +7,40 @@
   justify-self: start;
 }
 
+.tutoriais-page .tutoriais-etapas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+}
+
+.tutoriais-page .tutoriais-etapas a {
+  padding: .45rem .7rem;
+  border: 1px solid var(--pli-line, #b7cbd4);
+  border-radius: .375rem;
+  background: #fff;
+  color: var(--pli-blue);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tutoriais-page .tutoriais-etapas a:hover {
+  text-decoration: underline;
+}
+
+.tutoriais-page .tutoriais-trilha {
+  display: grid;
+  gap: .875rem;
+  margin-block: .5rem 1rem;
+  min-width: 0;
+  scroll-margin-top: 2rem;
+}
+
+.tutoriais-page .tutoriais-trilha .module-section-heading p {
+  margin: .3rem 0 0;
+  color: var(--pli-muted);
+}
+
 .tutoriais-page .tutoriais-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -20,11 +54,31 @@
   min-width: 0;
   padding: 0;
   border: 1px solid #6f879a;
+  overflow: hidden;
+}
+
+.tutoriais-page .tutorial-intro {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  flex: 1;
+  padding: .95rem 1rem .8rem;
+}
+
+.tutoriais-page .tutorial-intro h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--pli-deep);
+}
+
+.tutoriais-page .tutorial-resumo {
+  margin: 0;
+  color: var(--pli-muted);
+  font-size: .875rem;
 }
 
 .tutoriais-page .tutorial-details {
   display: flex;
-  flex: 1;
   flex-direction: column;
   min-width: 0;
   padding: .75rem;
@@ -36,16 +90,13 @@
   align-items: baseline;
   justify-content: space-between;
   gap: .35rem .75rem;
-  margin: 0 0 .75rem;
+  margin: 0;
   color: var(--pli-muted);
   font-size: .75rem;
 }
 
-.tutoriais-page .tutorial-revisao {
-  margin: 0 0 0 auto;
-  max-width: 100%;
-  text-align: right;
-  overflow-wrap: anywhere;
+.tutoriais-page .tutorial-meta p {
+  margin: 0;
 }
 
 .tutoriais-page video {
@@ -55,10 +106,6 @@
   aspect-ratio: 16 / 9;
   border-radius: 0;
   background: var(--pli-deep);
-}
-
-.tutoriais-page .tutorial-duracao {
-  margin: 0;
 }
 
 .tutoriais-page .tutorial-downloads {
@@ -89,16 +136,6 @@
   outline-offset: 3px;
 }
 
-.tutoriais-page .tutoriais-info {
-  display: grid;
-  gap: .75rem;
-}
-
-.tutoriais-page .tutoriais-info p {
-  margin: 0;
-  line-height: 1.6;
-}
-
 .tutoriais-page .erro-midia {
   margin: 0 0 .75rem;
   color: var(--pli-error);
@@ -107,5 +144,13 @@
 @media (max-width: 850px) {
   .tutoriais-page .tutoriais-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .tutoriais-page .tutoriais-etapas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: .875rem;
   }
 }

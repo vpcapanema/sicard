@@ -39,7 +39,16 @@ def manifesto() -> dict[str, Any]:
 
 def catalogo() -> dict[str, Any]:
     dados = manifesto()
-    return {"tutoriais": dados["tutoriais"], "ressalvas": dados["ressalvas"]}
+    tutoriais = dados["tutoriais"]
+    trilhas = [
+        {**trilha, "tutoriais": [item for item in tutoriais if item["grupo"] == trilha["id"]]}
+        for trilha in dados["trilhas"]
+    ]
+    return {
+        "trilhas": trilhas,
+        "tutoriais": tutoriais,
+        "edicao": dados["diretorio_storage"].rsplit("/", 1)[-1],
+    }
 
 
 def raiz_montada() -> Path | None:

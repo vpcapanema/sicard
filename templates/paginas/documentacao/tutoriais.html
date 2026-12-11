@@ -8,7 +8,7 @@
 
 {% block estilos_pagina %}
   <link rel="stylesheet" href="/public/cadastro/index.css?v=20261022-cards-hover-pressionado">
-  <link rel="stylesheet" href="/assets/css/tutoriais.css?v=20261022-video-borda">
+  <link rel="stylesheet" href="/assets/css/tutoriais.css?v=20261211-trilhas">
 {% endblock %}
 
 {% block conteudo %}
@@ -16,56 +16,61 @@
   <section class="module-hero secao-tutoriais-introducao" aria-labelledby="tutoriais-title">
     <p class="module-eyebrow">Documentação · Tutoriais</p>
     <h1 id="tutoriais-title">Tutoriais operacionais do SICARD</h1>
-    <p>{{ tutoriais|length }} vídeos para computador, com navegação gravada, legendas descritivas e títulos em gerúndio. Os fluxos operacionais começam na página inicial da área restrita; o cadastro de usuário começa no login do SICARD.</p>
+    <p>Veja como cadastrar e analisar uma demanda, preparar a hierarquização e acompanhar o ranking. Os {{ tutoriais|length }} vídeos combinam telas do SICARD e diagramas, com narração sintética do Cadu e legendas em português.</p>
   </section>
 
   <div class="module-link-list tutoriais-navigation">
     <a href="/public/documentacao/"><span>Voltar à documentação do SICARD</span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
   </div>
 
-  <section class="module-info-section secao-tutoriais-disponibilidade" aria-labelledby="disponibilidade">
+  <nav class="tutoriais-etapas" aria-label="Etapas dos tutoriais">
+    {% for trilha in trilhas %}
+    <a href="#{{ trilha.id }}">{{ trilha.titulo }}</a>
+    {% endfor %}
+  </nav>
+
+  {% for trilha in trilhas %}
+  <section class="tutoriais-trilha" id="{{ trilha.id }}" aria-labelledby="{{ trilha.id }}-titulo">
     <div class="module-section-heading">
       <div>
-        <p class="module-eyebrow">Como assistir</p>
-        <h2 id="disponibilidade">Vídeos e legendas dos tutoriais</h2>
+        <h2 id="{{ trilha.id }}-titulo">{{ trilha.titulo }}</h2>
+        <p>{{ trilha.descricao }}</p>
       </div>
     </div>
-    <div class="tutoriais-info">
-      <p>Reproduza os vídeos nesta página ou baixe os arquivos para consulta. As mídias são lidas do SICARD Storage. Os vídeos são silenciosos e já possuem legendas incorporadas; a faixa de legendas selecionável é opcional.</p>
-      <p>1920 × 1080 · 30 quadros por segundo · máximo de 45 segundos por vídeo</p>
-      <p>As revisões de conteúdo indicadas abaixo permanecem pendentes; a existência do tutorial não representa homologação do fluxo demonstrado.</p>
-    </div>
-  </section>
-
-  <div class="tutoriais-grid">
-  {% for tutorial in tutoriais %}
-    <article class="module-info-section tutorial-card" aria-labelledby="tutorial-{{ loop.index }}">
-      <h2 id="tutorial-{{ loop.index }}" class="sr-only">{{ tutorial.titulo }}</h2>
-      <video controls playsinline preload="none" aria-labelledby="tutorial-{{ loop.index }}"
-             poster="/public/documentacao/tutoriais/midias/{{ tutorial.capa }}"
-             src="/public/documentacao/tutoriais/midias/{{ tutorial.video }}">
-        <track kind="subtitles" srclang="pt-BR" label="Português"
-               src="/public/documentacao/tutoriais/midias/{{ tutorial.vtt }}">
+    <div class="tutoriais-grid">
+    {% for tutorial in trilha.tutoriais %}
+    <article class="module-info-section tutorial-card" aria-labelledby="tutorial-{{ tutorial.id }}">
+      <div class="tutorial-intro">
+        <h3 id="tutorial-{{ tutorial.id }}">{{ tutorial.titulo }}</h3>
+        <div class="tutorial-meta">
+          <p>{{ tutorial.perfil }}</p>
+          <p>Duração {{ tutorial.duracao }}</p>
+        </div>
+        <p class="tutorial-resumo">{{ tutorial.resumo }}</p>
+      </div>
+      <video controls playsinline preload="none" aria-labelledby="tutorial-{{ tutorial.id }}"
+             poster="/public/documentacao/tutoriais/midias/{{ tutorial.capa }}?v={{ edicao }}"
+             src="/public/documentacao/tutoriais/midias/{{ tutorial.video }}?v={{ edicao }}">
+        <track kind="captions" srclang="pt-BR" label="Português" default
+               src="/public/documentacao/tutoriais/midias/{{ tutorial.vtt }}?v={{ edicao }}">
         Seu navegador não oferece reprodução de vídeo. Use o link para baixar o MP4.
       </video>
       <div class="tutorial-details">
         <p class="erro-midia" role="status" hidden></p>
-        <div class="tutorial-meta">
-          <p class="tutorial-duracao">Duração: {{ tutorial.duracao }}</p>
-          {% if tutorial.revisao %}<p class="tutorial-revisao">{{ tutorial.revisao }}</p>{% endif %}
-        </div>
         <div class="tutorial-downloads">
-          <a href="/public/documentacao/tutoriais/midias/{{ tutorial.video }}" data-sicard-download download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Baixar vídeo MP4</span></a>
-          <a href="/public/documentacao/tutoriais/midias/{{ tutorial.srt }}" data-sicard-download download><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i><span>Baixar legendas SRT</span></a>
+          <a href="/public/documentacao/tutoriais/midias/{{ tutorial.video }}?v={{ edicao }}" data-sicard-download download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Baixar vídeo MP4</span></a>
+          <a href="/public/documentacao/tutoriais/midias/{{ tutorial.srt }}?v={{ edicao }}" data-sicard-download download><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i><span>Baixar legendas SRT</span></a>
         </div>
       </div>
     </article>
+    {% endfor %}
+    </div>
+  </section>
   {% endfor %}
-  </div>
 
 </main>
 {% endblock %}
 
 {% block scripts_pagina %}
-  <script src="/assets/js/tutoriais.js" defer></script>
+  <script src="/assets/js/tutoriais.js?v=20261211-trilhas" defer></script>
 {% endblock %}

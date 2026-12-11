@@ -1,424 +1,546 @@
 {
-  "versao": 1,
+  "versao": 2,
   "conteudo_publico": true,
-  "origem": "TUTORIAIS_MAD_FULLHD/index.html",
-  "origem_html_sha256": "5f48ed05ed53cf47756a2b2e3f8a2aa8c485bcea4e4355c21d01acfdbc826e73",
-  "origem_html_bytes": 11246,
-  "tutoriais": [
+  "origem": "Tutoriais operacionais do SICARD — dezembro de 2026",
+  "trilhas": [
     {
-      "titulo": "Cadastrando uma demanda por contribuição SEI",
-      "revisao": "Atualizado em 21/10",
-      "duracao": "31.57 s · Full HD · 30 fps",
-      "video": "01_cadastrando_demanda_sei.mp4",
-      "capa": "01_cadastrando_demanda_sei_capa.jpg",
-      "srt": "01_cadastrando_demanda_sei.srt",
-      "vtt": "01_cadastrando_demanda_sei.vtt"
+      "id": "mocad",
+      "titulo": "MOCAD · Cadastro e análise",
+      "descricao": "Do registro ao parecer, incluindo devoluções para completar dados e geometria."
     },
     {
-      "titulo": "Cadastrando uma demanda pelo formulário",
-      "revisao": "",
-      "duracao": "30.63 s · Full HD · 30 fps",
-      "video": "02_cadastrando_demanda_formulario.mp4",
-      "capa": "02_cadastrando_demanda_formulario_capa.jpg",
-      "srt": "02_cadastrando_demanda_formulario.srt",
-      "vtt": "02_cadastrando_demanda_formulario.vtt"
+      "id": "preparacao-mad",
+      "titulo": "MAD · Preparação da rodada",
+      "descricao": "Defina o grupo comparável, a matriz e, quando aplicável, os pesos dos julgamentos."
     },
     {
-      "titulo": "Tributando camadas territoriais",
-      "revisao": "Atualizado em 21/10",
-      "duracao": "35.73 s · Full HD · 30 fps",
-      "video": "03_tributando_camadas.mp4",
-      "capa": "03_tributando_camadas_capa.jpg",
-      "srt": "03_tributando_camadas.srt",
-      "vtt": "03_tributando_camadas.vtt"
+      "id": "fases-mad",
+      "titulo": "MAD · Análises e síntese",
+      "descricao": "Consulte as fases previstas para a rodada e prepare o índice geral."
     },
     {
-      "titulo": "Agrupando demandas para hierarquização",
-      "revisao": "Atualizado em 21/10",
-      "duracao": "26.53 s · Full HD · 30 fps",
-      "video": "04_agrupando_demandas.mp4",
-      "capa": "04_agrupando_demandas_capa.jpg",
-      "srt": "04_agrupando_demandas.srt",
-      "vtt": "04_agrupando_demandas.vtt"
+      "id": "resultados",
+      "titulo": "Resultados e transparência",
+      "descricao": "Confira a classificação, formalize o resultado e consulte a divulgação pública."
     },
     {
-      "titulo": "Cadastrando uma hierarquização",
-      "revisao": "Atualizado em 21/10",
-      "duracao": "28.93 s · Full HD · 30 fps",
-      "video": "05_cadastrando_hierarquizacao.mp4",
-      "capa": "05_cadastrando_hierarquizacao_capa.jpg",
-      "srt": "05_cadastrando_hierarquizacao.srt",
-      "vtt": "05_cadastrando_hierarquizacao.vtt"
+      "id": "geoprocessamento",
+      "titulo": "Geoprocessamento de apoio",
+      "descricao": "Prepare camadas e extrações que podem subsidiar o cadastro e a análise."
     },
     {
-      "titulo": "Cadastrando um julgamento",
-      "revisao": "Atualizado em 21/10",
-      "duracao": "29.07 s · Full HD · 30 fps",
-      "video": "06_cadastrando_julgamento.mp4",
-      "capa": "06_cadastrando_julgamento_capa.jpg",
-      "srt": "06_cadastrando_julgamento.srt",
-      "vtt": "06_cadastrando_julgamento.vtt"
-    },
-    {
-      "titulo": "Consolidando as respostas dos julgadores",
-      "revisao": "Atualizado em 21/10",
-      "duracao": "32.33 s · Full HD · 30 fps",
-      "video": "07_consolidando_respostas.mp4",
-      "capa": "07_consolidando_respostas_capa.jpg",
-      "srt": "07_consolidando_respostas.srt",
-      "vtt": "07_consolidando_respostas.vtt"
-    },
-    {
-      "titulo": "Analisando a elegibilidade territorial",
-      "revisao": "Revisão pendente",
-      "duracao": "39.73 s · Full HD · 30 fps",
-      "video": "08_analisando_elegibilidade.mp4",
-      "capa": "08_analisando_elegibilidade_capa.jpg",
-      "srt": "08_analisando_elegibilidade.srt",
-      "vtt": "08_analisando_elegibilidade.vtt"
-    },
-    {
-      "titulo": "Preparando a análise de favorabilidade",
-      "revisao": "Revisão pendente",
-      "duracao": "30.87 s · Full HD · 30 fps",
-      "video": "09_preparando_favorabilidade.mp4",
-      "capa": "09_preparando_favorabilidade_capa.jpg",
-      "srt": "09_preparando_favorabilidade.srt",
-      "vtt": "09_preparando_favorabilidade.vtt"
-    },
-    {
-      "titulo": "Calculando o índice de priorização",
-      "revisao": "Revisão pendente",
-      "duracao": "25.1 s · Full HD · 30 fps",
-      "video": "10_calculando_priorizacao.mp4",
-      "capa": "10_calculando_priorizacao_capa.jpg",
-      "srt": "10_calculando_priorizacao.srt",
-      "vtt": "10_calculando_priorizacao.vtt"
-    },
-    {
-      "titulo": "Consultando e exportando uma extração de atributos",
-      "revisao": "Revisão pendente",
-      "duracao": "22.97 s · Full HD · 30 fps",
-      "video": "11_consultando_extracoes.mp4",
-      "capa": "11_consultando_extracoes_capa.jpg",
-      "srt": "11_consultando_extracoes.srt",
-      "vtt": "11_consultando_extracoes.vtt"
-    },
-    {
-      "titulo": "Preparando uma extração de atributos",
-      "revisao": "Revisão pendente",
-      "duracao": "33.33 s · Full HD · 30 fps",
-      "video": "12_preparando_extracao.mp4",
-      "capa": "12_preparando_extracao_capa.jpg",
-      "srt": "12_preparando_extracao.srt",
-      "vtt": "12_preparando_extracao.vtt"
-    },
-    {
-      "titulo": "Complementando um cadastro — Dados cadastrais",
-      "revisao": "Novo em 21/10",
-      "duracao": "27.73 s · Full HD · 30 fps",
-      "video": "13_complementando_dados_cadastrais.mp4",
-      "capa": "13_complementando_dados_cadastrais_capa.jpg",
-      "srt": "13_complementando_dados_cadastrais.srt",
-      "vtt": "13_complementando_dados_cadastrais.vtt"
-    },
-    {
-      "titulo": "Complementando um cadastro — Geometria",
-      "revisao": "Novo em 21/10",
-      "duracao": "24.43 s · Full HD · 30 fps",
-      "video": "14_complementando_geometria.mp4",
-      "capa": "14_complementando_geometria_capa.jpg",
-      "srt": "14_complementando_geometria.srt",
-      "vtt": "14_complementando_geometria.vtt"
-    },
-    {
-      "titulo": "Complementando um cadastro — Atributos de demanda",
-      "revisao": "Novo em 21/10",
-      "duracao": "21.73 s · Full HD · 30 fps",
-      "video": "15_complementando_atributos.mp4",
-      "capa": "15_complementando_atributos_capa.jpg",
-      "srt": "15_complementando_atributos.srt",
-      "vtt": "15_complementando_atributos.vtt"
-    },
-    {
-      "titulo": "Cadastrando um usuário",
-      "revisao": "Novo em 21/10",
-      "duracao": "28.77 s · Full HD · 30 fps",
-      "video": "16_cadastrando_usuario.mp4",
-      "capa": "16_cadastrando_usuario_capa.jpg",
-      "srt": "16_cadastrando_usuario.srt",
-      "vtt": "16_cadastrando_usuario.vtt"
+      "id": "acesso",
+      "titulo": "Acesso ao SICARD",
+      "descricao": "Orientações para quem precisa solicitar uma conta de Operador."
     }
   ],
-  "ressalvas": [
-    "Os fluxos de cadastro, julgamento e análise utilizam dados fictícios de treinamento, sem envio de convites. A camada municipal de densidade demográfica foi efetivamente gerada conforme autorização. A consulta de extrações usa uma execução de teste já existente. Os três tutoriais de complementação usam o perfil Operador simulado em ambiente isolado. O cadastro de usuário utiliza uma cópia local do formulário SIGMA, sem criar conta nem enviar emails. Os vídeos são silenciosos e possuem legendas incorporadas; os arquivos SRT acompanham cada MP4.",
-    "Nova extração: o tutorial de preparação termina com a composição pronta na bancada. A consulta e a exportação de uma extração concluída estão em vídeo separado. Favorabilidade: a página prepara as camadas; ela não executa o cálculo dos índices."
+  "tutoriais": [
+    {
+      "id": "cadastro-formulario",
+      "grupo": "mocad",
+      "titulo": "Cadastrar demanda pelo formulário",
+      "perfil": "Operador ou Analista",
+      "resumo": "Da identificação do demandante à conferência da localização e ao código do registro.",
+      "duracao": "0:37",
+      "video": "02_cadastrando_demanda_formulario.mp4",
+      "capa": "02_cadastrando_demanda_formulario_capa.jpg",
+      "vtt": "02_cadastrando_demanda_formulario.vtt",
+      "srt": "02_cadastrando_demanda_formulario.srt"
+    },
+    {
+      "id": "cadastro-sei",
+      "grupo": "mocad",
+      "titulo": "Cadastrar demanda a partir de PDFs do SEI",
+      "perfil": "Analista",
+      "resumo": "Envie os documentos, confira as sugestões de extração e prepare o cadastro regular.",
+      "duracao": "0:40",
+      "video": "01_cadastrando_demanda_sei.mp4",
+      "capa": "01_cadastrando_demanda_sei_capa.jpg",
+      "vtt": "01_cadastrando_demanda_sei.vtt",
+      "srt": "01_cadastrando_demanda_sei.srt"
+    },
+    {
+      "id": "analise-demanda",
+      "grupo": "mocad",
+      "titulo": "Analisar uma demanda e emitir parecer",
+      "perfil": "Analista",
+      "resumo": "Localize a demanda, confira cadastro e geometria e registre a decisão.",
+      "duracao": "0:40",
+      "video": "analise-demanda-sicard.mp4",
+      "capa": "analise-demanda-sicard_capa.jpg",
+      "vtt": "analise-demanda-sicard.vtt",
+      "srt": "analise-demanda-sicard.srt"
+    },
+    {
+      "id": "complementar-cadastro",
+      "grupo": "mocad",
+      "titulo": "Complementar dados cadastrais",
+      "perfil": "Analista e Operador",
+      "resumo": "Acompanhe um pedido de correção cadastral, da solicitação ao retorno para análise.",
+      "duracao": "0:38",
+      "video": "13_complementando_dados_cadastrais.mp4",
+      "capa": "13_complementando_dados_cadastrais_capa.jpg",
+      "vtt": "13_complementando_dados_cadastrais.vtt",
+      "srt": "13_complementando_dados_cadastrais.srt"
+    },
+    {
+      "id": "complementar-geometria",
+      "grupo": "mocad",
+      "titulo": "Complementar a geometria da demanda",
+      "perfil": "Analista e Operador",
+      "resumo": "Solicite a revisão espacial e confira a geometria que retornou para avaliação.",
+      "duracao": "0:38",
+      "video": "14_complementando_geometria.mp4",
+      "capa": "14_complementando_geometria_capa.jpg",
+      "vtt": "14_complementando_geometria.vtt",
+      "srt": "14_complementando_geometria.srt"
+    },
+    {
+      "id": "agrupamento-demandas",
+      "grupo": "preparacao-mad",
+      "titulo": "Agrupar demandas para hierarquização",
+      "perfil": "Gestor",
+      "resumo": "Defina o recorte comparável antes de cadastrar uma rodada.",
+      "duracao": "0:37",
+      "video": "04_agrupando_demandas.mp4",
+      "capa": "04_agrupando_demandas_capa.jpg",
+      "vtt": "04_agrupando_demandas.vtt",
+      "srt": "04_agrupando_demandas.srt"
+    },
+    {
+      "id": "cadastrar-rodada",
+      "grupo": "preparacao-mad",
+      "titulo": "Cadastrar uma rodada de hierarquização",
+      "perfil": "Gestor",
+      "resumo": "Associe um grupo de demandas a uma matriz de critérios e premissas.",
+      "duracao": "0:38",
+      "video": "05_cadastrando_hierarquizacao.mp4",
+      "capa": "05_cadastrando_hierarquizacao_capa.jpg",
+      "vtt": "05_cadastrando_hierarquizacao.vtt",
+      "srt": "05_cadastrando_hierarquizacao.srt"
+    },
+    {
+      "id": "cadastrar-julgamento",
+      "grupo": "preparacao-mad",
+      "titulo": "Cadastrar um julgamento AHP",
+      "perfil": "Gestor",
+      "resumo": "Organize a participação dos especialistas e defina o escopo da comparação pareada.",
+      "duracao": "0:42",
+      "video": "06_cadastrando_julgamento.mp4",
+      "capa": "06_cadastrando_julgamento_capa.jpg",
+      "vtt": "06_cadastrando_julgamento.vtt",
+      "srt": "06_cadastrando_julgamento.srt"
+    },
+    {
+      "id": "consolidar-respostas",
+      "grupo": "preparacao-mad",
+      "titulo": "Consolidar as respostas dos especialistas",
+      "perfil": "Gestor",
+      "resumo": "Selecione as contribuições, confira a consistência e consolide os pesos do julgamento.",
+      "duracao": "0:40",
+      "video": "07_consolidando_respostas.mp4",
+      "capa": "07_consolidando_respostas_capa.jpg",
+      "vtt": "07_consolidando_respostas.vtt",
+      "srt": "07_consolidando_respostas.srt"
+    },
+    {
+      "id": "elegibilidade-territorial",
+      "grupo": "fases-mad",
+      "titulo": "Avaliar a elegibilidade territorial",
+      "perfil": "Gestor",
+      "resumo": "Fase 1. Identifique as sobreposições da demanda com as camadas de restrição e risco.",
+      "duracao": "0:44",
+      "video": "08_analisando_elegibilidade.mp4",
+      "capa": "08_analisando_elegibilidade_capa.jpg",
+      "vtt": "08_analisando_elegibilidade.vtt",
+      "srt": "08_analisando_elegibilidade.srt"
+    },
+    {
+      "id": "favorabilidade-territorial",
+      "grupo": "fases-mad",
+      "titulo": "Calcular favorabilidade territorial e de rede",
+      "perfil": "Gestor",
+      "resumo": "Fase 2. Prepare, calcule e registre os índices de grade territorial e de rede rodoviária.",
+      "duracao": "0:44",
+      "video": "09_preparando_favorabilidade.mp4",
+      "capa": "09_preparando_favorabilidade_capa.jpg",
+      "vtt": "09_preparando_favorabilidade.vtt",
+      "srt": "09_preparando_favorabilidade.srt"
+    },
+    {
+      "id": "complementar-atributos",
+      "grupo": "fases-mad",
+      "titulo": "Complementar atributos de demanda na Fase 3",
+      "perfil": "Gestor e Operador",
+      "resumo": "Trate as lacunas de atributos vinculadas à rodada antes de calcular a prioridade.",
+      "duracao": "0:36",
+      "video": "15_complementando_atributos.mp4",
+      "capa": "15_complementando_atributos_capa.jpg",
+      "vtt": "15_complementando_atributos.vtt",
+      "srt": "15_complementando_atributos.srt"
+    },
+    {
+      "id": "priorizacao-e-sintese",
+      "grupo": "fases-mad",
+      "titulo": "Calcular a prioridade e salvar a síntese",
+      "perfil": "Gestor",
+      "resumo": "Fase 3. Calcule os índices por atributos e consolide a ordenação da rodada.",
+      "duracao": "0:41",
+      "video": "10_calculando_priorizacao.mp4",
+      "capa": "10_calculando_priorizacao_capa.jpg",
+      "vtt": "10_calculando_priorizacao.vtt",
+      "srt": "10_calculando_priorizacao.srt"
+    },
+    {
+      "id": "homologar-publicar",
+      "grupo": "resultados",
+      "titulo": "Homologar, publicar e acompanhar o ranking",
+      "perfil": "Gestor e público",
+      "resumo": "Da conferência do ranking restrito à leitura da rodada publicada no painel público.",
+      "duracao": "0:40",
+      "video": "homologar-publicar-sicard.mp4",
+      "capa": "homologar-publicar-sicard_capa.jpg",
+      "vtt": "homologar-publicar-sicard.vtt",
+      "srt": "homologar-publicar-sicard.srt"
+    },
+    {
+      "id": "gerar-camada-territorial",
+      "grupo": "geoprocessamento",
+      "titulo": "Gerar uma camada de indicadores territoriais",
+      "perfil": "Analista ou Gestor",
+      "resumo": "Crie uma camada de referência com escala, fonte e atributos conferidos.",
+      "duracao": "0:34",
+      "video": "03_tributando_camadas.mp4",
+      "capa": "03_tributando_camadas_capa.jpg",
+      "vtt": "03_tributando_camadas.vtt",
+      "srt": "03_tributando_camadas.srt"
+    },
+    {
+      "id": "preparar-extracao",
+      "grupo": "geoprocessamento",
+      "titulo": "Preparar uma extração de atributos",
+      "perfil": "Analista ou Gestor",
+      "resumo": "Combine a camada das demandas e a base de referência na bancada.",
+      "duracao": "0:39",
+      "video": "12_preparando_extracao.mp4",
+      "capa": "12_preparando_extracao_capa.jpg",
+      "vtt": "12_preparando_extracao.vtt",
+      "srt": "12_preparando_extracao.srt"
+    },
+    {
+      "id": "consultar-extracoes",
+      "grupo": "geoprocessamento",
+      "titulo": "Consultar e exportar uma extração de atributos",
+      "perfil": "Analista ou Gestor",
+      "resumo": "Localize a operação concluída, verifique a saída e baixe o pacote disponível.",
+      "duracao": "0:36",
+      "video": "11_consultando_extracoes.mp4",
+      "capa": "11_consultando_extracoes_capa.jpg",
+      "vtt": "11_consultando_extracoes.vtt",
+      "srt": "11_consultando_extracoes.srt"
+    },
+    {
+      "id": "cadastro-operador",
+      "grupo": "acesso",
+      "titulo": "Solicitar uma conta de Operador",
+      "perfil": "Pessoa interessada",
+      "resumo": "Do login do SICARD ao cadastro da conta no SIGMA-PLI.",
+      "duracao": "0:34",
+      "video": "16_cadastrando_usuario.mp4",
+      "capa": "16_cadastrando_usuario_capa.jpg",
+      "vtt": "16_cadastrando_usuario.vtt",
+      "srt": "16_cadastrando_usuario.srt"
+    }
   ],
   "arquivos": {
     "01_cadastrando_demanda_sei.mp4": {
-      "bytes": 2723721,
-      "sha256": "79fa3c0e61e9fb7bcdac62408d3a4e0b59f73a63c714c61931e1f203596a6dfe"
+      "bytes": 835370,
+      "sha256": "118beecdf2e8409158ae9d071a24694890ccb65514b5e69ed471c60dc5a5e7a9"
     },
     "01_cadastrando_demanda_sei.srt": {
-      "bytes": 1141,
-      "sha256": "9502b5475bd6aedcbd2535997d4c407ca5bac899d4ae601db0a0cf3c7a5e347b"
+      "bytes": 856,
+      "sha256": "4a1a52932db60a04c82eb1bd605bae10035b8063f6a5e44c8abc8004ad34420b"
     },
     "01_cadastrando_demanda_sei.vtt": {
-      "bytes": 1098,
-      "sha256": "6b7560f636084dc94b464156afe21cc1b25ac13d28b28a00bbe3f0d052f86ac9"
+      "bytes": 846,
+      "sha256": "9745d6e4f68e83a679913c9a7da32112c4fee1b847ac872278b2c256982753b7"
     },
     "01_cadastrando_demanda_sei_capa.jpg": {
-      "bytes": 97672,
-      "sha256": "5a48ab591458dc4f841c67988a786077a2c7ac48387f2decd00a8e67495199a5"
+      "bytes": 56387,
+      "sha256": "b571650b71f72c22f750328cfb95a3075efc8a59f267db701636991ecd99a72d"
     },
     "02_cadastrando_demanda_formulario.mp4": {
-      "bytes": 5330466,
-      "sha256": "d40933aa7a9da9f5a74a41ea0866f7f6adda74a6819dbacd807ae5a859e56176"
+      "bytes": 790638,
+      "sha256": "103dcaecf7cbcf699e371c7a7d740f852f0eafd1ff28caa439e666396e0876b5"
     },
     "02_cadastrando_demanda_formulario.srt": {
-      "bytes": 799,
-      "sha256": "0b4c33346220c1b2c8315934f27330a546fe81052f24beb9878334f120c1d337"
+      "bytes": 870,
+      "sha256": "b788de1590655996b76a544883593c6681948df773e14e52ac1af4d6247b3fe8"
     },
     "02_cadastrando_demanda_formulario.vtt": {
-      "bytes": 772,
-      "sha256": "aebde6dce50824a7f99f78a6ff48282b05799ce0055b7970ee8bf4c647a08ceb"
+      "bytes": 857,
+      "sha256": "5272206fbbe6154992479632fadb91899a8a496ff93070d885fbda3d6ab84827"
     },
     "02_cadastrando_demanda_formulario_capa.jpg": {
-      "bytes": 99917,
-      "sha256": "101bb663474c1738513c175b40bd16150bf08e61eaa4f6707b66431e4b828374"
+      "bytes": 62513,
+      "sha256": "47bcca9e015024ebf7c6b904512d4a70491282bc18201d732668d33b920971cd"
     },
     "03_tributando_camadas.mp4": {
-      "bytes": 2389223,
-      "sha256": "a5822b27c6fdd080c279064a9820db1c7819e84a44806cb5338e837f6025f35d"
+      "bytes": 716601,
+      "sha256": "3b8104e31f0fc3ed22e3bd5dc9f9923704bea008fe2c3c8ba875ec41c57caff8"
     },
     "03_tributando_camadas.srt": {
-      "bytes": 1218,
-      "sha256": "5d9a3d5cf1d59dc4c67cbd502b8181cffe2d883a2e844e551fa1766099a08278"
+      "bytes": 787,
+      "sha256": "31520e46863c723655d3d19fa7fcef9f3ef4266d7bf7d84bc6172371614bac4e"
     },
     "03_tributando_camadas.vtt": {
-      "bytes": 1171,
-      "sha256": "c748376678c0d4fbd8e2cd8ecda5bcb918f2d60329c051aa2c25ab6fa7da71f2"
+      "bytes": 779,
+      "sha256": "92871c19fee54073868c036d9a3ae89e291fde946e752850ab81631fd8f90ffb"
     },
     "03_tributando_camadas_capa.jpg": {
-      "bytes": 93606,
-      "sha256": "74741d7bc89b3118b038c088118c32e42545800b1c2f118ab3580a2ce9d22b57"
+      "bytes": 59964,
+      "sha256": "175f09a3215962a69af71a5a0a0ac96d0dc019285c1bffc826a85a08edeb06bf"
     },
     "04_agrupando_demandas.mp4": {
-      "bytes": 1791422,
-      "sha256": "6cd6f056a947de3cc5e4e9e3429bcb5992a99ebe18eb45e202e4f63f581bf99f"
+      "bytes": 725145,
+      "sha256": "fb9ee204d8c8f83965c9b0aed15dc9f3bbeb41e543ab4ee987cb5574219b8110"
     },
     "04_agrupando_demandas.srt": {
-      "bytes": 739,
-      "sha256": "c70f03057032d80eced63dc11a073e8e2b6597d0c25966e942f9b9cf79492838"
+      "bytes": 796,
+      "sha256": "d091f42f9991e94803cece7ad4d876d33ab440c96c3ea483437c7b5e73b88b81"
     },
     "04_agrupando_demandas.vtt": {
-      "bytes": 712,
-      "sha256": "19e4138bbad0f967d1edcdd3938404f518966ec59e18983b724ab0b81fa632e4"
+      "bytes": 788,
+      "sha256": "49e161eac86e7c36f49349765c64e195ec7edbd1ac87a023f5e362aa548357ec"
     },
     "04_agrupando_demandas_capa.jpg": {
-      "bytes": 97046,
-      "sha256": "8e36f7310e22a95ae7f965f74ea53983cd0102eff4501d48bd8eaefac7906963"
+      "bytes": 55584,
+      "sha256": "0dd222d37256bedfa4a9eb8d740d57396a7d2899f55cf8183b719262b198167d"
     },
     "05_cadastrando_hierarquizacao.mp4": {
-      "bytes": 1755264,
-      "sha256": "1ffabf4fe46fe133f520f1366177af6694cd5f53cc3992f18e8da5941d707d6c"
+      "bytes": 760088,
+      "sha256": "2f10288c1deccd8beb506ff0493784b97f6479569d6e17a49383bbcaea4a88f3"
     },
     "05_cadastrando_hierarquizacao.srt": {
-      "bytes": 840,
-      "sha256": "1bf0d5e282e987564503d16bd512c1fa038887bea098d1dd81629fe0007a2d16"
+      "bytes": 847,
+      "sha256": "c72a20e8f34a1562219881e403d2660c6e062bb0f09d8a7c8a07084188e97162"
     },
     "05_cadastrando_hierarquizacao.vtt": {
-      "bytes": 809,
-      "sha256": "7c98b074fa2c3777a7e26753c5d1292159849fc8d899b5d3ed99f237b41c65be"
+      "bytes": 837,
+      "sha256": "f7c7d8fd030af756db4c443761ca057450ab52b448f2549ebdd14009962574ee"
     },
     "05_cadastrando_hierarquizacao_capa.jpg": {
-      "bytes": 94073,
-      "sha256": "a248bac8d905be8d9302eb2bbc6a689620615b2f86ac9326bfff8a5ad3e54e8a"
+      "bytes": 56716,
+      "sha256": "52d71360ff8f9ef282aeae1551613b55c59013301c46dfa1b259ce73ae085ddc"
     },
     "06_cadastrando_julgamento.mp4": {
-      "bytes": 1726344,
-      "sha256": "559fdfbf9e7aec23acf77b850fd05f68aeb177136ee4c942c8a2e6bd09209b42"
+      "bytes": 849460,
+      "sha256": "d00386b52c625f67c0498efeeeb8ed3ecf02757448ec4bf0b4d89092bfe8f1cf"
     },
     "06_cadastrando_julgamento.srt": {
-      "bytes": 731,
-      "sha256": "beca987d8e7cba07c9b000e5b7e869cc2b3ea8eb256633bee16ad4eb09280716"
+      "bytes": 943,
+      "sha256": "de1f9ffe281a230f610d33fb5cf057134bc917f856ca205cb504f18850cfcad0"
     },
     "06_cadastrando_julgamento.vtt": {
-      "bytes": 704,
-      "sha256": "2cbe8c80d1ba6cfdaedafba34c336d2380bcaebefbabe292bb164ed9a8c376f7"
+      "bytes": 930,
+      "sha256": "941180c129b8961445fefbfb993ddd25fda4920a10aa55898ddfd49e83a437ed"
     },
     "06_cadastrando_julgamento_capa.jpg": {
-      "bytes": 92508,
-      "sha256": "80d7928e52d51db676425523280e2ca5bf94b18c258e3bc86dee5f30ec1a416f"
+      "bytes": 55404,
+      "sha256": "1128e249fe8fd439a90405b69930cd95063b5cef291cb97b27372d8915c55a99"
     },
     "07_consolidando_respostas.mp4": {
-      "bytes": 3194806,
-      "sha256": "c36f1018ad7c910484d7874ed10a17df12a9a05de7d780c11bb74709b4068acb"
+      "bytes": 801230,
+      "sha256": "4c5fe93216c9ba5193be04766030693fa632a8a878c8085cb55136da188b326c"
     },
     "07_consolidando_respostas.srt": {
-      "bytes": 1042,
-      "sha256": "86d8fb18b518875033f57e5ccc81ce9da86a5a1fb24094154be0e6ea44e5a6df"
+      "bytes": 870,
+      "sha256": "1104bb1286d6ea12a45cdfa3938394726a6afb7fa4541c33ca1ba169217a803e"
     },
     "07_consolidando_respostas.vtt": {
-      "bytes": 1003,
-      "sha256": "27372fc030d9477fceeee12dd5bd717738ee37d37d28e322c69e06d18632e4b2"
+      "bytes": 860,
+      "sha256": "e5bcdaa8869e305ef68b81f48a5a8ec222cc4af055aacca40a926801f3e24544"
     },
     "07_consolidando_respostas_capa.jpg": {
-      "bytes": 96766,
-      "sha256": "f084618b15ae5b6ddd86f21466b4536d9f980118bd9c9e3af73f22f98e76a447"
+      "bytes": 58747,
+      "sha256": "15cd2489bc7b8bceb8ec3754c6291d6cbeecc2e4c2f7575a16b8461750eb5696"
     },
     "08_analisando_elegibilidade.mp4": {
-      "bytes": 7213639,
-      "sha256": "b58343f956be21b6196987354eb9a5d0789aa0b81fe5a463289b1391ba83aca5"
+      "bytes": 882690,
+      "sha256": "b38b27222686ea2517bd87be6b44328d91e0b153775588237fc5da9151911a8e"
     },
     "08_analisando_elegibilidade.srt": {
-      "bytes": 1145,
-      "sha256": "d7058eea1e692d734cea644c82f0eb2d09e177e89b5671888bbc8737939944b8"
+      "bytes": 937,
+      "sha256": "29fdbe2a537ba2f7bc2e665e7a8b9874affd1882e2a11848f31a97edb4c11872"
     },
     "08_analisando_elegibilidade.vtt": {
-      "bytes": 1102,
-      "sha256": "f77f7550e222ab1573095fdbf091aecb802f433b50b0ccd46e983faad085966d"
+      "bytes": 924,
+      "sha256": "f6c931515fc16cdb0ff701a9336cef2bac5f39b76a7164f009120ced602a72c6"
     },
     "08_analisando_elegibilidade_capa.jpg": {
-      "bytes": 95500,
-      "sha256": "ebc47d835078566919fd7639865ad75db0a85825c133d8ed8d13063a4933ee3c"
+      "bytes": 50204,
+      "sha256": "217aea48dd5863f8e1966c18c8f87e9ff3dfd7aab9e36ee199c4c7db59dfca6d"
     },
     "09_preparando_favorabilidade.mp4": {
-      "bytes": 5207747,
-      "sha256": "5afabfef9e4bb9dbeaee5587f45254f63657aa4186148829a3d8ce1bc020920f"
+      "bytes": 912191,
+      "sha256": "b19875f8d84b16d2ab58294c90977cc0195204139ee6c5da7210bdd98cfaf8be"
     },
     "09_preparando_favorabilidade.srt": {
-      "bytes": 934,
-      "sha256": "a20968547022e979b37f5bfeecdb2a7c45a24999723a3e6591b231bbae0473ee"
+      "bytes": 992,
+      "sha256": "3fab44f6456e282013f84edd6ce9b1f487984767036a0056a913e0f035016f64"
     },
     "09_preparando_favorabilidade.vtt": {
-      "bytes": 899,
-      "sha256": "20c4c1bf2db0c2b66142044d0665c80a9e43aa4b20d4c892b060d7e265da332b"
+      "bytes": 976,
+      "sha256": "b6cd483e583d8f38baf5d072db13039dd777a504c744f4d02c0d33146bb69d91"
     },
     "09_preparando_favorabilidade_capa.jpg": {
-      "bytes": 95973,
-      "sha256": "252a89ebe9151444794049ed1332177b53674c4c88af9fe21e5161207e93d707"
+      "bytes": 62220,
+      "sha256": "1f552e1b5f8fe788c7fbb55c6ca602af1ce375d0788d9af8eff02fd7ad647e55"
     },
     "10_calculando_priorizacao.mp4": {
-      "bytes": 1675152,
-      "sha256": "c32e35d24538a46bb8d392bbf50cabb9025f175fca8a33702450b5e408612d50"
+      "bytes": 788466,
+      "sha256": "b82d2cf94a2e29e350cd4e3ff8d935f39dbccfcca9f1c820baf8cf25cf2b578a"
     },
     "10_calculando_priorizacao.srt": {
-      "bytes": 768,
-      "sha256": "102324186bfde85beeddf72ff46d1573e9244e64d862ce495d2883ee78ce2f16"
+      "bytes": 860,
+      "sha256": "6b80476fdcf5521ba287efeb193e190b0bbdb4e3cfc25f4ceca718172f57d6c1"
     },
     "10_calculando_priorizacao.vtt": {
-      "bytes": 741,
-      "sha256": "6020002e63245f514367f75becb477778e1700471a32785aaefcbcb4c41456df"
+      "bytes": 850,
+      "sha256": "9597c6ee6f590c1ca7323ad3ab6444602c7aa45f39c769d4f35f611f820ad522"
     },
     "10_calculando_priorizacao_capa.jpg": {
-      "bytes": 94392,
-      "sha256": "7d3d708599eba2df0f359540fdbb86ba1166e66ccf00bc24b94223eb7cb04b22"
+      "bytes": 49568,
+      "sha256": "9149559c1695c4227c02c7e8f2688adf61b8b9379f76eb5bf051270870cf047c"
     },
     "11_consultando_extracoes.mp4": {
-      "bytes": 4491747,
-      "sha256": "59647ff9011b0f60610fec426c75b7fbceaf578b3787c5c175f546deebd67393"
+      "bytes": 750453,
+      "sha256": "ac7faf48c7f5e095f34943043266fa2b7a8f8ce2cea822803c82fb3279d6626a"
     },
     "11_consultando_extracoes.srt": {
-      "bytes": 769,
-      "sha256": "e80a6a53e4f845b8d946dda46627187d39d9e5278e0d520103e3ae5a89bea168"
+      "bytes": 845,
+      "sha256": "d48b16638216c539b42f7266f831692cd0b3979c30156ffdfbf23f880a6f06d9"
     },
     "11_consultando_extracoes.vtt": {
-      "bytes": 742,
-      "sha256": "8e89d07c6ccfe25bfe47a6125ba499affe8bd2eb47dfb2ea0f13fbc8973969c9"
+      "bytes": 832,
+      "sha256": "f44d24f405d52cbb1c71fe645bb53493eee17484852b953564a9bcb019274b91"
     },
     "11_consultando_extracoes_capa.jpg": {
-      "bytes": 98964,
-      "sha256": "7e33419a7e150f92bd2c56e40b99516ad7cdfd2d3a39df96a0190755c7b29663"
+      "bytes": 59437,
+      "sha256": "de5f280ad1ecd505734de386ce044988f844b7a75b47d105bfc2d1d66577aaa1"
     },
     "12_preparando_extracao.mp4": {
-      "bytes": 4947683,
-      "sha256": "b428daa7c19066c7fe52d5d0a622027ac869463c280bf8d1628d463f923df0e1"
+      "bytes": 802417,
+      "sha256": "da3f773ee37e81b08d8339a877c807695cb9f5d79c31f28817ab607e281eea2a"
     },
     "12_preparando_extracao.srt": {
-      "bytes": 903,
-      "sha256": "940985ae887c1d844b5faff81accb902d480113cdba3f62822d76b3adc9c0ad9"
+      "bytes": 837,
+      "sha256": "3d652f52551283c2c6b9fd717609a16d03cbf17814d4c3237ee6754e80d76eec"
     },
     "12_preparando_extracao.vtt": {
-      "bytes": 868,
-      "sha256": "5d7b4ef43c93b8403ef12ba577a83de592fde68381ed50a1a6cf74b12ab9c971"
+      "bytes": 829,
+      "sha256": "f35ae81bfbf170a56826878d460044b42c931ac271790246d074fd9aa256d452"
     },
     "12_preparando_extracao_capa.jpg": {
-      "bytes": 95431,
-      "sha256": "9b8a8644e548e352e2ec819435468ebaa81b18efdc8076360784e095286007bb"
+      "bytes": 53280,
+      "sha256": "343722af10a8d4b791b45df9bfb29c8b900479267186a7b3843c5e03b06985aa"
     },
     "13_complementando_dados_cadastrais.mp4": {
-      "bytes": 1581871,
-      "sha256": "3f2aa8af8f1dd9cf06f4b2005b327a6b580e0a2d163f9e770305a69205fc2d23"
+      "bytes": 795888,
+      "sha256": "4427e947f61674c6aa92df2882a9c89cc0eaee6b9dc797927e836292ae2262e7"
     },
     "13_complementando_dados_cadastrais.srt": {
-      "bytes": 851,
-      "sha256": "faf2e7071bbcf2ff8975761bba6119a1fbec20e8d3b9c869d0a1d656b583fed8"
+      "bytes": 850,
+      "sha256": "9ed0c50e5f9cd7c9891276d065f534f3e2124ed8f96493353ee623c666470e02"
     },
     "13_complementando_dados_cadastrais.vtt": {
-      "bytes": 824,
-      "sha256": "28293eb9c13818383b2e33fe3b7ec400c87d8d170a22d98ae9173abe486d4cc0"
+      "bytes": 840,
+      "sha256": "78d42c262269a35b14d85241220946ca2a7407f7f063e212503a23965ee2b474"
     },
     "13_complementando_dados_cadastrais_capa.jpg": {
-      "bytes": 89493,
-      "sha256": "a1742ada4847d55630702f9dd195e0c1d80ecf6ea384a1f82ee3661bf83fe43b"
+      "bytes": 60436,
+      "sha256": "969da62351d4409a4e13ca9b4ad417e1e32eed29bf99f8469ccf0aa3daf122b1"
     },
     "14_complementando_geometria.mp4": {
-      "bytes": 1275007,
-      "sha256": "23ec7c9a004bb00401ebb988002882ee0939125a463e88cc74e42e4eb63a8cdc"
+      "bytes": 805143,
+      "sha256": "a30743f1c8f4154a74ad781dbaa5ac47d4b7c5ed1555fa3775032bd8dee4a174"
     },
     "14_complementando_geometria.srt": {
-      "bytes": 840,
-      "sha256": "658da024dedf13dac6e77b6585b59a69c754f21cf81c09e547e10900e1d1639c"
+      "bytes": 936,
+      "sha256": "208163939c6edf38f3ebc1aa34af4df0513036eea41d88687de8bbec83932281"
     },
     "14_complementando_geometria.vtt": {
-      "bytes": 813,
-      "sha256": "1eba7a1e6cb6652a3364442d3a06ea101bc6135ab778af8c5c682abbff9f1e4b"
+      "bytes": 920,
+      "sha256": "366049e0c989c11abc74b66775bb436b1ae2db57f43d7d41171ddac22fe5947d"
     },
     "14_complementando_geometria_capa.jpg": {
-      "bytes": 87358,
-      "sha256": "ac08761245c5ce7c8c04d3dfc4b6fce2276ac6a03cee1dbebbe5c4d55082e2e8"
+      "bytes": 62764,
+      "sha256": "b6d1190fbde25f4196ccafd7e713d748fcd00e0f8ef90cb009ed125feeaf9663"
     },
     "15_complementando_atributos.mp4": {
-      "bytes": 1033266,
-      "sha256": "e464c9b7b3f4204152af1de9b1ad337715920b263eb429de1057fbae14e08b80"
+      "bytes": 750197,
+      "sha256": "d1da4c2eeda4ba51c2c4836c9adba86d450c655f204958f22dde8cb130ee31cc"
     },
     "15_complementando_atributos.srt": {
-      "bytes": 819,
-      "sha256": "1ba0658500317415eb2221620a74de9df40259daaea29b6ecd4fc672d5bb3a55"
+      "bytes": 777,
+      "sha256": "a330f57b69f627a9c50e880cd374072d6970ab3fa6d6b9f6ea44e0a80b26ddae"
     },
     "15_complementando_atributos.vtt": {
-      "bytes": 792,
-      "sha256": "9640b55e92e87e996be4d99bef048c9bd6795dc7df052e346dc67d85f72aa1aa"
+      "bytes": 769,
+      "sha256": "4b32bb411225e8ecd588baca1d4a5f6daddeafec18504542665252735bdd25a0"
     },
     "15_complementando_atributos_capa.jpg": {
-      "bytes": 86180,
-      "sha256": "440685b53f96a9cfc3551db9fc30d8b199357acfe3145445bdece25ef53c74a4"
+      "bytes": 54528,
+      "sha256": "5450f4760eb2321131c487a0adf126910cafa7b6e4650dce33d9f9a0ae3b0282"
     },
     "16_cadastrando_usuario.mp4": {
-      "bytes": 1660179,
-      "sha256": "50fb2b17d8163082a2a561f53e4f68067ff0f38d3e25499d74fac1f70f41f6f0"
+      "bytes": 675102,
+      "sha256": "5a554d21808ccb39169273a959992380334c3c5b1f15ab34f69c447b11245ad3"
     },
     "16_cadastrando_usuario.srt": {
-      "bytes": 907,
-      "sha256": "3f7b7acb442a9a4b3b39d6ec30b72cd4b360ae327e1feca3bbd1d7ecdaac06a8"
+      "bytes": 814,
+      "sha256": "faf73badaca32d93d4f7255efeba4ca24771546c7fd1590e4ac29dc9c0474e2d"
     },
     "16_cadastrando_usuario.vtt": {
-      "bytes": 876,
-      "sha256": "fbc77a31380c2a31804ff183dda86870c5d1731205db57f8073b478c41a64bd6"
+      "bytes": 804,
+      "sha256": "23fc6f1d2767af67d3f971badd7f1cf0ba6dd2d9a0dd71f9ea0af1d6d083cd69"
     },
     "16_cadastrando_usuario_capa.jpg": {
-      "bytes": 60467,
-      "sha256": "78f42a1414839541c9fe8e425c6e1730cd3da26d633bcc4ac63d364a7faac934"
+      "bytes": 45551,
+      "sha256": "099e3f0c4e7f369be34801270b13304d24e355defe534aa8007cf38b92b45ab4"
     },
-    "CONFERENCIA_STATUS.txt": {
-      "bytes": 1227,
-      "sha256": "929c4540b2899fe2cf2bf5bb1b6e051a61f625083c0d4c655a6c0af08062f0ba"
+    "analise-demanda-sicard.mp4": {
+      "bytes": 782940,
+      "sha256": "cc04bd1c53d7b47da1d8243da2a07d4a08f5aa4e2e177dec4a1f775265887dbb"
     },
-    "REVISOES_PENDENTES.txt": {
-      "bytes": 1849,
-      "sha256": "c3b26a368dbb8c8f20b1959c5ee584dc4f1f5b09e7421f3f7a642ecd27f06c3e"
+    "analise-demanda-sicard.srt": {
+      "bytes": 929,
+      "sha256": "9553f473ff6275d58940007873bd1dbf967b5459c45a6a351f98062434b72f24"
+    },
+    "analise-demanda-sicard.vtt": {
+      "bytes": 916,
+      "sha256": "c70eab52cf4991bbbf48da0b7232a8b90c597272de7ceb5aa665106313b3e010"
+    },
+    "analise-demanda-sicard_capa.jpg": {
+      "bytes": 51851,
+      "sha256": "6375e1d4c69b7fb0758ba07d28ffa0e58567ecb057f62d224ef346f093af003c"
+    },
+    "homologar-publicar-sicard.mp4": {
+      "bytes": 851322,
+      "sha256": "929a2160d6fb7cc4b3b8cc69ca2d7dc0672a91187a36abfcf57bc419bda84484"
+    },
+    "homologar-publicar-sicard.srt": {
+      "bytes": 931,
+      "sha256": "aa566ea5e9afbb3de07c5f2a06b2e90e30997200aaa0a8f3100397d35e97634e"
+    },
+    "homologar-publicar-sicard.vtt": {
+      "bytes": 918,
+      "sha256": "d7b58d8f6d210985c02df78f658a9089eac5a35d561dfb4a93b82520a5e26820"
+    },
+    "homologar-publicar-sicard_capa.jpg": {
+      "bytes": 56121,
+      "sha256": "6b5e8a360fc0d10138e86f8385867e590dbc0307657a6aabfec830ee19d0c6cd"
     }
   },
-  "diretorio_storage": "aplicacao/documentacao/tutoriais/20261021-ddd37ae4467172e9"
+  "diretorio_storage": "aplicacao/documentacao/tutoriais/20261211-1261822e72367176"
 }

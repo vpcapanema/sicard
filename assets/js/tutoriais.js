@@ -2,16 +2,19 @@
 
 document.querySelectorAll("article video").forEach((video) => {
   const status = video.closest("article").querySelector(".erro-midia");
-  video.addEventListener("error", () => {
-    status.textContent = "Não foi possível reproduzir este vídeo. Tente novamente ou use o link para baixar o MP4.";
-    status.hidden = false;
-  });
-  video.addEventListener("loadeddata", () => {
-    status.hidden = true;
-    status.textContent = "";
-  });
-  video.querySelector("track").addEventListener("error", () => {
-    status.textContent = "A faixa de legendas opcional não pôde ser carregada. O vídeo mantém as legendas incorporadas.";
-    status.hidden = false;
-  });
+  const track = video.querySelector("track");
+  function atualizarStatus() {
+    if (video.error) {
+      status.textContent = "Não foi possível reproduzir este vídeo. Tente novamente ou baixe o MP4.";
+    } else if (track.readyState === HTMLTrackElement.ERROR) {
+      status.textContent = "Não foi possível carregar as legendas no player. Baixe o arquivo SRT para consultá-las.";
+    } else {
+      status.textContent = "";
+    }
+    status.hidden = !status.textContent;
+  }
+  video.addEventListener("error", atualizarStatus);
+  video.addEventListener("loadeddata", atualizarStatus);
+  track.addEventListener("error", atualizarStatus);
+  track.addEventListener("load", atualizarStatus);
 });
