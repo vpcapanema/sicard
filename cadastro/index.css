@@ -232,6 +232,39 @@
 
 .module-action-card--primary .module-action-link { color: #fff; }
 
+.platform-home .home-tutoriais-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 0;
+  margin-bottom: 1.15rem;
+  padding: 1.1rem;
+  text-align: left;
+}
+
+.platform-home .home-tutoriais-card .module-action-content {
+  justify-items: start;
+  text-align: left;
+}
+
+.platform-home .home-tutoriais-card .module-action-link {
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .platform-home .home-tutoriais-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: .65rem;
+  }
+
+  .platform-home .home-tutoriais-card .module-action-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
 .section-intro {
   max-width: 52rem;
   margin: -.25rem 0 1.25rem;
