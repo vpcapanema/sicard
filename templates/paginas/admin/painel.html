@@ -11,18 +11,13 @@
 {% block base_url %}<base href="/restrict/">{% endblock %}
 
 {% block estilos_pagina %}
-  <link rel="stylesheet" href="/assets/css/admin-painel-page.css?v=20261210-abrangencia">
+  <link rel="stylesheet" href="/assets/css/admin-painel-page.css?v=20261210-ponto-status">
   <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="/assets/css/escala-tipografica.css">
 {% endblock %}
 
 {% block barra_lateral %}
 <div class="nav-section painel-layers-section">
-          <nav class="sidebar-restricted-nav" aria-label="Área restrita">
-            <a href="/restrict/">Área restrita</a>
-            <a href="/restrict/painel/" class="is-active" aria-current="page">Mapa de demandas</a>
-            <a href="/restrict/demandas/">Demandas cadastradas — tabela</a>
-          </nav>
           <div id="painel-layers-root" class="layer-group layer-group--root">
             <div id="painel-layer-filter" class="painel-layer-filter" aria-label="Filtro de camadas">
               <span class="painel-layer-filter-icon" aria-hidden="true"></span>
@@ -33,11 +28,14 @@
               <button type="button" class="painel-layer-filter-btn painel-layer-filter-btn--apply" aria-label="Aplicar filtro"><span aria-hidden="true">✓</span></button>
               <button type="button" class="painel-layer-filter-btn painel-layer-filter-btn--clear" aria-label="Limpar filtro"><span aria-hidden="true">✕</span></button>
             </div>
-            <button type="button" class="layer-group-header layer-group-header--section" id="toggle-demandas-section" aria-expanded="true" aria-controls="layers-container">
-              <span class="layer-group-toggle" aria-hidden="true">▼</span>
-              <span class="layer-group-name">Demandas</span>
+            <div class="demandas-section-row">
+              <button type="button" class="layer-group-header layer-group-header--section" id="toggle-demandas-section" aria-expanded="true" aria-controls="layers-container">
+                <span class="layer-group-toggle" aria-hidden="true">▼</span>
+                <span class="layer-group-name">Demandas</span>
+              </button>
+              <span id="demandas-rotulos" class="demandas-rotulos-host"></span>
               <span id="projetos-count" class="layer-group-active-count"></span>
-            </button>
+            </div>
             <div id="layers-container" class="layer-group-body layers-container demandas-tree" role="list" aria-label="Demandas">{% include "componentes/_painel_sidebar_loading.html" %}</div>
             <p id="lista-vazia-projetos" class="layers-empty hint hidden">Nenhuma demanda registrada.</p>
           </div>
@@ -70,6 +68,6 @@
   <script src="/assets/js/catalog.js"></script>
   <script src="/assets/js/admin-labels.js?v=20261210-data-vigencia"></script>
   <script src="/assets/js/admin-ui.js"></script>
-  <script src="/assets/js/grouped-sidebar.js?v=20261210-abrangencia"></script>
-  <script src="/restrict/painel.js?v=20261210-abrangencia"></script>
+  <script src="/assets/js/grouped-sidebar.js?v=20261210-ponto-status"></script>
+  <script src="/restrict/painel.js?v=20261210-sidebar-nome"></script>
 {% endblock %}

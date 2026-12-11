@@ -50,6 +50,9 @@ class SubpathRewriteMiddleware(BaseHTTPMiddleware):
         content_type = response.headers.get("content-type", "")
         if not any(ct in content_type for ct in _REWRITE_CONTENT_TYPES):
             return response
+        # Corpo já comprimido não é texto; reescrevê-lo o corromperia.
+        if response.headers.get("content-encoding"):
+            return response
 
         content_length = response.headers.get("content-length")
         if content_length and int(content_length) > _MAX_BODY_BYTES:

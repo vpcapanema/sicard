@@ -184,6 +184,24 @@ def geometrias_json() -> str:
         return conn.execute(query).fetchone()["dados"]
 
 
+def geometrias_versao() -> str:
+    """Impressão digital exata das geometrias do painel, calculada no banco.
+
+    Custa uma fração da serialização completa e muda com qualquer vértice,
+    inclusão ou remoção; serve de chave de cache e de ETag.
+    """
+    query = """
+        SELECT md5(COALESCE(string_agg(codigo || ':' || md5(ST_AsEWKB(geometria)), ',' ORDER BY codigo), '')) AS versao
+        FROM (
+            SELECT codigo, geometria FROM demandas.plano
+            UNION ALL SELECT codigo, geometria FROM demandas.programa
+            UNION ALL SELECT codigo, geometria FROM demandas.projeto
+        ) s WHERE geometria IS NOT NULL
+    """
+    with get_connection() as conn:
+        return conn.execute(query).fetchone()["versao"]
+
+
 def list_all(*, incluir_geometria: bool = True) -> list[dict[str, Any]]:
     """Lista planos, programas e projetos com geometria para o mapa."""
     with get_connection() as conn:

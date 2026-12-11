@@ -10,7 +10,7 @@
 {% block base_url %}<base href="/public/painel/">{% endblock %}
 
 {% block estilos_pagina %}
-  <link rel="stylesheet" href="/assets/css/painel-page.css?v=20261210-abrangencia">
+  <link rel="stylesheet" href="/assets/css/painel-page.css?v=20261210-ponto-status">
   <link rel="stylesheet" href="/assets/css/public-results-theme.css?v=20260820-1">
   <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css" crossorigin="">
 {% endblock %}
@@ -27,11 +27,14 @@
               <button type="button" class="painel-layer-filter-btn painel-layer-filter-btn--apply" aria-label="Aplicar filtro"><span aria-hidden="true">✓</span></button>
               <button type="button" class="painel-layer-filter-btn painel-layer-filter-btn--clear" aria-label="Limpar filtro"><span aria-hidden="true">✕</span></button>
             </div>
-            <button type="button" class="layer-group-header layer-group-header--section" id="toggle-demandas-section" aria-expanded="true" aria-controls="layers-container">
-              <span class="layer-group-toggle" aria-hidden="true">▼</span>
-              <span class="layer-group-name">Demandas</span>
+            <div class="demandas-section-row">
+              <button type="button" class="layer-group-header layer-group-header--section" id="toggle-demandas-section" aria-expanded="true" aria-controls="layers-container">
+                <span class="layer-group-toggle" aria-hidden="true">▼</span>
+                <span class="layer-group-name">Demandas</span>
+              </button>
+              <span id="demandas-rotulos" class="demandas-rotulos-host"></span>
               <span id="demandas-count" class="layer-group-active-count"></span>
-            </button>
+            </div>
             <p id="painel-load-status" class="hint" role="status" aria-live="polite">Carregando demandas do servidor…</p>
             <div id="layers-container" class="layer-group-body layers-container demandas-tree" role="list" aria-label="Demandas" aria-busy="true">{% include "componentes/_painel_sidebar_loading.html" %}</div>
             <p id="lista-vazia" class="layers-empty hint hidden">
@@ -59,6 +62,6 @@
   <script src="/assets/js/painel-layer-labels.js?v=20261029-posicoes-publicadas"></script>
   <script src="/assets/js/api-erro.js?v=20261027"></script>
   <script src="/assets/js/demandas-api.js?v=20261210-plano-abrangencia"></script>
-  <script src="/assets/js/grouped-sidebar.js?v=20261210-abrangencia"></script>
-  <script src="/public/painel/painel.js?v=20261210-abrangencia"></script>
+  <script src="/assets/js/grouped-sidebar.js?v=20261210-ponto-status"></script>
+  <script src="/public/painel/painel.js?v=20261210-sidebar-nome"></script>
 {% endblock %}

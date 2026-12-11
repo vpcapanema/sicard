@@ -9,7 +9,7 @@
 
 {% block estilos_pagina %}
   <link rel="stylesheet" href="/restrict/hierarquizacao/platform-map.css?v=20260814-1">
-  <link rel="stylesheet" href="/restrict/index.css?v=20261104-central-julgamentos-coluna" />
+  <link rel="stylesheet" href="/restrict/index.css?v=20261210-mocad-pares" />
   <link
       rel="stylesheet"
       href="/assets/vendor/fontawesome/css/all.min.css"
@@ -115,12 +115,12 @@
         <section class="platform-group secao-platform-mocad" aria-labelledby="group-mocad">
           {{ group_heading('group-mocad', 'MOCAD — Cadastro e análise de demandas', 'Cadastro e análise de demandas', 'Cadastro, acompanhamento e análise.') }}
           <div class="platform-grid">
-            {{ link_card('/public/cadastro/', 'fa-solid fa-folder-open', 'Cadastro de demandas — acesso e orientações', 'blue') }}
-            {{ link_card('/restrict/painel/', 'fa-solid fa-map-location-dot', 'Mapa de demandas', 'blue') }}
-            {{ link_card('/restrict/demandas/', 'fa-solid fa-table-list', 'Demandas cadastradas — tabela', 'blue') }}
-            {{ link_card('/restrict/demanda/', 'fa-solid fa-magnifying-glass-chart', 'Análise de demanda', 'blue') }}
-            {{ link_card('/restrict/central-pendencias/', 'fa-solid fa-list-check', 'Central de pendências', 'blue') }}
-            {{ link_card('/restrict/sei-documentos/', 'fa-solid fa-file-import', 'Cadastro de demandas a partir de PDFs do SEI', 'blue') }}
+            {{ link_card('/public/cadastro/', 'fa-solid fa-folder-open', 'Cadastro de demandas — acesso e orientações', 'azul-1') }}
+            {{ link_card('/restrict/sei-documentos/', 'fa-solid fa-file-import', 'Cadastro de demandas a partir de PDFs do SEI', 'azul-1') }}
+            {{ link_card('/restrict/painel/', 'fa-solid fa-map-location-dot', 'Mapa de demandas', 'azul-2') }}
+            {{ link_card('/restrict/demandas/', 'fa-solid fa-table-list', 'Demandas cadastradas — tabela', 'azul-2') }}
+            {{ link_card('/restrict/central-pendencias/', 'fa-solid fa-list-check', 'Central de pendências', 'azul-3') }}
+            {{ link_card('/restrict/demanda/', 'fa-solid fa-magnifying-glass-chart', 'Análise de demanda', 'azul-3') }}
           </div>
         </section>
 

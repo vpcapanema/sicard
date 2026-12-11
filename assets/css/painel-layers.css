@@ -706,3 +706,73 @@ body.is-layer-reorder-active {
 .layer-group-header--tipo .layer-group-active-count {
   flex-shrink: 0;
 }
+
+/* Cabeçalho "Demandas": botão da seção, botão de rótulos e contagem na mesma linha */
+.demandas-section-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+.demandas-section-row > .layer-group-header--section {
+  flex: 0 0 auto;
+  width: auto;
+  margin-bottom: 0;
+}
+.demandas-section-row > .layer-group-active-count {
+  margin-left: auto;
+}
+.demandas-rotulos-host:empty {
+  display: none;
+}
+.demandas-rotulos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.3rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.demandas-rotulos-btn:hover,
+.demandas-rotulos-btn:focus-visible {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+.demandas-rotulos-btn.is-active {
+  background: var(--sb-green, #4ade80);
+  border-color: transparent;
+  color: var(--sb-primary, #003b5a);
+}
+
+/* Linha da demanda: o nome tem prioridade; o status é um ponto com a cor da legenda (texto na dica) */
+.demandas-tree-status {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.1rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+.demandas-tree-node--faixa > .layer-group-header-row .layer-group-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.demandas-tree-count {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}

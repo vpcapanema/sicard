@@ -1,7 +1,10 @@
 """Rotas HTTP — painéis de acompanhamento."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException
+import gzip
+from threading import Lock
+
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
 from api.repositories import painel_repository
 
@@ -41,10 +44,29 @@ def listar_demandas_painel_interno(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
+# As geometrias somam dezenas de MB vindos do banco remoto. A resposta fica
+# guardada já comprimida e só é refeita quando a versão (hash exato no banco) muda.
+_geometrias_cache: dict[str, object] = {"versao": None, "gz": None}
+_geometrias_lock = Lock()
+
+
 @router.get("/geometrias", response_class=Response)
-def geometrias_painel() -> Response:
+def geometrias_painel(request: Request) -> Response:
     try:
-        return Response(content=painel_repository.geometrias_json(), media_type="application/json")
+        versao = painel_repository.geometrias_versao()
+        etag = f'"geo-{versao}"'
+        headers = {"ETag": etag, "Cache-Control": "private, no-cache", "Vary": "Accept-Encoding"}
+        if etag in request.headers.get("if-none-match", ""):
+            return Response(status_code=304, headers=headers)
+        with _geometrias_lock:
+            if _geometrias_cache["versao"] != versao:
+                dados = painel_repository.geometrias_json().encode("utf-8")
+                _geometrias_cache.update(versao=versao, gz=gzip.compress(dados, compresslevel=5))
+            comprimido = _geometrias_cache["gz"]
+        if "gzip" in request.headers.get("accept-encoding", "").lower():
+            return Response(content=comprimido, media_type="application/json",
+                            headers={**headers, "Content-Encoding": "gzip"})
+        return Response(content=gzip.decompress(comprimido), media_type="application/json", headers=headers)
     except DatabaseUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 

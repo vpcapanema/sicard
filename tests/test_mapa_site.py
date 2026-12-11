@@ -31,7 +31,7 @@ def test_mocad_oferece_central_e_copia_do_cadastro():
         ("/restrict/central-pendencias/", "Central de pendências"),
         ("/public/cadastro/", "Cadastro de demandas — acesso e orientações"),
     ):
-        assert re.search(rf"link_card\('{re.escape(rota)}', '[^']+', '{re.escape(titulo)}', 'blue'\)", mocad.group())
+        assert re.search(rf"link_card\('{re.escape(rota)}', '[^']+', '{re.escape(titulo)}', 'azul-[123]'\)", mocad.group())
     assert origem.count("link_card('/public/cadastro/',") == 2
     inventario = templates.env.get_template("componentes/mapa_site.html").module
     paginas_mocad = {rota for _, links in inventario.grupos[0][1] for _, rota in links}

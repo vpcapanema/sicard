@@ -503,6 +503,9 @@
     const isHidden = options.isRecordHidden || (() => false);
     const getRecordLabel = options.getRecordLabel || ((r) => r.nome || getRecordId(r));
     const getRecordBadgeHtml = options.getRecordBadgeHtml || (() => "");
+    // Status como faixa colorida na borda da linha ({nome, cor}); o texto vai para a dica.
+    const getRecordStatus = options.getRecordStatus || null;
+    const getRecordTypeLabel = options.getRecordTypeLabel || (() => "");
     const selectedId = options.selectedId ?? null;
     const visibility = options.visibility;
 
@@ -593,23 +596,35 @@
       const vis = visibility
         ? visibilityToggleHtml("record", { "record-id": id, "group-id": groupId, "record-key": key }, visible, `Exibir ${getRecordLabel(r)} no mapa`)
         : "";
-      return `<div class="layer-group layer-group--record demandas-tree-node${kids.length && !open ? " is-branch-collapsed" : ""}${isSel ? " is-selected" : ""}${visible ? "" : " is-map-hidden"}"
+      const status = getRecordStatus ? getRecordStatus(r) : null;
+      const tipo = getRecordTypeLabel(r);
+      const dica = status
+        ? [getRecordLabel(r), `Código: ${id}`, tipo ? `Tipo: ${tipo}` : "", `Status: ${status.nome}`,
+          kids.length ? `${kids.length} ${kids.length === 1 ? "item vinculado" : "itens vinculados"}` : ""].filter(Boolean).join("\n")
+        : getRecordLabel(r);
+      return `<div class="layer-group layer-group--record demandas-tree-node${status ? " demandas-tree-node--faixa" : ""}${kids.length && !open ? " is-branch-collapsed" : ""}${isSel ? " is-selected" : ""}${visible ? "" : " is-map-hidden"}"
           data-record-id="${escapeAttr(id)}" data-record-key="${escapeAttr(key)}" data-group-id="${escapeAttr(groupId)}" role="listitem">
-        <div class="layer-group-header-row">
+        <div class="layer-group-header-row"${status ? ` style="--status-cor: ${escapeAttr(status.cor)}"` : ""}>
           ${toggle}${vis}
-          <button type="button" class="layer-group-header layer-group-header--record">
-            <span class="layer-group-name" title="${escapeAttr(getRecordLabel(r))}">${escapeHtml(getRecordLabel(r))}</span>
-            ${kids.length ? `<span class="layer-group-active-count">${kids.length}</span>` : ""}
-            ${getRecordBadgeHtml(r)}
+          <button type="button" class="layer-group-header layer-group-header--record" title="${escapeAttr(dica)}">
+            ${status ? `<span class="demandas-tree-status" style="background: ${escapeAttr(status.cor)}" aria-hidden="true"></span>` : ""}
+            <span class="layer-group-name">${escapeHtml(getRecordLabel(r))}</span>
+            ${status ? `<span class="sr-only">Status: ${escapeHtml(status.nome)}</span>` : ""}
+            ${kids.length ? `<span class="layer-group-active-count${status ? " demandas-tree-count" : ""}" aria-label="${kids.length} vinculados">${kids.length}</span>` : ""}
+            ${status ? "" : getRecordBadgeHtml(r)}
           </button>
         </div>
         ${kids.length ? `<div class="layer-group-body demandas-tree-children" role="list">${kids.map((c) => nodeHtml(c, depth + 1)).join("")}</div>` : ""}
       </div>`;
     };
 
-    const labelsBtn = options.onLabelsToggle
+    // Com labelsHost, o botão de rótulos fica no cabeçalho da seção (ao lado de "Demandas").
+    const labelsHost = options.labelsHost ? document.querySelector(options.labelsHost) : null;
+    const labelsBtnHtml = `<button type="button" class="demandas-tree-labels demandas-rotulos-btn${options.labelsOn ? " is-active" : ""}" aria-pressed="${!!options.labelsOn}" title="Mostrar/ocultar rótulos no mapa" aria-label="Exibir rótulos das demandas no mapa"><i class="fa-solid fa-tag" aria-hidden="true"></i></button>`;
+    const labelsBtn = options.onLabelsToggle && !labelsHost
       ? `<div class="demandas-tree-toolbar"><button type="button" class="layer-group-label-toggle demandas-tree-labels${options.labelsOn ? " is-active" : ""}" aria-pressed="${!!options.labelsOn}" title="Rótulos no mapa" aria-label="Exibir rótulos das demandas no mapa"><span class="layer-group-label-toggle-icon layer-group-label-toggle-icon--plano" aria-hidden="true"></span></button><span>Rótulos no mapa</span></div>`
       : "";
+    if (labelsHost && options.onLabelsToggle) labelsHost.innerHTML = labelsBtnHtml;
     container.innerHTML = labelsBtn + roots.map((r) => nodeHtml(r, 0)).join("");
 
     container.querySelectorAll(".demandas-tree-toggle[aria-expanded]").forEach((btn) => {
@@ -628,7 +643,7 @@
       });
     });
 
-    container.querySelector(".demandas-tree-labels")?.addEventListener("click", (ev) => {
+    (labelsHost || container).querySelector(".demandas-tree-labels")?.addEventListener("click", (ev) => {
       const btn = ev.currentTarget;
       const next = !btn.classList.contains("is-active");
       btn.classList.toggle("is-active", next);

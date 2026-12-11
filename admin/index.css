@@ -670,6 +670,17 @@ body.operador-home-page {
 .restrict-platform-groups .platform-tile--navy { --tile-accent: #21476c; }
 .restrict-platform-groups .platform-tile--teal { --tile-accent: #197c89; }
 
+/* MOCAD: cada par de cards tem um tom de azul próprio no fundo. */
+.restrict-platform-groups .platform-tile--azul-1 { --tile-accent: #3d8bd0; --tile-fundo: 10%; }
+.restrict-platform-groups .platform-tile--azul-2 { --tile-accent: #2c6fa6; --tile-fundo: 18%; }
+.restrict-platform-groups .platform-tile--azul-3 { --tile-accent: #1f4f7a; --tile-fundo: 26%; }
+.restrict-platform-groups .platform-tile:is(.platform-tile--azul-1, .platform-tile--azul-2, .platform-tile--azul-3) {
+  background: color-mix(in srgb, var(--tile-accent) var(--tile-fundo), white);
+}
+.restrict-platform-groups .platform-tile:is(.platform-tile--azul-1, .platform-tile--azul-2, .platform-tile--azul-3):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--tile-accent) calc(var(--tile-fundo) + 8%), white);
+}
+
 .restrict-platform-groups .platform-tile__icon {
   background: var(--tile-accent);
 }

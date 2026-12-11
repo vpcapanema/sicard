@@ -513,7 +513,13 @@
       getRecordParentKey: (r) => G.hierarquiaParentKey(tipoDe(r), r, programasPorUuid, itemKey),
       isRecordHidden: (r) => G.isSentinelaHierarquia(tipoDe(r), r.id),
       getRecordLabel: (r) => r.nome,
-      getRecordBadgeHtml: (r) => G.planoSetorialTagHtml(r) + statusBadgeFor(r.__kind, r),
+      getRecordStatus: (r) => ({
+        nome: statusLabel(r.__kind, r),
+        cor: ((st) => `color-mix(in srgb, ${st.text} 42%, ${st.row})`)(
+          r.__kind === "objeto" ? SLTStatusColors.getStatusObjeto(r.status) : SLTStatusColors.getStatusDemanda(r.status)),
+      }),
+      getRecordTypeLabel: (r) => ({ plano: r.plano_abrangencia === "setorial" ? "Plano setorial" : r.plano_abrangencia === "multisetorial" ? "Plano geral" : "Plano", programa: "Programa", projeto: "Projeto" })[tipoDe(r)] || "",
+      labelsHost: "#demandas-rotulos",
       emptyMessage: "Nenhuma demanda registrada.",
       visibility: visibilityApi(),
       labelsOn: SIDEBAR_GRUPOS.some((g) => groupLabelsOn[g.id]),
