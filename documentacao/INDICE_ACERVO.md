@@ -6,6 +6,7 @@ abaixo existe em uma unica localizacao fisica.
 ## Geral
 
 - `geral/README.md`: visao geral do sistema.
+- [Fluxos operacionais do SICARD](geral/FLUXOS_OPERACIONAIS_SICARD.md) — percurso das demandas, perfis, 16 páginas do MOCAD, MAD e Resultados e evidências para demonstração.
 - `geral/README_REORGANIZACAO_PLATAFORMA.md`: reorganizacao da plataforma.
 - `STATUS_IMPLEMENTACAO.md`: estado da implementacao.
 - `ARQUITETURA_TEMPLATES.md`: arquitetura dos templates.
