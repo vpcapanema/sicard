@@ -21,7 +21,6 @@
   color: var(--pli-blue);
   font-weight: 600;
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
 .tutoriais-page .tutoriais-etapas a:hover {
@@ -148,9 +147,8 @@
 }
 
 @media (max-width: 540px) {
-  .tutoriais-page .tutoriais-etapas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .tutoriais-page .tutoriais-etapas a {
+    flex: 1 1 calc(50% - .75rem);
     font-size: .875rem;
   }
 }
