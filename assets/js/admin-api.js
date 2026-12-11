@@ -26,6 +26,10 @@
     return request("/api/demandas/internas" + (options?.incluirGeometria === false ? "?incluir_geometria=false" : ""));
   }
 
+  async function getGeometriaDemanda(codigo) {
+    return request(`/api/painel/geometrias/${encodeURIComponent(codigo)}`);
+  }
+
   async function listPainelDemandas(options) {
     return request("/api/painel/demandas/internas" + (options?.incluirGeometria === false ? "?incluir_geometria=false" : ""));
   }
@@ -357,6 +361,7 @@
     listDemandas,
     listPainelDemandas,
     listPainelGeometrias,
+    getGeometriaDemanda,
     getDemanda,
     updateDemanda,
     deleteDemanda,

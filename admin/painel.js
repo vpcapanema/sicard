@@ -726,14 +726,19 @@
     });
     bindLegendLayoutRefresh();
 
-    const user = await SLTAdminAuth.requireAuth();
-    if (!user) return;
+    // Tudo é pedido ao mesmo tempo: a página já foi liberada pela sessão no
+    // servidor, e cada chamada de API confere a sessão por conta própria.
+    const authPromise = SLTAdminAuth.requireAuth();
     const geometriasPromise = SLTAdminApi.listPainelGeometrias().then(data => ({data}), error => ({error}));
-    [painelItems, objetos] = await Promise.all([
+    const dadosPromise = Promise.all([
       SLTAdminApi.listPainelDemandas({incluirGeometria: false}),
       SLTAdminApi.listObjetosAhp({incluirGeometria: false}),
-      SLTAdminLabels.init("../"),
     ]);
+    // Rótulos e cadastros auxiliares servem à lista e aos detalhes, não ao mapa.
+    const labelsPromise = SLTAdminLabels.init("../");
+    const user = await authPromise;
+    if (!user) return;
+    [painelItems, objetos] = await dadosPromise;
 
     buildEntries();
     const requested = new URLSearchParams(location.search);
@@ -744,8 +749,9 @@
       : null;
     if (requestedEntry) entries = [requestedEntry];
     initRecordOrder();
-    renderEntriesList();
-    // A lista e os detalhes ficam disponiveis sem esperar as coordenadas do mapa.
+    // Mapa e lista seguem em paralelo: as camadas entram assim que as geometrias
+    // chegam, e a lista assim que os rótulos estiverem prontos.
+    const listaPronta = labelsPromise.then(() => renderEntriesList());
     const geometries = await geometriasPromise;
     if (geometries.error) throw geometries.error;
     for (const entry of entries) {
@@ -754,6 +760,7 @@
     }
     buildMapLayers();
     document.querySelector("#map-painel .painel-map-loading")?.remove();
+    await listaPronta;
     if (requestedEntry) {
       openDetail(requestedEntry.kind, requestedEntry.id, {});
       focusMapOnItem(requestedEntry.kind, requestedEntry.id);

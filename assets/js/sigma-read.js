@@ -27,13 +27,15 @@
   }
 
   async function listPessoas() {
-    const session = await apiGet("/api/auth/session");
-    if (!session.authenticated) throw new Error("Faça login no SICARD para consultar representantes e seus contatos.");
+    // /api/pessoas já exige sessão; sem ela responde 401 e a mensagem abaixo é usada.
     const pessoas = [];
     let page = 1;
     let body;
     do {
-      body = await apiGet(`/api/pessoas?page=${page}&limit=200`);
+      body = await apiGet(`/api/pessoas?page=${page}&limit=200`).catch((err) => {
+        if (/HTTP 401|sessão|login/i.test(err.message)) throw new Error("Faça login no SICARD para consultar representantes e seus contatos.");
+        throw err;
+      });
       pessoas.push(...(body.data || []));
       page += 1;
     } while (page <= body.pages);

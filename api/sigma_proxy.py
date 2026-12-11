@@ -1,9 +1,11 @@
 """Cliente de leitura da API SIGMA, com fallback PostgreSQL read-only."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
-from typing import Any
+import time
+from typing import Any, Awaitable, Callable
 
 import httpx
 from starlette.concurrency import run_in_threadpool
@@ -14,6 +16,29 @@ from api.repositories import sigma_cadastro_repository
 SIGMA_BASE = os.getenv("SIGMA_API_BASE", "https://56.125.163.194").rstrip("/")
 TIMEOUT = float(os.getenv("SIGMA_HTTP_TIMEOUT", "30"))
 logger = logging.getLogger(__name__)
+
+# Instituições e pessoas ativas mudam pouco, mas toda página administrativa as
+# pede, e cada busca no SIGMA custava uma conexão HTTPS nova (às vezes várias
+# páginas). A lista fica em memória por pouco tempo; pedidos simultâneos
+# esperam a mesma busca em vez de repeti-la.
+CACHE_TTL = max(0.0, float(os.getenv("SIGMA_LIST_CACHE_SECONDS", "60")))
+_cache: dict[str, tuple[float, list[dict[str, Any]]]] = {}
+_locks: dict[str, asyncio.Lock] = {}
+
+
+async def _com_cache(chave: str, buscar: Callable[[], Awaitable[list[dict[str, Any]]]]) -> list[dict[str, Any]]:
+    guardado = _cache.get(chave)
+    if guardado and time.monotonic() - guardado[0] < CACHE_TTL:
+        return guardado[1]
+    lock = _locks.setdefault(chave, asyncio.Lock())
+    async with lock:
+        guardado = _cache.get(chave)
+        if guardado and time.monotonic() - guardado[0] < CACHE_TTL:
+            return guardado[1]
+        dados = await buscar()
+        if CACHE_TTL:
+            _cache[chave] = (time.monotonic(), dados)
+        return dados
 
 
 def _db_fallback(kind: str, exc: Exception) -> list[dict[str, Any]]:
@@ -27,6 +52,10 @@ def _db_fallback(kind: str, exc: Exception) -> list[dict[str, Any]]:
 
 
 async def fetch_instituicoes() -> list[dict[str, Any]]:
+    return await _com_cache("instituicoes", _buscar_instituicoes)
+
+
+async def _buscar_instituicoes() -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     page = 1
     limit = 200
@@ -77,6 +106,10 @@ async def _fetch_pessoas_path(client: httpx.AsyncClient, path: str,
 
 
 async def fetch_pessoas_sigma() -> list[dict[str, Any]]:
+    return await _com_cache("pessoas", _buscar_pessoas)
+
+
+async def _buscar_pessoas() -> list[dict[str, Any]]:
     paths = ("/dicionario/api/cadastro/pessoas", "/api/cadastros/pessoas/publica/listar")
     token = os.getenv("SIGMA_API_TOKEN", "").strip()
     headers = {"Authorization": f"Bearer {token}"} if token else None

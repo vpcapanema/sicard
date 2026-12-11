@@ -71,6 +71,18 @@ def geometrias_painel(request: Request) -> Response:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
+@router.get("/geometrias/{codigo}", response_class=Response)
+def geometria_painel(codigo: str) -> Response:
+    """Geometria exata de uma única demanda ({tipo, coordinates}), para o mapa da análise."""
+    try:
+        geojson = geometria_listagem_repository.por_codigos([codigo]).get(codigo)
+    except DatabaseUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    if not geojson:
+        raise HTTPException(status_code=404, detail="Demanda sem geometria.")
+    return Response(content=geojson, media_type="application/json")
+
+
 @router.get("/operador/estatisticas", response_model=EstatisticasOperadorSchema)
 def estatisticas_operador(
     user: SessionUser = Depends(require_operator),

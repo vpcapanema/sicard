@@ -197,6 +197,8 @@
       </div>`;
   }
 
+  let geometriaAntecipada = null;
+
   function mountAnalysisMap(d, demandTipo) {
     const record = { ...d, tipo: demandTipo };
     const render = (payload) => {
@@ -210,23 +212,12 @@
       return;
     }
 
-    SLTAdminApi.listPainelDemandas()
-      .then((items) => {
-        const hit = (items || []).find(
-          (item) => item.tipo === demandTipo && item.id === d.id,
-        );
-        if (!hit) {
-          render(record);
-          return;
-        }
-        render({
-          ...record,
-          geometria: hit.geometria || record.geometria,
-          lat: record.lat ?? hit.lat,
-          lng: record.lng ?? hit.lng,
-          status: record.status || hit.status,
-        });
-      })
+    // Planos e programas não trazem a geometria no registro: busca só a desta demanda
+    // (aproveitando o pedido antecipado feito na abertura da página, se for a mesma).
+    const pedido = geometriaAntecipada?.codigo === d.id ? geometriaAntecipada.promise : SLTAdminApi.getGeometriaDemanda(d.id);
+    geometriaAntecipada = null;
+    pedido
+      .then((geometria) => render({ ...record, geometria: geometria || record.geometria }))
       .catch(() => render(record));
   }
 
@@ -1571,7 +1562,7 @@
     });
   }
 
-  async function selectRecord(novoTipo, id, { updateUrl = true } = {}) {
+  async function selectRecord(novoTipo, id, { updateUrl = true, registro = null } = {}) {
     tipo = novoTipo;
     selectedId = id;
     renderSidebar();
@@ -1583,7 +1574,7 @@
         `/restrict/demanda/?tipo=${encodeURIComponent(tipo)}&id=${encodeURIComponent(id)}`,
       );
     }
-    const d = await API[tipo].get(id);
+    const d = await (registro || API[tipo].get(id));
     renderPage(d);
     const active = document.querySelector(
       `.layer-group--record[data-record-id="${CSS.escape(id)}"]`,
@@ -1818,11 +1809,11 @@
   }
 
 
-  async function boot() {
+  async function boot(registroAntecipado) {
     const { tipo: urlTipo, id } = paramsFromUrl();
     if (id) {
       const t = urlTipo && lists[urlTipo] ? urlTipo : findTipoOf(id);
-      await selectRecord(t, id, { updateUrl: false });
+      await selectRecord(t, id, { updateUrl: false, registro: t === urlTipo ? registroAntecipado : null });
       if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ block: "start" }));
       return;
     }
@@ -1839,14 +1830,26 @@
   }
 
   async function init() {
-    const user = await SLTAdminAuth.requireAuth();
+    // Sessão, rótulos, listas e a demanda da URL são pedidos ao mesmo tempo;
+    // antes eram encadeados e a análise (com o mapa) só abria no fim da fila.
+    const authPromise = SLTAdminAuth.requireAuth();
+    const labelsPromise = SLTAdminLabels.init("../");
+    const listsPromise = refreshLists();
+    const { tipo: urlTipo, id: urlId } = paramsFromUrl();
+    const registroAntecipado = urlId && API[urlTipo] ? API[urlTipo].get(urlId) : null;
+    registroAntecipado?.catch(() => {});
+    if (urlId && (urlTipo === "plano" || urlTipo === "programa")) {
+      geometriaAntecipada = { codigo: urlId, promise: SLTAdminApi.getGeometriaDemanda(urlId) };
+      geometriaAntecipada.promise.catch(() => {});
+    }
+    const user = await authPromise;
     if (!user) return;
-    await SLTAdminLabels.init("../");
+    await labelsPromise;
     initLayerFilter();
     SLTAdminDashboard.initRecordsRootCollapse({});
     bindRootVisibilityCheckbox();
-    await refreshLists();
-    await boot();
+    await listsPromise;
+    await boot(registroAntecipado);
   }
 
   init().catch((err) => {

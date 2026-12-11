@@ -481,6 +481,7 @@ def test_a06_fallback_real_tambem_exige_sessao(monkeypatch):
             pass
     monkeypatch.setattr(sigma_proxy.httpx, "AsyncClient", lambda **k: Offline())
     monkeypatch.setattr(sigma_proxy.sigma_cadastro_repository, "list_pessoas_ativas", calls)
+    monkeypatch.setattr(sigma_proxy, "_cache", {})  # sem lista guardada de outro teste
     assert client_for(sigma.router).get("/api/pessoas").status_code == 401
     calls.assert_not_called()
     response = client_for(sigma.router, "OPERADOR").get("/api/pessoas")
