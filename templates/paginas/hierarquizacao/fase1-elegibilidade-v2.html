@@ -34,12 +34,12 @@
     <p class="standard-page-hero__eyebrow">Análise multicritério · Fase 1</p>
     <p class="standard-page-hero__description">Selecione as demandas e as bases, confira a prévia e execute na bancada. Consulte as restrições e os riscos encontrados e emita o relatório na seção 5, sem classificação automática ou homologação. <a class="fase-descricao-add" href="/public/documentacao/" aria-label="Consultar a documentação metodológica"><i class="fas fa-book" aria-hidden="true"></i></a></p>
   </section>
-  <p id="ev-status" class="ea-hint" role="status" aria-live="polite">Carregando hierarquizações…</p>
+  <p id="ev-status" class="ea-hint" role="status" aria-live="polite">Carregando rodadas de análise…</p>
   <div class="ev-preparacao-grid ea-preparation-actions">
   <section class="secao-elegibilidade-entrada card card-elegibilidade-entrada ahp-step-section" aria-labelledby="ev-entrada-title">
     <header class="ahp-section-label"><span class="ahp-subsection-num">1</span><h2 id="ev-entrada-title">Entrada</h2></header>
     <div class="ahp-section-body">
-      <p id="ev-entrada-regra" class="ea-hint">Escolha apenas uma origem para a entrada. Para trocar de opção, limpe a seleção. Envie para a prévia da seção 3 antes de conferir e enviar à bancada. Para uma hierarquização, mantenha todas as demandas na prévia e marcadas: o envio à bancada reúne o grupo em um único GeoPackage, na camada demandas.</p>
+      <p id="ev-entrada-regra" class="ea-hint">Escolha apenas uma origem para a entrada. Para trocar de opção, limpe a seleção. Envie para a prévia da seção 3 antes de conferir e enviar à bancada. Para uma rodada de análise, mantenha todas as demandas na prévia e marcadas: o envio à bancada reúne o grupo em um único GeoPackage, na camada demandas.</p>
       <div class="ev-origens">
         <div class="ea-field" id="ev-coluna-camadas">
           <label for="ev-entrada-camadas">Camada de entrada</label>
@@ -55,14 +55,14 @@
         </div>
         <p class="ev-ou">ou</p>
         <div class="ea-field" id="ev-coluna-hierarquizacao">
-          <label for="ev-hierarquizacao">Hierarquizações:</label>
-          <select id="ev-hierarquizacao" aria-describedby="ev-entrada-regra"><option value="">Selecione uma hierarquização</option></select>
+          <label for="ev-hierarquizacao">Rodadas de análise:</label>
+          <select id="ev-hierarquizacao" aria-describedby="ev-entrada-regra"><option value="">Selecione uma rodada de análise</option></select>
           <div class="ev-actions ev-field-actions">
-            <button id="ev-hier-enviar" type="button" class="ea-btn ea-btn-primary ea-icon-button" aria-label="Enviar hierarquização para a prévia" title="Enviar hierarquização para a prévia" disabled><i class="fas fa-arrow-right-to-bracket" aria-hidden="true"></i><span class="ea-sr-only">Enviar hierarquização para a prévia</span></button>
-            <button id="ev-hier-limpar" type="button" class="ea-btn ea-icon-button ea-cancel-icon" aria-label="Limpar seleção de hierarquização" title="Limpar seleção de hierarquização" disabled><i class="fas fa-xmark" aria-hidden="true"></i><span class="ea-sr-only">Limpar seleção de hierarquização</span></button>
+            <button id="ev-hier-enviar" type="button" class="ea-btn ea-btn-primary ea-icon-button" aria-label="Enviar rodada de análise para a prévia" title="Enviar rodada de análise para a prévia" disabled><i class="fas fa-arrow-right-to-bracket" aria-hidden="true"></i><span class="ea-sr-only">Enviar rodada de análise para a prévia</span></button>
+            <button id="ev-hier-limpar" type="button" class="ea-btn ea-icon-button ea-cancel-icon" aria-label="Limpar seleção de rodada de análise" title="Limpar seleção de rodada de análise" disabled><i class="fas fa-xmark" aria-hidden="true"></i><span class="ea-sr-only">Limpar seleção de rodada de análise</span></button>
           </div>
-          <ul id="ev-hier-lista" class="ev-lista" aria-label="Demandas da hierarquização selecionadas"></ul>
-          <details id="ev-hier-detalhes" hidden><summary>Informações da hierarquização e das demandas</summary><pre id="ev-hier-dados"></pre></details>
+          <ul id="ev-hier-lista" class="ev-lista" aria-label="Demandas da rodada de análise selecionadas"></ul>
+          <details id="ev-hier-detalhes" hidden><summary>Informações da rodada de análise e das demandas</summary><pre id="ev-hier-dados"></pre></details>
         </div>
       </div>
     </div>

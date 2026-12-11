@@ -255,7 +255,7 @@ export function criarResumoResultados({node, selecionar, controles, avisar, aoSa
         try {
           const hier = await window.HierApi.obter(entrada.hierarquizacao);
           if (versao !== geracao) return;
-          if (!['plano','programa','projeto'].includes(hier.tipo_demanda)) throw new Error('Tipo cadastral da hierarquização não reconhecido.');
+          if (!['plano','programa','projeto'].includes(hier.tipo_demanda)) throw new Error('Tipo cadastral da rodada de análise não reconhecido.');
           const membros = new Set((hier.dados_hierarquizacao?.objetos || hier.objetos)
             .map(o => (o.cabecalho_objeto || o).codigo));
           const registros = await window.SLTAdminApi.listDemandasByTipo(hier.tipo_demanda);

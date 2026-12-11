@@ -334,36 +334,36 @@
       "sha256": "e22c39289f126830dc31d3ed596dc0275198ccd62bd3724f270f01c0fd582072"
     },
     "04_agrupando_demandas.mp4": {
-      "bytes": 1280414,
-      "sha256": "9318c38e3061941491b89acab60cc92e1cd93bb120200ccecaa4c21f37700232"
+      "bytes": 1311818,
+      "sha256": "599e3841675e50857bab13763f727f0aff22d964b1cb872f405f364b798c9a92"
     },
     "04_agrupando_demandas_capa.jpg": {
-      "bytes": 119537,
-      "sha256": "4395174f470fe15fdea41e3ebb87376aefe624c6ae2bc10a9976f3664b379179"
+      "bytes": 128814,
+      "sha256": "a91c52b46e10f69bbc7518b6b99f7f32f739fc75b0b48d1371470284e3f8642a"
     },
     "04_agrupando_demandas.vtt": {
       "bytes": 881,
-      "sha256": "88b33a603e2255ea74ee0e6e3737e7d9e13f65fb3f9f97a7c226900fffa0d9a7"
+      "sha256": "adb1465407aab1ec889a283686445b1ef39035e669a36ab7f5afd641d4908d2c"
     },
     "04_agrupando_demandas.srt": {
       "bytes": 902,
-      "sha256": "09df3c8a5c1bffc351b83abc6face0998c17706c9d35a75392e3964df626f1a0"
+      "sha256": "db9e9ef5420aa753242562660b51ad2d6339d3a955f00334e25257e06e14fb93"
     },
     "05_criando_rodada_de_analise.mp4": {
-      "bytes": 1166941,
-      "sha256": "f90a83c30020c805c362200eb593b9de72bc6fcd292fd2e374d1fb24094e28f8"
+      "bytes": 1114547,
+      "sha256": "62f3d667516455d645d3abb03acb84d7766d21c5513737962fb7e19612a62625"
     },
     "05_criando_rodada_de_analise_capa.jpg": {
-      "bytes": 151713,
-      "sha256": "8b7a9b026d4d62ebed3c0d867c23a4007c9fa02acc0e19cf04afd731c4520388"
+      "bytes": 152099,
+      "sha256": "80197becfe3132f8a11c227b421e4d5c93cb70f232ae8af48332f462cd65207e"
     },
     "05_criando_rodada_de_analise.vtt": {
       "bytes": 726,
-      "sha256": "7adf77761c1ae992c74c0053360e696b893febf0d8911ff2a7772e0ab5d2a296"
+      "sha256": "5971909981c187a890dd6c539dc990dc91ec2a0ac8c7cc837b8772d2d4134dfd"
     },
     "05_criando_rodada_de_analise.srt": {
       "bytes": 740,
-      "sha256": "0913494abd73e6e1121a829c3a6eea3fdb6cf6e2be2219fc504bfdf6fff95cd5"
+      "sha256": "17993cb17dfb5d61f137d4ac507e28d105cfa68925c0332a28c33e950f6fc863"
     },
     "06_cadastrando_julgamento.mp4": {
       "bytes": 2262133,
@@ -398,72 +398,72 @@
       "sha256": "f9e96762ac06d211bfdc229e7fd8660d1856cff1c2268ee31381ade57d5988f0"
     },
     "08_analisando_elegibilidade.mp4": {
-      "bytes": 3701708,
-      "sha256": "863875b45851f58105b01a6a67e20e24ee6ef247e73e5102e0a80444d65aaf44"
+      "bytes": 3837621,
+      "sha256": "d68af7265a5fec6e080a0e60bf003dbc69dd9a3ba0f2237afceaf194a6ea7962"
     },
     "08_analisando_elegibilidade_capa.jpg": {
-      "bytes": 204938,
-      "sha256": "ede591d7b9b35c11b008ceb525896f9687a938abbd29a7264f16574a929335e6"
+      "bytes": 205348,
+      "sha256": "faea717f7ca100bed3eefa639f25d0bfbb0beed863bd7b093df8f70d021ede91"
     },
     "08_analisando_elegibilidade.vtt": {
       "bytes": 1025,
-      "sha256": "bfd81096b718f47307ff9f1235313a1745931163b52e79eb88e40caa3d352996"
+      "sha256": "f855e119bf0cde05c27328ed3549bd32c439358895e61ca159e26a5ba4a8e64e"
     },
     "08_analisando_elegibilidade.srt": {
       "bytes": 1050,
-      "sha256": "94ec3a2fa59c77e2e22ddef49cd7d7a3981591ea9c2bd790ec01493d76e2dcf6"
+      "sha256": "d85913efcc56fb776719f91d37cd5392ac08460c4f507e59a88c4236712f97de"
     },
     "09_preparando_favorabilidade.mp4": {
-      "bytes": 3872457,
-      "sha256": "066e2e3cec6e6fade3215a7bbf620e3b9736c6ef96ffceced0764cf3a0c388f7"
+      "bytes": 3921589,
+      "sha256": "6846bbd0f974bb45bdcf0e93413cf9743d8d421de1b2ec4d2bbe2bebb7915d47"
     },
     "09_preparando_favorabilidade_capa.jpg": {
-      "bytes": 216397,
-      "sha256": "56b1894512cd783ee6d35d33718121897da61d823e9ff505e7be4ca15a1a44aa"
+      "bytes": 216322,
+      "sha256": "129106eb4d30be1d18f3a5c9b521765e54db2d4193fbb340770fc5dd81c1e6a2"
     },
     "09_preparando_favorabilidade.vtt": {
       "bytes": 1011,
-      "sha256": "5bd5617eb1fcf5bdbfa5b5b421408e57177b52c4cbcc1efc71aa760616ecb9d5"
+      "sha256": "9ee942392c289a3caf0a5970bf0b859d79c26b25d7829982e9bf0896aa71d7f7"
     },
     "09_preparando_favorabilidade.srt": {
       "bytes": 1036,
-      "sha256": "047ab312733e6f3947232764f8771e1c78d4b0369b9094d0e65eaa47c261f697"
+      "sha256": "e866222c6c6e0c95d04ffdb0c13300fa6c2b3a8085e6f3c3e7990dbddd3ad9a1"
     },
     "15_complementando_atributos.mp4": {
-      "bytes": 1328083,
-      "sha256": "d894659784421d2dcca12f27c052716816558b0bd001629c9f014e1113e4c675"
+      "bytes": 1291737,
+      "sha256": "369b1495c488bd18fb587cb3ca6d30e6f5f0dc175daf89596f6d5d81cc8f3ecf"
     },
     "15_complementando_atributos_capa.jpg": {
-      "bytes": 112631,
-      "sha256": "31e97e42f303a6730e0930debd72fa592addac7b86df2d5d47863b3832d959ed"
+      "bytes": 112672,
+      "sha256": "1abef43bab301d6270bd4489292ded6f1b3fb2ad3eeae9aa3b820a5eea82cbaa"
     },
     "15_complementando_atributos.vtt": {
       "bytes": 775,
-      "sha256": "a0dcfbc64d9d651341d0fef3b8c35b245681e23aa2e5873ab4fa545d0ece6baa"
+      "sha256": "f1d24510011038b8d61bd41660840dd0bfd1231948c68c2e54a97da42dae1628"
     },
     "15_complementando_atributos.srt": {
       "bytes": 789,
-      "sha256": "9e7378644ceb806c791a7a22ee7f3ca86e2ad460299768349a87ba6f604a838b"
+      "sha256": "986e70cc28380a4c6f2d498f1cef216dd68469d9603aa0905e0feea5649a987e"
     },
     "10_calculando_indice_multiatributo.mp4": {
-      "bytes": 2390888,
-      "sha256": "55d868015b6c67b144f2f7909397f03f5dabe7a9108242a083c55b86985ddf1c"
+      "bytes": 2421042,
+      "sha256": "9d7564abafbf2d3c4eb3e59f8e0847a8fe9e948380152665a5b1f11b5ba03826"
     },
     "10_calculando_indice_multiatributo_capa.jpg": {
-      "bytes": 112631,
-      "sha256": "31e97e42f303a6730e0930debd72fa592addac7b86df2d5d47863b3832d959ed"
+      "bytes": 112672,
+      "sha256": "1abef43bab301d6270bd4489292ded6f1b3fb2ad3eeae9aa3b820a5eea82cbaa"
     },
     "10_calculando_indice_multiatributo.vtt": {
       "bytes": 833,
-      "sha256": "60a7fb5b22d6a4118f940e0b1c7e56c8d0c2724b91b602a99c3cf119da0774ba"
+      "sha256": "1d99cfe0e8d626034c7d0d8cb949ba5613444f2b737121c6805b4a416aba0e29"
     },
     "10_calculando_indice_multiatributo.srt": {
       "bytes": 850,
-      "sha256": "ba5036da2778f98cab708f2992dbfb072e7a3ab9e66df8a958f4f22bb1678956"
+      "sha256": "7f946b46601a906ed8b91f0deba6c61197ac801efbe3ef5eb518629d9dc93327"
     },
     "homologar-publicar-sicard.mp4": {
-      "bytes": 2566144,
-      "sha256": "a7075681551db523000dfab91c860daf9c2a24c6a0ed1140f2f851daee1923c1"
+      "bytes": 2563779,
+      "sha256": "60842cfa54312080379ee267a67df18c7ca3a30d3fcda894ecfc666bf4af9308"
     },
     "homologar-publicar-sicard_capa.jpg": {
       "bytes": 152234,
@@ -471,11 +471,11 @@
     },
     "homologar-publicar-sicard.vtt": {
       "bytes": 754,
-      "sha256": "17bf19db0d9e2c0759074aefaa83929ffd57796bcc47cc8308a144f6f0ac39bf"
+      "sha256": "2587da6b1fae7827336d67c53a80c732233894588f279c6b6e79bd948ff3dd7c"
     },
     "homologar-publicar-sicard.srt": {
       "bytes": 768,
-      "sha256": "af18ba1c18170fdde8ab3303a0362a4c98a7eecd068d41a303f55da27a624045"
+      "sha256": "240387dc80c59fb9b74c802842810f1ac0680c60f6ae87edc789fa33674238a8"
     },
     "03_tributando_camadas.mp4": {
       "bytes": 1377310,
@@ -542,5 +542,5 @@
       "sha256": "b062d481db5c2bbf6b397888c227aa9581795d001b9243505fd25da7cc47bfd3"
     }
   },
-  "diretorio_storage": "aplicacao/documentacao/tutoriais/20261211-1a371f8691c9e9f1"
+  "diretorio_storage": "aplicacao/documentacao/tutoriais/20261211-338fc816c26810ab"
 }

@@ -18,7 +18,7 @@
     criado_em: "Data de criação",
     cabecalho_objeto: "Cabeçalho do objeto",
     atributos: "Atributos",
-    hierarquizacao: "Hierarquização",
+    hierarquizacao: "Rodada de análise",
     fase_1: "Elegibilidade territorial",
     fase_2: "Favorabilidade territorial — município e rede rodoviária",
     fase_3: "Análise multicritério por atributos",
@@ -30,12 +30,11 @@
     executada: "Executada",
     status_fase1: "Resultado da Elegibilidade territorial",
     score_fase2: "Pontuação da Favorabilidade territorial — município e rede rodoviária",
-    score_fase3: "Pontuação da Análise multicritério por atributos",
-    score_final: "Pontuação final",
-    ranking_fase2: "Posição na Favorabilidade territorial — município e rede rodoviária",
-    ranking_fase3: "Posição na Análise multicritério por atributos",
-    posicao_final: "Posição final",
+    score_fase3: "Índice de avaliação multiatributo",
+    score_final: "Índice consolidado da análise multicritério",
+    objetos_ranqueados: "Demandas com índice consolidado",
   };
+  const camposOrdinais = new Set(["ranking", "ranking_fase2", "ranking_fase3", "posicao", "posicao_final"]);
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -76,7 +75,8 @@
     if (value && typeof value === "object") {
       const entries = Array.isArray(value)
         ? value.map((child, index) => [itemLabel(child, index), child, true])
-        : Object.entries(value).map(([childKey, child]) => [childKey, child, false]);
+        : Object.entries(value).filter(([childKey]) => !camposOrdinais.has(childKey))
+          .map(([childKey, child]) => [childKey, child, false]);
       const details = document.createElement("details");
       const summary = document.createElement("summary");
       const count = Array.isArray(value) ? `[${entries.length}]` : `{${entries.length}}`;

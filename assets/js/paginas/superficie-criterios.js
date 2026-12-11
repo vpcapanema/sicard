@@ -249,14 +249,14 @@ $("add").onclick = () => {
 };
 $("new").onclick = () => operation("Preparando nova configuração…", async () => { reset(); await loadCatalog(); });
 $("scale").onchange = () => operation("Carregando catálogo territorial…", async () => { reset(); await loadCatalog(); });
-$("hier").onchange = () => operation("Carregando superfícies da hierarquização…", async () => { reset(); await listSaved(); status("Selecione ou prepare uma superfície."); });
+$("hier").onchange = () => operation("Carregando superfícies da rodada de análise…", async () => { reset(); await listSaved(); status("Selecione ou prepare uma superfície."); });
 $("load").onclick = () => operation("Carregando a camada salva…", async () => {
   if (!$("saved").value) throw new Error("Selecione uma superfície salva.");
   await activate(await api(`${endpoint}/${$("saved").value}`)); status("Superfície carregada.");
 });
 $("save").onclick = () => operation("Preparando e salvando a camada no Storage. Aguarde a confirmação…", async () => {
   if (saved) throw new Error("Esta superfície já está salva. Inicie uma nova para alterar critérios.");
-  if (!$("hier").value || !$("name").value.trim() || !selection.length) throw new Error("Informe a hierarquização, o nome e ao menos uma variável.");
+  if (!$("hier").value || !$("name").value.trim() || !selection.length) throw new Error("Informe a rodada de análise, o nome e ao menos uma variável.");
   if (selection.some(c => !c.dimensao || !c.relacao)) throw new Error("Defina a dimensão e a relação de todas as variáveis.");
   const row = await api(endpoint, { method: "POST", body: JSON.stringify({
     hierarquizacao_id: $("hier").value, nome: $("name").value.trim(), territorialidade: $("scale").value,

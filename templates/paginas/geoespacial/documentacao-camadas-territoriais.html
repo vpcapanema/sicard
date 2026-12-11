@@ -92,7 +92,7 @@
   <section id="catalogo" class="secao-catalogo card card-catalogo">
     <h2>4. Catálogo efetivamente incorporado — {{ catalogo.get('atributos_setoriais', []) | length }} atributos setoriais</h2>
     <p>Conferido em {{ catalogo.get('conferido_em', 'não informado') }}. {{ catalogo.get('situacao', '') }}</p>
-    <p>São <strong>{{ originais | length }} originais e {{ combinados | length }} combinados setoriais</strong>. No catálogo municipal foram persistidos <strong>18 combinados, todos com 645/645 valores</strong>; o total municipal é de <strong>6.393 atributos (6.375 originais)</strong>. Persistência e cobertura conferidas não significam homologação para hierarquização.</p>
+    <p>São <strong>{{ originais | length }} originais e {{ combinados | length }} combinados setoriais</strong>. No catálogo municipal foram persistidos <strong>18 combinados, todos com 645/645 valores</strong>; o total municipal é de <strong>6.393 atributos (6.375 originais)</strong>. Persistência e cobertura conferidas não significam homologação para rodada de análise.</p>
     <p><a href="/config/catalogo-setorial-on-demand.json">Baixar catálogo de metadados (JSON)</a>. Cada linha conserva ID, campo, descrição oficial, período, fonte e fórmula quando derivada. A cobertura numérica é confirmada após a obtenção dos valores.</p>
     <div class="doc-territorial-table" role="region" aria-label="Catálogo setorial incorporado" tabindex="0">
       <table class="doc-territorial-catalogo">
@@ -103,7 +103,7 @@
           <tr id="atributo-{{ item.id }}">
             <th scope="row">{{ item.rotulo }}<br><code>{{ item.campo }}</code><br>ID: <code>{{ item.id }}</code><br>Campo original: <code>{{ item.detalhe.get('campo_original', item.chave) }}</code></th>
             <td>{{ item.origem }}<br>{{ item.ano }}<br>{{ item.tema }}<br>{{ item.unidade }}</td>
-            <td>{{ item.detalhe.get('definicao', '') }}<p><code>{{ item.detalhe.get('formula', 'Valor original da fonte; sem combinação SICARD.') }}</code></p><p>{{ item.detalhe.get('nota', '') }}</p>{% if item.origem == 'combinados' %}<strong>Não homologado para hierarquização.</strong>{% endif %}</td>
+            <td>{{ item.detalhe.get('definicao', '') }}<p><code>{{ item.detalhe.get('formula', 'Valor original da fonte; sem combinação SICARD.') }}</code></p><p>{{ item.detalhe.get('nota', '') }}</p>{% if item.origem == 'combinados' %}<strong>Não homologado para rodada de análise.</strong>{% endif %}</td>
             <td><a href="{{ item.url }}" rel="noopener noreferrer">{{ item.fonte }}</a><br><a href="{{ item.detalhe.dicionario }}" rel="noopener noreferrer">Dicionário IBGE</a><p>{% if item.cobertura is not none %}{{ item.cobertura }} / {{ catalogo.get('malha', {}).get('setores', 103319) }} códigos com valor numérico.{% else %}Cobertura numérica confirmada quando os valores forem carregados sob demanda.{% endif %}</p></td>
           </tr>
         {% endfor %}
@@ -141,7 +141,7 @@
     <h2>6. Limites atuais e pendências históricas</h2>
     <p>A prévia histórica de viabilidade antecede a estratégia atual de catálogo de metadados e consulta sob demanda. A inclusão de um atributo no catálogo não comprova que seus valores já estejam no banco, não cria índice social sintético nem elimina ausências e sigilos.</p>
     <dl>{% for item in matriz.get('nao_liberados', []) %}{% if item.indicador != 'Vulnerabilidade social setorial detalhada' %}<dt>{{ item.indicador }}</dt><dd>{{ item.pendencia }}</dd>{% endif %}{% endfor %}</dl>
-    <p>As 10 combinações setoriais permanecem sujeitas à validação de seus insumos. O ingresso na hierarquização continua dependendo de fundamentação do critério, auditoria e homologação conforme a metodologia vigente. Não há normalização 0–1, inversão de relação negativa ou homologação automática decorrente do carregamento.</p>
+    <p>As 10 combinações setoriais permanecem sujeitas à validação de seus insumos. O ingresso na rodada de análise continua dependendo de fundamentação do critério, auditoria e homologação conforme a metodologia vigente. Não há normalização 0–1, inversão de relação negativa ou homologação automática decorrente do carregamento.</p>
   </section>
     </div>
   </div>

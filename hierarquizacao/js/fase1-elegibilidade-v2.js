@@ -239,10 +239,10 @@ async function explorar(papel) {
 async function carregarHierarquizacoes() {
   const lista = await window.HierApi.listar();
   const select = node('hierarquizacao'), anterior = select.value;
-  select.replaceChildren(new Option('Selecione uma hierarquização', ''),
+  select.replaceChildren(new Option('Selecione uma rodada de análise', ''),
     ...lista.map(item => new Option(`${item.codigo} — ${item.nome}`, item.codigo)));
   select.value = anterior;
-  node('status').textContent = `${lista.length} hierarquização(ões) disponível(is).`;
+  node('status').textContent = `${lista.length} rodada(s) de análise disponível(is).`;
 }
 async function selecionarHierarquizacao(codigo) {
   if (!codigo) {
@@ -250,17 +250,17 @@ async function selecionarHierarquizacao(codigo) {
     render();
     return;
   }
-  await ocupar('Carregando a hierarquização e suas geometrias.', async () => {
+  await ocupar('Carregando a rodada de análise e suas geometrias.', async () => {
     try {
-      if (state.origemEntrada === 'camadas') throw new Error('Limpe a seleção de entrada antes de selecionar uma hierarquização.');
+      if (state.origemEntrada === 'camadas') throw new Error('Limpe a seleção de entrada antes de selecionar uma rodada de análise.');
       const dados = await window.HierApi.obter(codigo);
       const objetos = dados.dados_hierarquizacao?.objetos ?? dados.objetos;
-      if (!objetos?.length) throw new Error('A hierarquização não contém demandas.');
+      if (!objetos?.length) throw new Error('A rodada de análise não contém demandas.');
       if (!['plano','programa','projeto'].includes(dados.tipo_demanda)) throw new Error('Tipo de demanda não reconhecido.');
       const camadas = [];
       for (const objeto of objetos) {
         const cab = objeto.cabecalho_objeto || objeto;
-        if (!cab.codigo) throw new Error('Há demanda sem código; confira o cadastro da hierarquização.');
+        if (!cab.codigo) throw new Error('Há demanda sem código; confira o cadastro da rodada de análise.');
         node('status').textContent = `Recuperando geometria ${camadas.length + 1} de ${objetos.length}: ${cab.codigo}`;
         const resposta = await json(`/cadastro-geometrias/${dados.tipo_demanda}?codigo=${encodeURIComponent(cab.codigo)}&metadados=true`);
         const camada = resposta.itens.find(item => item.codigo === cab.codigo);
@@ -374,7 +374,7 @@ async function calcularElegibilidade() {
       processo.sucesso({title:'Camada de saída produzida',
         message:`${resultado.nome} gravada no storage e adicionada à bancada.`,
         detail:resultado.arquivo + (resultado.elegibilidade?.hierarquizacao
-          ? ` · Saída vinculada à hierarquização ${resultado.elegibilidade.hierarquizacao}. Confira os nomes para consultar os resultados; o PDF será gerado ao exportar ou registrar a fase.` : '')});
+          ? ` · Saída vinculada à rodada de análise ${resultado.elegibilidade.hierarquizacao}. Confira os nomes para consultar os resultados; o PDF será gerado ao exportar ou registrar a fase.` : '')});
     }
     avisar(`${concluidas.length} camada(s) de saída produzida(s) e adicionada(s) à bancada: ${concluidas.join(', ')}.`, 'success');
   } catch (erro) {
@@ -447,7 +447,7 @@ async function enviar() {
     if (!camadas.length) throw new Error('Marque pelo menos uma camada na prévia.');
     if (candidato.entrada.length && (new Set(candidato.entrada.map(c => c.origemEntrada)).size !== 1 ||
         candidato.entrada.some(c => !['camadas','hierarquizacao'].includes(c.origemEntrada)))) {
-      throw new Error('A entrada deve vir somente das camadas selecionadas ou de uma hierarquização, nunca das duas origens.');
+      throw new Error('A entrada deve vir somente das camadas selecionadas ou de uma rodada de análise, nunca das duas origens.');
     }
     const daHierarquizacao = candidato.entrada[0]?.origemEntrada === 'hierarquizacao';
     const codigoHierarquizacao = daHierarquizacao ? candidato.entrada[0].geojson.features[0].properties.hierarquizacao : null;
@@ -456,7 +456,7 @@ async function enviar() {
       if (grupoHierarquizacao?.codigo !== codigoHierarquizacao || candidato.entrada.length !== grupoHierarquizacao?.demandas.length ||
           candidato.entrada.some(c => !grupoHierarquizacao.demandas.includes(c.id) ||
             c.geojson.features[0].properties.hierarquizacao !== codigoHierarquizacao)) {
-        throw new Error('Envie todas as demandas da hierarquização para a prévia e mantenha todas marcadas para gerar uma única camada do grupo.');
+        throw new Error('Envie todas as demandas da rodada de análise para a prévia e mantenha todas marcadas para gerar uma única camada do grupo.');
       }
     }
     for (const papel of Object.keys(papeis)) validarPapeis(papel, candidato[papel]);
@@ -464,7 +464,7 @@ async function enviar() {
     const confirmado = await window.ProcessFeedback.confirmar({
       title:'Enviar prévia para a bancada',
       message:`Enviar ${camadas.length} camada(s): ${camadas.map(c => c.nome).join(', ')}?`,
-      warning:`Este envio substitui o conjunto anteriormente enviado por esta página pelas camadas marcadas na prévia. Camadas desmarcadas deixam esse conjunto. ${daHierarquizacao ? `As ${candidato.entrada.length} demandas da hierarquização ${codigoHierarquizacao} serão reunidas em um único GeoPackage, na camada demandas, preservando os registros e atributos individuais, sem dissolver demandas diferentes. ` : ''}${parametros ? `Demandas: pontos/multipontos recebem raio de ${parametros.buffer_ponto_m} m; linhas/multilinhas, ${parametros.buffer_linha_m} m de cada lado, em ${parametros.crs_metrico}, com ${parametros.segmentos_quadrante} segmentos por quadrante. Polígonos não recebem buffer. Saída: Polygon/MultiPolygon em ${parametros.crs_saida}, com reparo MakeValid e consolidação por feição. Os arquivos derivados integrais serão usados nos cálculos; as fontes e as bases de risco/restrição não serão alteradas.` : ''} Não calcula elegibilidade nem homologa os dados.`,
+      warning:`Este envio substitui o conjunto anteriormente enviado por esta página pelas camadas marcadas na prévia. Camadas desmarcadas deixam esse conjunto. ${daHierarquizacao ? `As ${candidato.entrada.length} demandas da rodada de análise ${codigoHierarquizacao} serão reunidas em um único GeoPackage, na camada demandas, preservando os registros e atributos individuais, sem dissolver demandas diferentes. ` : ''}${parametros ? `Demandas: pontos/multipontos recebem raio de ${parametros.buffer_ponto_m} m; linhas/multilinhas, ${parametros.buffer_linha_m} m de cada lado, em ${parametros.crs_metrico}, com ${parametros.segmentos_quadrante} segmentos por quadrante. Polígonos não recebem buffer. Saída: Polygon/MultiPolygon em ${parametros.crs_saida}, com reparo MakeValid e consolidação por feição. Os arquivos derivados integrais serão usados nos cálculos; as fontes e as bases de risco/restrição não serão alteradas.` : ''} Não calcula elegibilidade nem homologa os dados.`,
       confirmLabel:'Enviar para a bancada',
     });
     if (!confirmado) { avisar('Envio cancelado. A bancada foi mantida.'); return; }
@@ -505,7 +505,7 @@ async function enviar() {
               auditoria.total_demandas!==candidato.entrada.length ||
               origens.length!==candidato.entrada.length || new Set(origens).size!==origens.length ||
               candidato.entrada.some(c => !origens.includes(c.id))) {
-            throw new Error('O servidor não confirmou todas as demandas da hierarquização na camada única do GeoPackage.');
+            throw new Error('O servidor não confirmou todas as demandas da rodada de análise na camada única do GeoPackage.');
           }
         }
         derivada={...resposta, nome:fonte.nome, origemEntrada:fonte.origemEntrada,
@@ -539,7 +539,7 @@ async function enviar() {
     processo.concluirTarefa(tarefas[3]);
     const totalEnviado=Object.values(candidato).flat().length;
     processo.sucesso({title:'Camadas enviadas à bancada',message:`${totalEnviado} camada(s) enviada(s), incluindo ${entradas.length} arquivo(s) integral(is) de demandas poligonais. ${daHierarquizacao ? `${fontesEntrada[0].fontesElegibilidade.length} demandas reunidas em um único GeoPackage e uma única camada demandas. ` : ''}Bases de risco e restrição preservadas. A prévia continua mostrando as fontes originais. Nenhum cálculo ou homologação foi executado.`});
-    avisar(`${totalEnviado} camada(s) enviada(s) à bancada, com os papéis de entrada, restrição e risco preservados.${daHierarquizacao ? ' Demandas da hierarquização reunidas em uma única camada de GeoPackage.' : ''}`, 'success');
+    avisar(`${totalEnviado} camada(s) enviada(s) à bancada, com os papéis de entrada, restrição e risco preservados.${daHierarquizacao ? ' Demandas da rodada de análise reunidas em uma única camada de GeoPackage.' : ''}`, 'success');
   });
 }
 async function salvarLista(papel) {
@@ -595,7 +595,7 @@ node('calcular').onclick = calcularElegibilidade;
 node('hierarquizacao').onchange = event => selecionarHierarquizacao(event.target.value);
 window.SLTAdminAuth.requireAuth();
 render();
-await ocupar('Carregando hierarquizações.', async () => {
+await ocupar('Carregando rodadas de análise.', async () => {
   await carregarHierarquizacoes();
 });
 const codigo = new URLSearchParams(location.search).get('codigo');

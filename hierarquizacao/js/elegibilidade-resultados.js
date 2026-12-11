@@ -197,7 +197,7 @@ export function criarResultados({avisar, aoOcupar, analise='elegibilidade'}) {
       : `Resultados parciais: ${modelo.concluidas} de ${modelo.previstas} entradas. O PDF identificará essa condição.`;
     informar(mensagem);
     if (modelo.relatorios_hierarquizacao?.length) {
-      informar(mensagem + ` PDF gravado no Storage. Use Registrar resultados da fase para efetivar a Fase ${favorabilidade ? 2 : 1} na hierarquização.`);
+      informar(mensagem + ` PDF gravado no Storage. Use Registrar resultados da fase para efetivar a Fase ${favorabilidade ? 2 : 1} na rodada de análise.`);
     }
     if (favorabilidade) {
       const itens = sobreposicoesDaAnalise(modelo.entradas);

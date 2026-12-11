@@ -172,7 +172,7 @@
       controles: [{ id: 'atualizar', icone: 'fa-arrows-rotate', titulo: 'Atualizar lista de julgamentos', ao: () => carregarJulgamentos(true) }],
       colunas: [
         { titulo: 'Julgamento', texto: j => j.nome || j.hierarquizacao_nome || j.id },
-        { titulo: 'Hierarquização', texto: j => j.hierarquizacao_nome || j.hierarquizacao_codigo || '' },
+        { titulo: 'Rodada de análise', texto: j => j.hierarquizacao_nome || j.hierarquizacao_codigo || '' },
         { titulo: 'Situação', texto: j => SITUACAO_JULGAMENTO[j.status] || j.status },
         { titulo: 'Enviadas', texto: j => razao(j.total_respostas || 0, convidados(j)), ordem: j => (j.total_respostas || 0) / Math.max(1, convidados(j)), html: j => razaoHtml(j.total_respostas || 0, convidados(j)) },
         { titulo: 'Em preenchimento', texto: j => razao(j.respostas_em_preenchimento || 0, convidados(j)), ordem: j => (j.respostas_em_preenchimento || 0) / Math.max(1, convidados(j)), html: j => razaoHtml(j.respostas_em_preenchimento || 0, convidados(j)) },
@@ -500,7 +500,7 @@
     S.salvando = true;
     try {
       const oficial = homologada();
-      if (!(await ProcessFeedback.confirmar({ title: 'Homologar análise', message: 'Confirmar “' + analise.nome + '” (' + analise.codigo + ') como referência de pesos desta hierarquização?' + (oficial ? ' Ela substituirá a análise homologada atual (' + oficial.codigo + ').' : ''), confirmLabel: 'Homologar' }))) return;
+      if (!(await ProcessFeedback.confirmar({ title: 'Homologar análise', message: 'Confirmar “' + analise.nome + '” (' + analise.codigo + ') como referência de pesos desta rodada de análise?' + (oficial ? ' Ela substituirá a análise homologada atual (' + oficial.codigo + ').' : ''), confirmLabel: 'Homologar' }))) return;
       const proc = ProcessFeedback.iniciarCadastro({ title: 'Homologar análise', tasks: ['Aguardando confirmação do servidor'] });
       proc.tarefaAtual('Aguardando confirmação do servidor');
       let confirmada = false;
@@ -508,7 +508,7 @@
         await api(BASE + '/analises/' + encodeURIComponent(id) + '/homologar', { method: 'POST' });
         confirmada = true; proc.concluirTarefa('Aguardando confirmação do servidor');
         await recarregarEspaco();
-        proc.sucesso({ title: 'Análise homologada', message: 'Os pesos desta análise passam a ser usados na fase 3 da hierarquização vinculada.' });
+        proc.sucesso({ title: 'Análise homologada', message: 'Os pesos desta análise passam a ser usados na fase 3 da rodada de análise vinculada.' });
       } catch (erro) {
         if (confirmada) proc.sucesso({ _status: 'partial', title: 'Homologada; tela não atualizada', message: 'O servidor confirmou a homologação, mas a mesa não foi atualizada: ' + erro.message + '. Recarregue a página.' });
         else proc.erro({ message: erro.message, status: erro.status, method: erro.method, url: erro.url, body: erro.body });
@@ -523,7 +523,7 @@
     const nomes = (ambiente.criterios || []).map(M.nomeCriterio), livro = XLSX.utils.book_new();
     const folha = (nome, linhas) => XLSX.utils.book_append_sheet(livro, XLSX.utils.aoa_to_sheet(linhas), nome);
     folha('Parâmetros', [
-      ['Julgamento', ambiente.nome || ambiente.id], ['Hierarquização', ambiente.hierarquizacao_nome || ambiente.hierarquizacao_codigo || ''], ['Método de agregação', M.ROTULO_METODO[S.metodo]],
+      ['Julgamento', ambiente.nome || ambiente.id], ['Rodada de análise', ambiente.hierarquizacao_nome || ambiente.hierarquizacao_codigo || ''], ['Método de agregação', M.ROTULO_METODO[S.metodo]],
       ['RC máximo individual', S.rcMaximo], ['Excluir respostas inconsistentes', S.excluir ? 'Sim' : 'Não'], ['Respostas incluídas', r.incluidas.length + ' de ' + S.enviadas.length],
       ['λmax', r.analise ? r.analise.lambdaMax : ''], ['IC', r.analise ? r.analise.ic : ''], ['IA', r.analise ? r.analise.ri : ''], ['RC', r.analise ? r.analise.rc : ''],
       ['Consistente', r.analise ? (r.consistente ? 'Sim' : 'Não') : ''], ['Gerado em', new Date().toLocaleString('pt-BR')],

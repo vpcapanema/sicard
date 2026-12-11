@@ -389,7 +389,7 @@ def _grafico_global(dados, cores):
     ax.invert_yaxis()
     ax.set_xlim(0, maximo * 1.14)
     ax.xaxis.set_major_formatter(lambda v, _: _pct(v, 0))
-    ax.set_title('Ranking dos pesos globais dos critérios', fontsize=8, color='#003b5a', fontweight='bold', loc='left')
+    ax.set_title('Pesos globais dos critérios', fontsize=8, color='#003b5a', fontweight='bold', loc='left')
     _limpar(ax)
     ax.tick_params(axis='y', length=0)
     from matplotlib.lines import Line2D
@@ -464,7 +464,7 @@ def _secao_resultados(e, dados, cores):
                       Spacer(1, 3),
                       estilo._p(e, 'Peso local: peso do critério dentro da própria dimensão (soma 100% em cada dimensão).'
                                 + nota_unico, 'nota')]),
-        PageBreak(), estilo._p(e, '4.3 Ranking global dos critérios', 'h2'),
+        PageBreak(), estilo._p(e, '4.3 Pesos globais dos critérios', 'h2'),
         _grafico_global(dados, cores), Spacer(1, 8),
         _tabela_ranking(e, dados), Spacer(1, 3),
         estilo._p(e, 'Peso global = peso do critério × peso da dimensão. A soma dos pesos globais é 100%.' + nota_unico, 'nota'),

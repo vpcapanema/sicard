@@ -250,17 +250,17 @@ async function enviarPrevia(papel) {
 }
 async function selecionarHierarquizacao(codigo) {
   if (!codigo) { limparEntrada(); render(); return; }
-  await ocupar('Carregando geometrias da hierarquização.', async iniciar => {
+  await ocupar('Carregando geometrias da rodada de análise.', async iniciar => {
     const tarefas = ['Consultar rodada','Recuperar geometrias cadastradas'];
-    const {processo, conferir} = iniciar('Preparar entrada da hierarquização', tarefas);
+    const {processo, conferir} = iniciar('Preparar entrada da rodada de análise', tarefas);
     try {
-      if (state.origemEntrada === 'camadas') throw new Error('Limpe a seleção de entrada antes de selecionar uma hierarquização.');
+      if (state.origemEntrada === 'camadas') throw new Error('Limpe a seleção de entrada antes de selecionar uma rodada de análise.');
       processo.tarefaAtual(tarefas[0]);
       const dados = await window.HierApi.obter(codigo);
       const fases = dados.dados_hierarquizacao?.cabecalho_grupo?.fases_a_executar ?? [1,2,3];
-      if (!fases.includes(2)) throw new Error('A Fase 2 não faz parte desta hierarquização.');
+      if (!fases.includes(2)) throw new Error('A Fase 2 não faz parte desta rodada de análise.');
       const objetos = dados.dados_hierarquizacao?.objetos ?? dados.objetos;
-      if (!objetos?.length) throw new Error('A hierarquização não contém demandas.');
+      if (!objetos?.length) throw new Error('A rodada de análise não contém demandas.');
       if (!['plano','programa','projeto'].includes(dados.tipo_demanda)) throw new Error('Tipo de demanda não reconhecido.');
       conferir();
       processo.concluirTarefa(tarefas[0]);
@@ -268,7 +268,7 @@ async function selecionarHierarquizacao(codigo) {
       const camadas = [];
       for (const objeto of objetos) {
         const cab = objeto.cabecalho_objeto || objeto;
-        if (!cab.codigo) throw new Error('Há demanda sem código na hierarquização.');
+        if (!cab.codigo) throw new Error('Há demanda sem código na rodada de análise.');
         processo.detalhe(`Recuperando ${camadas.length + 1} de ${objetos.length}: ${cab.codigo}`);
         const resposta = await json(`/cadastro-geometrias/${dados.tipo_demanda}?codigo=${encodeURIComponent(cab.codigo)}&metadados=true`);
         const camada = resposta.itens.find(item => item.codigo === cab.codigo);
@@ -294,7 +294,7 @@ async function selecionarHierarquizacao(codigo) {
       hierarquizacao = dados;
       processo.concluirTarefa(tarefas[1]);
       processo.sucesso({title:'Entrada selecionada', message:`${camadas.length} demanda(s) com geometrias cadastradas. Envie para a prévia.`});
-      avisar('Hierarquização selecionada. A prévia e a bancada ainda não foram alteradas.');
+      avisar('Rodada de análise selecionada. A prévia e a bancada ainda não foram alteradas.');
     } catch (erro) { node('hierarquizacao').value = hierarquizacao?.codigo || ''; throw erro; }
   });
 }
@@ -346,7 +346,7 @@ async function calcularFavorabilidade() {
     const grupo = conjunto.entrada[0]?.grupoHierarquizacao;
     if (grupo && (conjunto.entrada.length !== grupo.demandas ||
         conjunto.entrada.some(c => c.grupoHierarquizacao?.codigo !== grupo.codigo)))
-      throw new Error('Mantenha todas as demandas da hierarquização visíveis na bancada para processar o grupo completo.');
+      throw new Error('Mantenha todas as demandas da rodada de análise visíveis na bancada para processar o grupo completo.');
     if (!await window.ProcessFeedback.confirmar({
       title:'Executar favorabilidade territorial',
       message:`Processar ${conjunto.entrada.length} demanda(s), ${conjunto.grade.length} superfície(s) de grade e ${conjunto.rede.length} de rede?`,
@@ -422,7 +422,7 @@ async function enviarBancada() {
     const grupo = candidato.entrada[0]?.grupoHierarquizacao;
     if (grupo && (candidato.entrada.length !== grupo.demandas ||
         candidato.entrada.some(c => c.grupoHierarquizacao?.codigo !== grupo.codigo))) {
-      throw new Error('Mantenha todas as demandas da hierarquização marcadas para enviar o grupo completo à bancada.');
+      throw new Error('Mantenha todas as demandas da rodada de análise marcadas para enviar o grupo completo à bancada.');
     }
     for (const papel of Object.keys(papeis)) validarPapeis(papel, candidato[papel]);
     if (!await window.ProcessFeedback.confirmar({
@@ -515,12 +515,12 @@ $('#ea-staging-confirmar').onclick = enviarBancada;
 node('calcular').onclick = calcularFavorabilidade;
 window.SLTAdminAuth.requireAuth();
 render();
-await ocupar('Carregando hierarquizações.', async () => {
+await ocupar('Carregando rodadas de análise.', async () => {
   const lista = (await window.HierApi.listar()).filter(item =>
     (item.dados_hierarquizacao?.cabecalho_grupo?.fases_a_executar ?? [1,2,3]).includes(2));
-  node('hierarquizacao').replaceChildren(new Option('Selecione uma hierarquização',''),
+  node('hierarquizacao').replaceChildren(new Option('Selecione uma rodada de análise',''),
     ...lista.map(item => new Option(`${item.codigo} — ${item.nome}`,item.codigo)));
-  node('status').textContent = `${lista.length} hierarquização(ões) com Fase 2 disponível(is).`;
+  node('status').textContent = `${lista.length} rodada(s) com Fase 2 disponível(is).`;
 });
 const codigo = new URLSearchParams(location.search).get('codigo');
 if (codigo && [...node('hierarquizacao').options].some(item => item.value === codigo)) {

@@ -54,7 +54,7 @@
     julgamento_projetos: "Julgamentos dos projetos",
     pesos_projetos: "Pesos dos projetos",
     grupo_id: "Grupo comparável",
-    dados_hierarquizacao: "Dados completos da hierarquização",
+    dados_hierarquizacao: "Dados completos da rodada de análise",
     relatorio_fase1: "Relatório da Elegibilidade territorial",
     relatorio_fase2: "Relatório da Favorabilidade territorial — município e rede rodoviária",
     relatorio_fase3: "Relatório da Análise multicritério por atributos",
@@ -132,7 +132,7 @@
     mensagem: "Mensagem", modelo: "Modelo", geoprocessamento: "Geoprocessamento",
     portal: "Portal", favorito: "Favorito", servico: "Serviço", produto: "Produto",
     regra: "Regra", classificacao: "Classificação", rodada: "Rodada",
-    validacao: "Validação", hierarquizacao: "Hierarquização", portfolio_: "Portfólio",
+    validacao: "Validação", hierarquizacao: "Rodada de análise", portfolio_: "Portfólio",
   };
   const TABELA_ALIAS = {
     categoria_extracao_atributos: "Categorias de Extração de Atributos",
@@ -147,7 +147,7 @@
     dom_status_demanda: "Status da Demanda",
     dom_status_demanda_transicao: "Transições de Status da Demanda",
     dom_tipo_demanda: "Tipos de Demanda",
-    hierarquizacao_portfolio: "Portfólio de Hierarquização",
+    hierarquizacao_portfolio: "Portfólio de Rodada de análise",
     config_multicriterio_portfolio: "Configuração Multicritério do Portfólio",
     config_multicriterio_avulsa: "Configuração Multicritério Avulsa",
     modelo_geoprocessamento: "Modelos de Geoprocessamento",
@@ -169,12 +169,12 @@
     mensagem_execucao: "Mensagens de Execução", execucao_etapa: "Etapas de Execução",
     produto_fonte: "Fontes do Produto",
     dom_atributo_objeto: "Atributos do Objeto",
-    dom_status_hierarquizacao: "Status da Hierarquização",
-    dom_status_hierarquizacao_transicao: "Transições de Status da Hierarquização",
+    dom_status_hierarquizacao: "Status da Rodada de análise",
+    dom_status_hierarquizacao_transicao: "Transições de Status da Rodada de análise",
     projeto_geometria_historico: "Histórico de geometrias das demandas",
   };
   // Rótulo curto do esquema para a etiqueta ao lado do nome, no grupo de domínios.
-  const ESQUEMA_BADGE = { hierarquizacao_demandas: "Hierarquização" };
+  const ESQUEMA_BADGE = { hierarquizacao_demandas: "Rodada de análise" };
   function aliasEsquema(nome) { return ESQUEMA_ALIAS[nome] || humanize(nome); }
   function aliasTabela(nome) {
     if (TABELA_ALIAS[nome]) return TABELA_ALIAS[nome];

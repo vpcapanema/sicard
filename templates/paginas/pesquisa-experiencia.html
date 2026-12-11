@@ -71,9 +71,9 @@
           </select>
         </label>
         {% else %}
-        <label>Hierarquização <span aria-hidden="true">*</span>
+        <label>Rodada de análise <span aria-hidden="true">*</span>
           <select name="hierarquizacao_id" required{% if not hierarquizacoes %} disabled{% endif %}>
-            <option value="">Selecione a hierarquização</option>
+            <option value="">Selecione a rodada de análise</option>
             {% for hierarquizacao in hierarquizacoes %}
             <option value="{{ hierarquizacao.id }}">{{ hierarquizacao.nome }} — {{ hierarquizacao.codigo }}</option>
             {% endfor %}
@@ -92,7 +92,7 @@
         </label>
       </div>
       {% if not pesquisa_ahp and not hierarquizacoes %}
-      <p class="escala-ajuda" role="status">{{ "A lista de hierarquizações está indisponível. Recarregue a página para tentar novamente." if hierarquizacoes_indisponiveis else "Nenhuma rodada de análise está disponível para seleção." }}</p>
+      <p class="escala-ajuda" role="status">{{ "A lista de rodadas de análise está indisponível. Recarregue a página para tentar novamente." if hierarquizacoes_indisponiveis else "Nenhuma rodada de análise está disponível para seleção." }}</p>
       {% endif %}
       <label>{{ "Qual recurso do formulário você mais utilizou?" if pesquisa_ahp else "Qual funcionalidade você mais utiliza?" }} <span class="opcional">Opcional</span>
         <input type="text" name="funcionalidade_mais_utilizada" maxlength="200">

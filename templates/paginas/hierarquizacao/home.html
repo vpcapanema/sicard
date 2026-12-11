@@ -38,7 +38,7 @@
         </h1>
         <p class="standard-page-hero__eyebrow">Análise Multicritério Interativa</p>
         <p class="standard-page-hero__description">
-          Selecione um agrupamento de demandas salvo para criar uma rodada e acompanhe as hierarquizações registradas no MAD.
+          Selecione um agrupamento de demandas salvo para criar uma rodada e acompanhe as rodadas de análise registradas no MAD.
         </p>
       </section>
 
@@ -50,7 +50,7 @@
           <i class="fas fa-table" aria-hidden="true"></i><span>Rodadas de análise realizadas</span>
         </div>
         <div class="ahp-section-body">
-          {% set filtro_prefixo = "hier-filter" %}{% set filtro_rotulo = "Filtrar hierarquizações" %}{% include "componentes/filtro_tabela.html" %}
+          {% set filtro_prefixo = "hier-filter" %}{% set filtro_rotulo = "Filtrar rodadas de análise" %}{% include "componentes/filtro_tabela.html" %}
           <div id="hier-loading">Carregando…</div>
           <div
             id="hier-error"
@@ -60,7 +60,7 @@
             <table class="admin-table hier-register-table">
               <thead>
                 <tr>
-                  <th class="col-select" scope="col"><input type="checkbox" id="hier-select-all" aria-label="Selecionar todas as hierarquizações filtradas"></th>
+                  <th class="col-select" scope="col"><input type="checkbox" id="hier-select-all" aria-label="Selecionar todas as rodadas de análise filtradas"></th>
                   <th>Situação</th>
                   <th>Código da rodada de análise</th>
                   <th>ID Julgamento</th>
@@ -82,7 +82,7 @@
                   <th>Última atualização</th>
                   <th>Tipo de demanda</th>
                   <th>Grupo comparável</th>
-                  <th>Dados completos da hierarquização</th>
+                  <th>Dados completos da rodada de análise</th>
                 </tr>
               </thead>
               <tbody id="hier-tbody">
@@ -98,7 +98,7 @@
               </tbody>
             </table>
           </div>
-          <div class="admin-bulk-actions hier-bulk-actions standard-table-actions" id="hier-bulk-actions" aria-label="Ações em lote sobre as hierarquizações">
+          <div class="admin-bulk-actions hier-bulk-actions standard-table-actions" id="hier-bulk-actions" aria-label="Ações em lote sobre as rodadas de análise">
             <button type="button" class="admin-icon-btn" id="hier-bulk-view" title="Visualizar selecionada" aria-label="Visualizar selecionada" disabled><i class="fas fa-eye" aria-hidden="true"></i><span class="sr-only">Visualizar</span></button>
             <button type="button" class="admin-icon-btn" id="hier-bulk-edit" title="Editar selecionadas" disabled>
               <i class="fas fa-pen" aria-hidden="true"></i><span class="sr-only">Editar</span>
@@ -113,7 +113,7 @@
               <i class="fas fa-trash" aria-hidden="true"></i><span class="sr-only">Excluir</span>
             </button>
           </div>
-          <div class="admin-table-footer"><nav id="hier-pagination" class="admin-pagination" aria-label="Paginar hierarquizações"></nav>
+          <div class="admin-table-footer"><nav id="hier-pagination" class="admin-pagination" aria-label="Paginar rodadas de análise"></nav>
           <p id="hier-filter-count" class="admin-table-summary" aria-live="polite"></p></div>
         </div>
       </section>
@@ -155,7 +155,7 @@
                 <span class="ahp-subsection-num">2</span>
                 <h2 id="hier-agrupamento-titulo">Agrupamento</h2>
               </div>
-              <p class="hier-instrucao"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>As demandas são selecionadas e salvas na página Agrupamento de Demandas. Escolha aqui o grupo que será usado como universo desta hierarquização.</span></p>
+              <p class="hier-instrucao"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>As demandas são selecionadas e salvas na página Agrupamento de Demandas. Escolha aqui o grupo que será usado como universo desta rodada de análise.</span></p>
               <div class="hier-agrupamento-controles">
                 <label class="process-field" for="hier-agrupamento">
                   <span>Selecione um agrupamento *</span>
@@ -186,7 +186,7 @@
     <section class="ahp-subcard cadastro-card card-matriz-de-premissas-e-criterios secao-matriz-de-premissas-e-criterios">
       <div class="ahp-subsection-title"><span class="ahp-subsection-num">4</span><h2>Matriz de premissas e critérios</h2></div>
       <div class="ahp-section-body">
-        <p class="hier-instrucao"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Selecione uma única matriz cadastrada ou cadastre um novo arquivo. A hierarquização será associada à matriz pelo seu identificador, permitindo reutilizar a mesma matriz nos julgamentos.</span></p>
+        <p class="hier-instrucao"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Selecione uma única matriz cadastrada ou cadastre um novo arquivo. A rodada de análise será associada à matriz pelo seu identificador, permitindo reutilizar a mesma matriz nos julgamentos.</span></p>
         <div id="hier-matrix-picker">{% include "componentes/_seletor_matriz_criterios.html" %}</div>
         <div class="hier-matriz-controles">
           <a href="/public/documentacao/matrizes/Modelo_Matriz_Criterios_Premissas_SLT.xlsx" data-sicard-download download="Modelo_Matriz_Criterios_Premissas_SLT.xlsx" class="btn btn-secondary btn-sm"><i class="fas fa-file-excel" aria-hidden="true"></i> Baixar modelo XLSX</a>
@@ -221,7 +221,7 @@
     <div id="modal-relatorios" class="json-modal-backdrop hidden" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-relatorios-title">
       <div class="json-modal">
         <header class="json-modal-head">
-          <h2 id="modal-relatorios-title" data-modal-title>Relatório da hierarquização</h2>
+          <h2 id="modal-relatorios-title" data-modal-title>Relatório da rodada de análise</h2>
           <button class="json-modal-close" data-modal-close aria-label="Fechar"><i class="fas fa-xmark" aria-hidden="true"></i></button>
         </header>
         <div class="json-modal-body" data-modal-body></div>

@@ -30,7 +30,7 @@
   <section class="card ahp-step-section ami-panel" aria-labelledby="pendencias-contexto-titulo">
     <div class="ahp-section-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span id="pendencias-contexto-titulo">Contextualização</span></div>
     <div class="ahp-section-body">
-      <p class="form-help">Nas pendências de atributos da demanda, somente demandas da fase 3 da hierarquização com atributos não preenchidos aparecem automaticamente. Registre a solicitação e salve a mensagem antes de abrir a prévia.</p>
+      <p class="form-help">Nas pendências de atributos da demanda, somente demandas da fase 3 da rodada de análise com atributos não preenchidos aparecem automaticamente. Registre a solicitação e salve a mensagem antes de abrir a prévia.</p>
       <p class="form-help">Selecione uma solicitação e abra a prévia abaixo da tabela. Apenas “Enviar notificação” realiza o envio. Aceitação SMTP não confirma entrega; ausência de confirmação não significa que o e-mail não foi aberto. O cumprimento depende do atendimento da pendência, não do e-mail.</p>
       <a href="/restrict/complementacao/">Abrir atendimento das complementações</a>
     </div>
@@ -38,7 +38,7 @@
   <p id="pendencias-feedback" role="status" aria-live="polite">Carregando solicitações…</p>
   {% for chave, rotulo, titulo in [
     ("cadastro", "Tabela de Pendências de Cadastro e Geometria", "Pendências Cadastrais e de Geometria"),
-    ("atributos", "Tabela de Pendências de Atributos da Demanda", "Pendências da Fase 3 da Hierarquização - Atributos de Demanda")
+    ("atributos", "Tabela de Pendências de Atributos da Demanda", "Pendências da Fase 3 da Rodada de análise - Atributos de Demanda")
   ] %}
   <h2 class="pendencias-grupo-titulo" id="pendencias-{{ chave }}-titulo">{{ titulo }}</h2>
   <section class="card ahp-step-section ami-panel standard-table-section" data-access-module="{{ 'mad' if chave == 'atributos' else 'mocad' }}" id="pendencias-{{ chave }}" aria-labelledby="pendencias-{{ chave }}-titulo">
@@ -56,7 +56,7 @@
               <th class="col-select"><input type="checkbox" data-select-all aria-label="Selecionar todos os registros filtrados"></th>
               <th hidden>Tipo</th><th>Código</th><th>Nome da demanda</th><th>Categorias</th>
               <th>Status da notificação</th>
-              {% if chave == "atributos" %}<th hidden>Atributos pendentes</th><th hidden>Hierarquização</th>{% endif %}
+              {% if chave == "atributos" %}<th hidden>Atributos pendentes</th><th hidden>Rodada de análise</th>{% endif %}
               <th>Solicitante da demanda</th><th>E-mail do representante</th><th hidden>Cadastro solicitado em</th>
               <th hidden>Notificado por</th><th hidden>Notificado em</th><th hidden>Destinatário</th>
               <th hidden>Entrega do e-mail</th><th hidden>Abertura do e-mail</th><th hidden>Parecer técnico (PDF)</th>

@@ -56,17 +56,17 @@
     const geojson = hierarquizacaoParaGeoJson(h);
     if (!geojson.features.length) return;
     const id = `hier_${codigoCurto(h.codigo)}`;
-    const nome = `Hierarquização · ${h.nome || h.codigo}`;
+    const nome = `Rodada de análise · ${h.nome || h.codigo}`;
     comBancada((gpApp) => {
       try {
         gpApp.adicionarCamadaGeoJsonEmMemoria(id, nome, geojson, {
           tipo: "vetorial (memória)",
-          origem: "Hierarquização — Favorabilidade territorial — município e rede rodoviária",
+          origem: "Rodada de análise — Favorabilidade territorial — município e rede rodoviária",
           geometria_tipo: "Point",
           simbologia: "status",
         });
       } catch (e) {
-        console.warn("Falha ao adicionar hierarquização na bancada", e);
+        console.warn("Falha ao adicionar rodada de análise na bancada", e);
       }
     });
   }
@@ -92,7 +92,7 @@
     window.SLTGeoprocessamento?.sincronizarAlternativas?.();
     const layer = $("gp-demandas-fase2");
     if (!h) {
-      // O rótulo do próprio seletor já pede a hierarquização; repetir aqui só enchia o card.
+      // O rótulo do próprio seletor já pede a rodada de análise; repetir aqui só enchia o card.
       if (layer) layer.innerHTML = "";
       return;
     }
@@ -165,7 +165,7 @@
       moverControlesParaCards();
       hierarquizacoes = await HierApi.listar();
       const elegiveis = hierarquizacoes.filter((item) => (item.dados_hierarquizacao?.cabecalho_grupo?.fases_a_executar || [1, 2, 3]).includes(2));
-      $("fase-hierarquizacao").innerHTML = '<option value="">Selecionar uma hierarquização</option>' + elegiveis.map((h) => `<option value="${esc(h.codigo)}">${esc(h.codigo)} — ${esc(h.nome)}</option>`).join("");
+      $("fase-hierarquizacao").innerHTML = '<option value="">Selecionar uma rodada de análise</option>' + elegiveis.map((h) => `<option value="${esc(h.codigo)}">${esc(h.codigo)} — ${esc(h.nome)}</option>`).join("");
       if (queryCode) { $("fase-hierarquizacao").value = queryCode; renderResumo(atual()); ocultarResultados(); }
       $("fase-hierarquizacao").onchange = () => { renderResumo(atual()); ocultarResultados(); };
       // `modulo=fase2` já inclui as camadas publicadas como "ambos"; pedir
@@ -180,13 +180,13 @@
       $("camada-rede-fase2").onchange = renderCamadas;
       $("executar-fase2").onclick = async () => {
         const h = atual(); const grade = $("camada-grade-fase2").value; const rede = $("camada-rede-fase2").value;
-        if (!h || !grade || !rede) return erro("Selecione a hierarquização e as duas superfícies homologadas.");
+        if (!h || !grade || !rede) return erro("Selecione a rodada de análise e as duas superfícies homologadas.");
         if (grade === rede) return erro("Selecione camadas diferentes para grade e rede.");
         const nomeGrade = $("camada-grade-fase2").selectedOptions[0]?.textContent?.trim() || grade;
         const nomeRede = $("camada-rede-fase2").selectedOptions[0]?.textContent?.trim() || rede;
         const confirmado = await window.ProcessFeedback.confirmar({
           title: "Calcular favorabilidade territorial (Fase 2)",
-          message: `Hierarquização ${h.codigo}. Grade: ${nomeGrade}. Rede: ${nomeRede}.`,
+          message: `Rodada de análise ${h.codigo}. Grade: ${nomeGrade}. Rede: ${nomeRede}.`,
           warning: "O resultado atual da Fase 2 será substituído, e a Fase 3 e a síntese que dependem dele podem ficar desatualizadas.",
           confirmLabel: "Calcular Fase 2",
         });
@@ -211,7 +211,7 @@
           proc.sucesso({
             title: "Favorabilidade territorial — município e rede rodoviária executada",
             message: "Confira os indicadores e o ranking abaixo.",
-            summary: [{ label: "Hierarquização", value: updated.codigo, icon: "fa-layer-group" }],
+            summary: [{ label: "Rodada de análise", value: updated.codigo, icon: "fa-layer-group" }],
           });
         } catch (error) {
           proc.erro({ title: "O servidor interrompeu a extração", message: error?.message || String(error), detail: error?.detail });

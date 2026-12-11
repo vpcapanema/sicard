@@ -3,7 +3,7 @@
 {% set navegacao = "publica" %}
 {% set requer_autenticacao = false %}
 {% block titulo %}Fundamentos da análise multicritério — SICARD{% endblock %}
-{% block descricao %}Fundamentos conceituais da rodada de análise no SICARD: elegibilidade territorial, favorabilidade, prioridade, índices, ranking, homologação e publicação.{% endblock %}
+{% block descricao %}Fundamentos conceituais da rodada de análise no SICARD: elegibilidade territorial, favorabilidade, avaliação multiatributo, homologação, publicação e encaminhamento.{% endblock %}
 {% block classes_body %}pagina-glossario hierarquizacao-conceitual-page{% endblock %}
 {% block estilos_pagina %}
 <link rel="stylesheet" href="/assets/css/glossario.css?v=20261116-responsivo">
@@ -160,7 +160,7 @@
 <div class="glossario-entrada hier-texto" id="introducao-topico-0" tabindex="-1">
 <p>O SICARD avalia planos, programas e projetos segundo critérios territoriais, de rede e de atributos. Os índices subsidiam a tomada de decisão no planejamento estratégico.</p>
         <p>Planos, programas e projetos diferem quanto à abrangência, ao estágio de maturidade, às condições de implementação e à relação com o território. Essas diferenças exigem critérios de comparação definidos em função do objetivo da avaliação. Uma proposta pode encontrar condições territoriais favoráveis e apresentar, ao mesmo tempo, um impedimento à sua realização. Distinguir essas situações permite reconhecer tanto as possibilidades de implementação quanto os fatores que precisam ser examinados antes de estabelecer umo índice de avaliação multiatributo.</p>
-        <p>O SICARD organiza essa avaliação em três fases: a Elegibilidade Territorial identifica restrições e avalia a exposição aos riscos; a Favorabilidade Territorial examina as condições do território e da rede; e a Análise multicritério por atributos considera as características dos objetos de demanda e integra os resultados da avaliação. Cada fase responde a uma pergunta específica e contribui para explicar a posição atribuída à proposta no conjunto comparado.</p>
+        <p>O SICARD organiza essa avaliação em três fases: a Elegibilidade Territorial identifica restrições e avalia a exposição aos riscos; a Favorabilidade Territorial examina as condições do território e da rede; e a Análise multicritério por atributos considera as características dos objetos de demanda e integra os resultados da avaliação. Cada fase responde a uma pergunta específica e contribui para explicar os indicadores da proposta.</p>
         <p>Os índices sintetizam as avaliações. A leitura de cada resultado depende dos critérios, das fontes de informação e das regras de cálculo da rodada.</p>
 </div>
       </section>
@@ -188,7 +188,7 @@
       <section class="secao-fundamentos glossario-grupo hier-secao" id="fundamentos" aria-labelledby="fundamentos-titulo">
         <h2 id="fundamentos-titulo">3. Critérios, índices e escolhas</h2>
 <div class="glossario-entrada hier-texto" id="fundamentos-topico-0" tabindex="-1">
-<p>A hierarquização compara um conjunto definido de objetos de demanda em uma <strong>rodada de avaliação</strong>. O universo de objetos, os dados de referência, as premissas, os critérios e as regras de cálculo constituem o contexto comum dessa comparação. A posição de uma demanda deve ser lida junto desse contexto.</p>
+<p>A análise multicritério avalia um conjunto definido de objetos de demanda em uma <strong>rodada de análise</strong>. O universo de objetos, os dados de referência, as premissas, os critérios e as regras de cálculo constituem o contexto comum dessa comparação. Os índices da demanda devem ser lidos junto desse contexto.</p>
         <dl class="hier-definicoes">
           <div><dt id="fundamentos-definicao-1" tabindex="-1">3.1. Premissa</dt><dd>Explicita por que uma característica é relevante e em que sentido ela contribui para o objetivo da avaliação.</dd></div>
           <div><dt id="fundamentos-definicao-2" tabindex="-1">3.2. Critério</dt><dd>Identifica o aspecto segundo o qual os objetos ou seus contextos serão avaliados.</dd></div>
@@ -355,14 +355,14 @@
 <div class="glossario-entrada hier-texto" id="fase-3-topico-3" tabindex="-1">
 <h3 class="hier-topico">6.3. Interpretação</h3>
         <p>Com entradas normalizadas e pesos não negativos cuja soma é um, os índices são adimensionais e permanecem entre <strong>0 e 1</strong>. Valores próximos de zero indicam menor prioridade, e valores próximos de um indicam maior prioridade, segundo os critérios e objetivos da decisão.</p>
-        <p>A prioridade é relativa ao conjunto de demandas e às regras da avaliação. Uma posição elevada expressa o resultado da comparação naquele contexto. Ausência de informações suficientes para calcular o índice permanece distinta de avaliação multiatributo igual a zero.</p>
+        <p>O índice de avaliação multiatributo é interpretado segundo o conjunto de demandas e as regras da rodada. A consulta distingue índice igual a zero de informação insuficiente para calculá-lo.</p>
         <p>A coerência da síntese depende também da interpretação dos resultados agregados na Fase 2. Quando a escolha representa dispersão ou utiliza outra escala, essa característica precisa ser reconhecida na leitura de sua contribuição ao resultado geral.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-4" tabindex="-1">
 <h3 class="hier-topico">6.4. Método de cálculo</h3>
         <p>O cálculo compreende a normalização dos critérios, sua ponderação e a síntese dos resultados. A normalização converte indicadores e atributos para escalas comparáveis entre zero e um, respeitando a relação de cada critério com o índice de avaliação multiatributo. Critérios em que valores menores são preferíveis têm sua orientação invertida; categorias e escalas ordinais utilizam correspondências explícitas.</p>
-        <p>Os valores normalizados são combinados por ponderação, incluindo o Índice de Elegibilidade Territorial. Os pesos podem ser informados manualmente ou obtidos de julgamento AHP associado à hierarquização. O AHP expressa importância relativa por comparações entre critérios e destina-se aos critérios próprios da Fase 3; a elegibilidade é herdada da Fase 1.</p>
+        <p>Os valores normalizados são combinados por ponderação, incluindo o Índice de Elegibilidade Territorial. Os pesos podem ser informados manualmente ou obtidos de julgamento AHP associado à rodada de análise. O AHP expressa importância relativa por comparações entre critérios e destina-se aos critérios próprios da Fase 3; a elegibilidade é herdada da Fase 1.</p>
         <p>Na ponderação manual, os pesos podem ser definidos para o conjunto dos critérios ou separadamente por grupos. No segundo caso, os pesos são normalizados dentro de cada grupo e os grupos presentes têm participação equivalente no cálculo final. A escolha entre essas formas altera a influência relativa dos critérios.</p>
         <p>Valores ausentes ou inválidos são tratados conforme a política definida e a completude mínima exigida. A avaliação pode renormalizar os pesos dos valores disponíveis, bloquear o cálculo ou adotar valores de referência explicitamente definidos. A ausência de critérios obrigatórios impede o cálculo, independentemente da política escolhida.</p>
         <p>A síntese combina o Índice de avaliação multiatributo com os índices de favorabilidade territorial e de rede, por média simples ou ponderada, e produz o Índice consolidado da análise multicritério.</p>
@@ -416,14 +416,14 @@
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-2" tabindex="-1">
 <h3 class="hier-topico">7.2. Significado e alcance</h3>
-        <p>A homologação formaliza os resultados da rodada. O painel público apresenta os indicadores por demanda, com filtros por tema e território. Após o aval para implementação, o Gestor encaminha a demanda ao responsável, com a referência do aval registrada no SICARD.</p>
+        <p>A homologação formaliza os resultados da rodada. O painel público apresenta os indicadores por demanda, com filtros por tema e território. Após o aval individual, o Gestor usa <strong>Encaminhar para implementação</strong> e seleciona o responsável. O SICARD registra a referência do aval e a data de envio na caixa do responsável.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-3" tabindex="-1">
 <h3 class="hier-topico">7.3. Interpretação dos resultados</h3>
         <dl class="hier-definicoes">
           <div><dt id="homologacao-definicao-1" tabindex="-1">7.3.1. Resultados calculados</dt><dd>Síntese disponível para conferência antes da homologação.</dd></div>
-          <div><dt id="homologacao-definicao-2" tabindex="-1">7.3.2. Resultados homologados</dt><dd>Versão dos resultados formalmente reconhecida como concluída na hierarquização.</dd></div>
+          <div><dt id="homologacao-definicao-2" tabindex="-1">7.3.2. Resultados homologados</dt><dd>Versão dos resultados formalmente reconhecida como concluída na rodada.</dd></div>
           <div><dt id="homologacao-definicao-3" tabindex="-1">7.3.3. Resultados publicados</dt><dd>Versão homologada disponibilizada para consulta pública.</dd></div>
         </dl>
         <p>O cálculo não implica homologação, e a homologação não implica publicação automática. A conclusão da rodada de análise identifica o encerramento dessa avaliação; sua leitura permanece vinculada às demandas, aos critérios e à versão dos resultados.</p>
@@ -431,7 +431,7 @@
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-4" tabindex="-1">
 <h3 class="hier-topico">7.4. Formalização e divulgação</h3>
-        <p>São conferidos os índices, a resultados por demanda, a composição do grupo e a atualidade dos resultados. A homologação exige resultados calculados e ausência de pendências ou resultados desatualizados. Ao homologar, a hierarquização é concluída e o recálculo das fases fica bloqueado.</p>
+        <p>São conferidos os índices, a síntese por demanda, a composição do grupo e a atualidade dos resultados. A homologação exige resultados calculados e ausência de pendências ou resultados desatualizados. Ao homologar, a análise multicritério é concluída e o recálculo das fases fica bloqueado.</p>
         <p>A publicação é uma ação posterior e específica, vinculada à versão homologada. Quando necessária, a reversão da homologação permite retomar os cálculos e revoga a publicação daquela versão. A retirada da publicação pode ocorrer preservando a homologação e os resultados calculados.</p>
 
 </div>
@@ -450,12 +450,12 @@
       <section class="secao-interpretacao glossario-grupo hier-secao" id="interpretacao" aria-labelledby="interpretacao-titulo">
         <h2 id="interpretacao-titulo">8. Como compreender os resultados</h2>
 <div class="glossario-entrada hier-texto" id="interpretacao-topico-0" tabindex="-1">
-<p>O índice expressa uma avaliação numérica; a posição expressa a relação desse resultado com os demais objetos avaliados. Duas rodadas podem produzir posições distintas para a mesma demanda porque mudaram o universo, os dados, os critérios, a medida de agregação ou os pesos.</p>
+<p>Cada índice expressa uma medida da análise. Para uma mesma demanda, os valores podem variar entre rodadas conforme o universo, os dados, os critérios, a medida de agregação e os pesos.</p>
         <dl class="hier-definicoes">
-          <div><dt id="interpretacao-definicao-1" tabindex="-1">8.1. Comparação dentro de um contexto comum</dt><dd>Os objetos comparados devem ser interpretados segundo o mesmo propósito de avaliação e regras identificadas. Uma posição isolada não informa quais necessidades, atributos e condições sustentaram suo índice de avaliação multiatributo.</dd></div>
+          <div><dt id="interpretacao-definicao-1" tabindex="-1">8.1. Comparação dentro de um contexto comum</dt><dd>Os objetos comparados devem ser interpretados segundo o mesmo propósito de avaliação e regras identificadas. Os critérios e a memória de cálculo ajudam a identificar as condições que sustentam o índice de avaliação multiatributo.</dd></div>
           <div><dt id="interpretacao-definicao-2" tabindex="-1">8.2. Zero e ausência</dt><dd>Zero pode ser uma observação válida ou o resultado legítimo de um cálculo. Ausência de informação, cobertura insuficiente e impedimento por restrição precisam permanecer identificáveis.</dd></div>
           <div><dt id="interpretacao-definicao-3" tabindex="-1">8.3. Escala e significado</dt><dd>A normalização torna as escalas comparáveis, mas não substitui a definição do critério. Medidas de nível, frequência, posição e dispersão respondem a perguntas diferentes, mesmo quando produzem valores numericamente próximos.</dd></div>
-          <div><dt id="interpretacao-definicao-4" tabindex="-1">8.4. Escolhas e efeitos</dt><dd>Alterar uma premissa, um peso ou uma agregação pode alterar o resultado e a ordenação. Conhecer essas escolhas permite compreender a contribuição de cada fase e discutir o índice de avaliação multiatributo sugerida.</dd></div>
+          <div><dt id="interpretacao-definicao-4" tabindex="-1">8.4. Escolhas e efeitos</dt><dd>Alterar uma premissa, um peso ou uma agregação pode alterar os índices da demanda. Conhecer essas escolhas permite compreender a contribuição de cada fase e discutir o índice de avaliação multiatributo calculado.</dd></div>
           <div><dt id="interpretacao-definicao-5" tabindex="-1">8.5. Finalidade social</dt><dd>A leitura integrada dos resultados deve permanecer relacionada aos objetivos da decisão e às necessidades da população. Elegibilidade, favorabilidade e avaliação multiatributo qualificam a implementação das propostas dentro desse propósito.</dd></div>
         </dl>
         <p>Os exemplos de aplicação permitem observar como essas ideias se materializam em critérios e dados concretos. Eles complementam a interpretação do processo sem transformar uma configuração particular em regra universal para todas as demandas.</p>

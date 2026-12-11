@@ -1,25 +1,33 @@
 # Terminologia oficial do SICARD
 
-Vocabulário aprovado em 22/10/2026 para telas e documentação.
+Vocabulário para telas, documentação e relatórios do SICARD.
 
 | Conceito | Denominação oficial |
 | --- | --- |
 | Sistema | SICARD — Sistema de Apoio Técnico ao Planejamento Estratégico |
-| MOCAD | Módulo de Cadastro e Análise de Demandas |
-| MAD | Módulo de Apoio à Decisão |
+| MOCAD | Cadastro e análise de demandas |
+| MAD | Apoio à decisão |
+| RESULTADOS | Resultados e encaminhamento |
 | Geoprocessamento | Abordagem transversal de apoio às análises espacialmente explícitas |
 | Termo geral para plano, programa e projeto | Objeto de demanda |
 | Fase 1 | Elegibilidade territorial |
-| Fase 2 | Favorabilidade territorial — município e rede rodoviária |
+| Fase 2 | Favorabilidade territorial |
 | Fase 3 | Análise multicritério por atributos |
+| Cadastro de uma análise | Criar rodada de análise |
+| Conjunto de análises | Rodadas de análise |
+| Índice da Fase 3 | Índice de avaliação multiatributo |
+| Índice da síntese | Índice consolidado da análise multicritério |
+| Apresentação dos índices | Síntese da análise por demanda |
+| Situações da análise | Em análise multicritério e Análise multicritério concluída |
+| Divulgação | Resultados da análise multicritério |
+| Ação após aval individual | Encaminhar para implementação |
+| Situação do encaminhamento | Encaminhada para implementação |
 | Página de apresentação do sistema inteiro | Visão geral do SICARD |
 
 ## Aplicação
 
-- O geoprocessamento apoia todas as etapas do processo de maneira diferenciada,
-  conforme sua finalidade. Suas ferramentas viabilizam o tratamento e a análise
-  espacialmente explícita dos dados; não constituem um módulo ou uma etapa
-  funcional independente de MOCAD, MAD e Transparência e acompanhamento.
+- O geoprocessamento fornece ferramentas para tratar e avaliar dados territoriais
+  ao longo do cadastro, da análise e da consulta aos resultados.
 - O objeto de demanda mantém seu tipo — plano, programa ou projeto — ao longo
   do ciclo de vida. A aprovação altera sua situação, não sua natureza.
 - Usar “projeto” quando a informação ou a regra se aplicar especificamente a
@@ -29,15 +37,12 @@ Vocabulário aprovado em 22/10/2026 para telas e documentação.
   Fase 2 não altera nem torna equivalentes essas unidades e representações.
   Camadas, campos, indicadores e métodos conservam a identificação da unidade
   espacial efetivamente utilizada.
-- As etapas do ciclo de vida — cadastro e análise, hierarquização e execução —
-  não são as Fases 1, 2 e 3 da metodologia de hierarquização.
-- Peso expressa importância relativa; escore expressa desempenho; posição
-  expressa ordenação no universo avaliado. Esses termos não são sinônimos.
-- “Ajuste fino”, “ajuste por atributos” e “favorabilidade de grade e da rede”
-  podem descrever operações ou representações, mas não substituem os nomes
-  oficiais das fases em títulos, menus e referências gerais.
-- A padronização é editorial: não renomeia arquivos, URLs, identificadores,
-  contratos de API ou campos persistidos, nem modifica regras de cálculo.
+- O SICARD apresenta os resultados publicados por nome da demanda e por
+  dimensão, com filtros de tema e território.
+- Peso é a importância de um critério na composição. Índice é o valor produzido
+  pelo cálculo em uma dimensão ou na síntese.
+- O aval individual para implementação é registrado pelo Gestor na etapa de
+  encaminhamento, com referência do documento ou despacho e data de envio.
 
 ## Fontes e manutenção
 
@@ -45,6 +50,6 @@ As definições detalhadas são mantidas no
 [glossário](../../templates/paginas/documentacao/glossario.html).
 A metodologia é descrita na
 [nota técnica](../nota_tecnica/NOTA_TECNICA.md) e nas
-[especificações de hierarquização](../hierarquizacao/).
+[especificações da análise multicritério](../hierarquizacao/).
 Alterações futuras de nomenclatura devem ser refletidas neste vocabulário,
 nas telas correspondentes e nessas referências, preservando registros históricos.

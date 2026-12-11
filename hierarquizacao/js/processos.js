@@ -48,7 +48,7 @@
     julgamento_projetos: { modal: "modal-julgamentos", titulo: "Julgamentos dos projetos" },
     pesos_projetos: { modal: "modal-pesos", titulo: "Pesos dos projetos" },
     ranking: { modal: "modal-ranking", titulo: "Resultados por demanda" },
-    dados_hierarquizacao: { modal: "modal-completo", titulo: "Dados completos da hierarquização" },
+    dados_hierarquizacao: { modal: "modal-completo", titulo: "Dados completos da rodada de análise" },
     ...Object.fromEntries(Object.entries(RELATORIOS).map(([key, titulo]) => [key, {modal:"modal-relatorios", titulo}])),
   };
   function preencherModal(id, titulo, conteudo) {
@@ -107,7 +107,7 @@
     if (H === 0 && M === 0) return `${dataStr} à meia-noite`;
     return `${dataStr} às ${hh}:${mi}`;
   }
-  // Rótulos amigáveis da situação da hierarquização (domínio dom_status_hierarquizacao).
+  // Rótulos amigáveis da situação da rodada de análise (domínio dom_status_hierarquizacao).
   const STATUS_HIER_LABEL = {
     em_julgamento: "Em julgamento",
     calculada: "Calculada",
@@ -298,7 +298,7 @@
     } catch (error) {
       select.innerHTML = '<option value="">Não foi possível carregar agrupamentos</option>';
       renderDemandasRegistradas(objetosRegistrados || [], error.message);
-      Notify.error("Agrupamentos da hierarquização", error.message);
+      Notify.error("Agrupamentos da rodada de análise", error.message);
     }
   }
 
@@ -363,7 +363,7 @@
     if (h.matriz_id) cadastroMatrixPicker.choose(h.matriz_id);
     const matrix = matrizDaHier(h);
     $("hier-criteria-matrix-summary").classList.remove("hidden");
-    $("hier-criteria-matrix-summary").textContent = matrix ? "Matriz cadastrada nesta hierarquização. Consulte e baixe pelo botão Ver matriz na tabela." : "Esta hierarquização não possui matriz cadastrada.";
+    $("hier-criteria-matrix-summary").textContent = matrix ? "Matriz cadastrada nesta rodada de análise. Consulte e baixe pelo botão Ver matriz na tabela." : "Esta rodada de análise não possui matriz cadastrada.";
     await carregarAgrupamentos(h.grupo_demanda_id || "", h.objetos || []);
     setCadastroReadonly(true); $("hier-create-section").classList.remove("hidden");
     $("hier-create-section").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -527,11 +527,11 @@
   }
   function erro(msg) {
     window.SICARDBrowserLogs?.log("validacao.processo", { valido: false }, "error");
-    Notify.warning("Cadastro da hierarquização", msg);
+    Notify.warning("Cadastro da rodada de análise", msg);
     const container = $("form-error");
     const texto = String(msg || "Erro na requisição.");
     const linhas = texto.split(/\r?\n/);
-    const titulo = linhas.shift() || "Não foi possível cadastrar a hierarquização";
+    const titulo = linhas.shift() || "Não foi possível cadastrar a rodada de análise";
     const partes = [`<div class="ahp-error-title"><i class="fas fa-triangle-exclamation"></i> ${escapeHtml(titulo)}</div>`];
     let listaAberta = false;
     for (const linha of linhas) {
@@ -558,12 +558,12 @@
     e.preventDefault();
     if (operando) return;
     if (!$("hier-agrupamento").value)
-      return erro("Selecione um agrupamento salvo antes de criar a hierarquização.");
+      return erro("Selecione um agrupamento salvo antes de criar a rodada de análise.");
     if (cadastroMatrixPicker.pending() || !cadastroMatrixPicker.selected()) return erro("Selecione uma matriz cadastrada ou conclua o cadastro do arquivo.");
     operando = true;
     atualizarBotoesLote();
-    const proc = ProcessFeedback.iniciarCadastro({title: "Criar rodada de análise", tasks: ["Gravar hierarquização"]});
-    proc.tarefaAtual("Gravar hierarquização");
+    const proc = ProcessFeedback.iniciarCadastro({title: "Criar rodada de análise", tasks: ["Gravar rodada de análise"]});
+    proc.tarefaAtual("Gravar rodada de análise");
     let gravada = false;
     try {
       const cadastrada = await HierApi.criar({
@@ -576,21 +576,21 @@
       const posCadastro = $("hier-complementacao-pos-cadastro");
       const resultadoComplementacao = $("hier-complementacao-resultado");
       posCadastro.hidden = false;
-      resultadoComplementacao.textContent = `Hierarquização ${cadastrada.codigo} cadastrada. Solicitar a complementação agora?`;
+      resultadoComplementacao.textContent = `Rodada de análise ${cadastrada.codigo} cadastrada. Solicitar a complementação agora?`;
       $("hier-complementacao-agora").disabled = false;
       $("hier-complementacao-depois").disabled = false;
       $("hier-complementacao-agora").onclick = async () => {
         $("hier-complementacao-agora").disabled = $("hier-complementacao-depois").disabled = true;
         const concluida = await SLTComplementacaoHierarquizacao.solicitar(cadastrada.codigo, resultadoComplementacao,
-          "Complemente os atributos cadastrais aplicáveis e os atributos da matriz para prosseguir com a hierarquização.");
+          "Complemente os atributos cadastrais aplicáveis e os atributos da matriz para prosseguir com a rodada de análise.");
         $("hier-complementacao-agora").disabled = concluida;
         $("hier-complementacao-depois").disabled = concluida;
       };
       $("hier-complementacao-depois").onclick = () => {
         $("hier-complementacao-agora").disabled = $("hier-complementacao-depois").disabled = true;
-        resultadoComplementacao.textContent = `Cadastro da hierarquização ${cadastrada.codigo} finalizado. Esta opção não criou pedido nem enviou e-mail; eventuais pedidos anteriores permanecem preservados. Os atributos faltantes continuam pendentes. Use “Solicitar complementação de atributos” na Fase 3 quando desejar.`;
+        resultadoComplementacao.textContent = `Cadastro da rodada de análise ${cadastrada.codigo} finalizado. Esta opção não criou pedido nem enviou e-mail; eventuais pedidos anteriores permanecem preservados. Os atributos faltantes continuam pendentes. Use “Solicitar complementação de atributos” na Fase 3 quando desejar.`;
       };
-      proc.concluirTarefa("Gravar hierarquização");
+      proc.concluirTarefa("Gravar rodada de análise");
       $("hier-create-section").classList.add("hidden");
       const atualizada = await carregarLista();
       proc.sucesso({title: "Rodada de análise", message: atualizada
@@ -636,11 +636,11 @@
     let proc, concluidas = 0;
     try {
       if (excluir && !(await ProcessFeedback.confirmar({
-        title: "Excluir hierarquizações", message: `Excluir ${codigos.length} hierarquização(ões)?`,
+        title: "Excluir rodadas de análise", message: `Excluir ${codigos.length} rodada(s) de análise?`,
         warning: `${codigos.join("\n")}\nEsta ação não pode ser desfeita.`, confirmLabel: "Excluir", danger: true,
       }))) return;
       const tarefa = excluir ? "Excluir registros selecionados" : "Salvar alterações";
-      proc = ProcessFeedback.iniciarCadastro({title: excluir ? "Excluir hierarquizações" : "Salvar hierarquizações", tasks: [tarefa]});
+      proc = ProcessFeedback.iniciarCadastro({title: excluir ? "Excluir rodadas de análise" : "Salvar rodadas de análise", tasks: [tarefa]});
       proc.tarefaAtual(tarefa);
       for (const cod of codigos) {
         if (excluir) await HierApi.excluir(cod);
@@ -656,7 +656,7 @@
             payload.matriz_id = matrix.id;
             payload.confirmar_reuso_pesos = !editor.reuse.disabled && editor.reuse.checked;
             if (!(await ProcessFeedback.confirmar({
-              title: "Alterar matriz da hierarquização",
+              title: "Alterar matriz da rodada de análise",
               message: `${cod}: associar a matriz "${matrix.nome}"?`,
               warning: payload.confirmar_reuso_pesos
                 ? "O reaproveitamento dos pesos da matriz equivalente será registrado. Resultados dependentes deverão ser recalculados."

@@ -97,7 +97,7 @@
       "halo": "rgba(0, 131, 143, 0.4)"
     },
     "hierarq_suspensa": {
-      "nome": "Hierarquização suspensa",
+      "nome": "Análise multicritério suspensa",
       "bg": "#eceff1",
       "text": "#546e7a",
       "row": "#dfe6e9",
@@ -157,7 +157,7 @@
     },
     {
       id: "hierarquizacao",
-      title: "Fase 2 — Hierarquização e ranqueamento",
+      title: "Fase 2 — Análise multicritério",
       codes: [
         "hierarq_em_andamento",
         "hierarq_aguardando_complementacao",

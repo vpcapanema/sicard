@@ -25,7 +25,7 @@
         counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
         progress.style.width = `${((index + 1) / slides.length) * 100}%`;
         dotButtons.forEach((dot, i) => dot.classList.toggle("active", i === index));
-        document.title = `${index + 1}/${slides.length} — As Três Fases da Hierarquização — SLT`;
+        document.title = `${index + 1}/${slides.length} — As Três Fases da Rodada de análise — SLT`;
       };
 
       const observer = new IntersectionObserver((entries) => {

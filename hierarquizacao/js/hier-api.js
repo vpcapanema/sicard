@@ -1,4 +1,4 @@
-/** Cliente HTTP — Hierarquização e Ranqueamento (/api/ahp/hierarquizacoes + /api/ahp/configuracoes + /api/ahp/objetos). */
+/** Cliente HTTP — Análise multicritério (/api/ahp/hierarquizacoes + /api/ahp/configuracoes + /api/ahp/objetos). */
 (function (global) {
   "use strict";
 
@@ -44,7 +44,7 @@
     atualizarAgrupamento(id, payload) { return request(`/api/agrupamentos-demandas/${encodeURIComponent(id)}`, jsonOpts("PUT", payload)); },
     criarAgrupamento(payload) { return request("/api/agrupamentos-demandas", jsonOpts("POST", payload)); },
 
-    // --- Hierarquizações ---
+    // --- Rodadas de análise ---
     criar(payload) {
       return request(BASE_H, jsonOpts("POST", payload));
     },

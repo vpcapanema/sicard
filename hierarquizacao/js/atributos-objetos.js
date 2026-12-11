@@ -47,7 +47,7 @@
     estado.pesosAhpValidos = false;
     const julgamento = (estado.julgamentos || []).find(item => item.id === estado.julgamentoId);
     let erro = julgamento?.erro;
-    if (!julgamento) erro = "Selecione um julgamento associado à hierarquização.";
+    if (!julgamento) erro = "Selecione um julgamento associado à rodada de análise.";
     if (julgamento && !erro) {
       const faltantes = estado.colunas.filter(c => c.grupo !== "risco" && !Number.isFinite(julgamento.pesos?.[c.id]));
       if (faltantes.length) erro = "Pesos consolidados indisponíveis para: " + faltantes.map(c => c.alias || c.id).join("; ") + ".";
@@ -81,7 +81,7 @@
       seletor.value = estado.julgamentoId || "";
       if (!seletor.value) estado.julgamentoId = null;
       if (estado.julgamentoId) aplicarJulgamento(notificar);
-      else avisoPesos(itens.length ? "Selecione o julgamento para carregar os pesos consolidados." : "Nenhum julgamento associado a esta hierarquização.", notificar && !itens.length);
+      else avisoPesos(itens.length ? "Selecione o julgamento para carregar os pesos consolidados." : "Nenhum julgamento associado a esta rodada de análise.", notificar && !itens.length);
     } catch (erro) {
       if (estado === captura && estado.fonte === "ahp") avisoPesos("Não foi possível carregar os julgamentos: " + erro.message, notificar);
     } finally {

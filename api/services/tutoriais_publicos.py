@@ -81,6 +81,9 @@ def midia(request: Request, nome: str) -> Response:
         for tutorial in dados["tutoriais"]
         for campo, tipo in TIPOS.items()
     }
+    if nome not in permitidos:
+        nome = nome.replace("05_cadastrando_hierarquizacao", "05_criando_rodada_de_analise", 1)
+        nome = nome.replace("10_calculando_priorizacao", "10_calculando_indice_multiatributo", 1)
     if nome not in permitidos or "/" in nome or "\\" in nome or nome in {".", ".."}:
         raise HTTPException(status_code=404, detail="Midia de tutorial nao encontrada.")
     meta = dados["arquivos"][nome]

@@ -2,8 +2,8 @@
   Componente: Tabela de Atributos dos Objetos de Demanda (Análise multicritério por atributos)
 
   - Estilo: opção 1 (.fase-table).
-  - Colunas DINÂMICAS: uma por critério de Etapa 3 (Priorização) da matriz de
-    critérios e premissas enviada na gestão de hierarquizações. O cabeçalho de
+  - Colunas DINÂMICAS: uma por critério de Fase 3 (Análise multicritério por atributos) da matriz de
+    critérios e premissas enviada na gestão de rodadas de análise. O cabeçalho de
     cada coluna é o ALIAS AMIGÁVEL do valor da coluna "Variável"; a coluna
     "Unidade de medida" define o tipo de dado aceito nas células daquela coluna.
   - Linhas DINÂMICAS: um objeto de demanda por linha. Só são povoadas nas páginas
@@ -57,10 +57,10 @@
   {% endif %}
 
   <div class="fase-empty" data-atributos-sem-colunas hidden>
-    Nenhum critério de Etapa 3 (Priorização) encontrado na matriz desta hierarquização.
+    Nenhum critério de Fase 3 (Análise multicritério por atributos) encontrado na matriz desta rodada de análise.
   </div>
   <div class="fase-empty" data-atributos-sem-linhas hidden>
-    Selecione uma hierarquização com objetos de demanda para preencher os atributos.
+    Selecione uma rodada de análise com objetos de demanda para preencher os atributos.
   </div>
   <div class="ahp-info-note ahp-info-note--error" data-atributos-erro hidden></div>
 
@@ -78,7 +78,7 @@
       <label><input type="radio" name="fonte-pesos-fase3" value="ahp"> Análise multicritério - AHP colaborativa</label>
       <label><input type="radio" name="fonte-pesos-fase3" value="manual" checked> Preenchimento Manual</label>
     </fieldset>
-    <label id="fase3-julgamento-campo" hidden>Julgamento associado à hierarquização
+    <label id="fase3-julgamento-campo" hidden>Julgamento associado à rodada de análise
       <select id="fase3-julgamento"><option value="">Selecione um julgamento</option></select>
     </label>
     <fieldset id="fase3-modo-ponderacao" class="fase3-fonte-pesos fase3-operadores">

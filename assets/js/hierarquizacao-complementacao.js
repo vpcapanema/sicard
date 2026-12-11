@@ -8,12 +8,12 @@
   async function solicitar(codigo, host, descricao) {
     host.hidden = false;
     host.setAttribute("aria-busy", "true");
-    host.textContent = `Solicitando complementação da hierarquização ${codigo}…`;
+    host.textContent = `Solicitando complementação da rodada de análise ${codigo}…`;
     try {
       const resultado = await HierApi.solicitarComplementacao(codigo, descricao);
       host.replaceChildren();
       const mensagem = document.createElement("p");
-      mensagem.textContent = `Hierarquização ${codigo} — ${resultado.mensagem || "Solicitação processada. Confira os resultados por demanda."}`;
+      mensagem.textContent = `Rodada de análise ${codigo} — ${resultado.mensagem || "Solicitação processada. Confira os resultados por demanda."}`;
       host.append(mensagem);
       const lista = document.createElement("ul");
       for (const envio of resultado.envios || []) {

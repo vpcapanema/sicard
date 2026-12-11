@@ -232,7 +232,7 @@ export function criarResultados({avisar, aoOcupar}) {
       ? 'Resultados conferidos. Os nomes foram salvos; o pacote inclui todas as demandas, independentemente da seleção em tela.'
       : `Resultados parciais: ${modelo.concluidas} de ${modelo.previstas} conjuntos de demandas. O relatório identificará essa condição.`;
     informar(modelo.relatorios_hierarquizacao?.length
-      ? `${mensagem} PDF gravado no Storage. Use Registrar resultados da fase para efetivar a Fase 1 na hierarquização.` : mensagem);
+      ? `${mensagem} PDF gravado no Storage. Use Registrar resultados da fase para efetivar a Fase 1 na rodada de análise.` : mensagem);
   }
 
   async function carregar(dados) {

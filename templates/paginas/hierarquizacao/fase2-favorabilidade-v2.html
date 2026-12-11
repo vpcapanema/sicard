@@ -35,12 +35,12 @@
     <p class="standard-page-hero__eyebrow">Análise multicritério · Fase 2</p>
     <p class="standard-page-hero__description">Selecione as demandas e as superfícies de grade e rede, confira a prévia e execute na bancada. Consulte índices e classes originais e emita o relatório na seção 5, sem atualizar ranking, pesos AHP ou homologação. <a class="fase-descricao-add" href="/public/documentacao/favorabilidade/" aria-label="Consultar a documentação da favorabilidade territorial — município e rede rodoviária"><i class="fas fa-book-atlas" aria-hidden="true"></i></a></p>
   </section>
-  <p id="fv-status" class="ea-hint" role="status" aria-live="polite">Carregando hierarquizações…</p>
+  <p id="fv-status" class="ea-hint" role="status" aria-live="polite">Carregando rodadas de análise…</p>
   <div class="ev-preparacao-grid ea-preparation-actions">
     <section class="secao-favorabilidade-entrada card card-favorabilidade-entrada ahp-step-section" aria-labelledby="fv-entrada-title">
       <header class="ahp-section-label"><span class="ahp-subsection-num">1</span><h2 id="fv-entrada-title">Entrada</h2></header>
       <div class="ahp-section-body">
-        <p id="fv-entrada-regra" class="ea-hint">Escolha apenas uma origem: camadas de entrada ou uma hierarquização. Para trocar de origem, limpe a seleção. Envie a seleção para a prévia da seção 3; as geometrias originais serão preservadas, sem buffers.</p>
+        <p id="fv-entrada-regra" class="ea-hint">Escolha apenas uma origem: camadas de entrada ou uma rodada de análise. Para trocar de origem, limpe a seleção. Envie a seleção para a prévia da seção 3; as geometrias originais serão preservadas, sem buffers.</p>
         <div class="ev-origens">
           <div class="ea-field">
             <label for="fv-entrada-camadas">Camada de entrada</label>
@@ -56,13 +56,13 @@
           </div>
           <p class="ev-ou">ou</p>
           <div class="ea-field">
-            <label for="fv-hierarquizacao">Hierarquizações:</label>
-            <select id="fv-hierarquizacao" aria-describedby="fv-entrada-regra"><option value="">Selecione uma hierarquização</option></select>
+            <label for="fv-hierarquizacao">Rodadas de análise:</label>
+            <select id="fv-hierarquizacao" aria-describedby="fv-entrada-regra"><option value="">Selecione uma rodada de análise</option></select>
             <div class="ev-actions ev-field-actions">
-              <button id="fv-hier-enviar" type="button" class="ea-btn ea-btn-primary ea-icon-button" aria-label="Enviar hierarquização para a prévia" title="Enviar hierarquização para a prévia" disabled><i class="fas fa-arrow-right-to-bracket" aria-hidden="true"></i></button>
-              <button id="fv-hier-limpar" type="button" class="ea-btn ea-icon-button ea-cancel-icon" aria-label="Limpar seleção de hierarquização" title="Limpar seleção de hierarquização" disabled><i class="fas fa-xmark" aria-hidden="true"></i></button>
+              <button id="fv-hier-enviar" type="button" class="ea-btn ea-btn-primary ea-icon-button" aria-label="Enviar rodada de análise para a prévia" title="Enviar rodada de análise para a prévia" disabled><i class="fas fa-arrow-right-to-bracket" aria-hidden="true"></i></button>
+              <button id="fv-hier-limpar" type="button" class="ea-btn ea-icon-button ea-cancel-icon" aria-label="Limpar seleção de rodada de análise" title="Limpar seleção de rodada de análise" disabled><i class="fas fa-xmark" aria-hidden="true"></i></button>
             </div>
-            <ul id="fv-hier-lista" class="ev-lista" aria-label="Demandas da hierarquização selecionadas"></ul>
+            <ul id="fv-hier-lista" class="ev-lista" aria-label="Demandas da rodada de análise selecionadas"></ul>
           </div>
         </div>
       </div>
@@ -300,10 +300,10 @@
       <section class="secao-favorabilidade-finalizacao resultados-finalizacao" id="ev-resultados-relatorios" aria-labelledby="fv-finalizacao-titulo" hidden>
         <header class="evr-titulo"><h3 id="fv-finalizacao-titulo">5.4 — Registrar e exportar resultados</h3></header>
         <div class="fv-finalizacao-corpo">
-          <p class="fv-finalizacao-intro">Conclua a conferência para registrar os resultados na hierarquização ou baixar os arquivos da análise.</p>
+          <p class="fv-finalizacao-intro">Conclua a conferência para registrar os resultados na rodada de análise ou baixar os arquivos da análise.</p>
           <div class="fv-finalizacao-grid">
             <div class="fv-finalizacao-card">
-              <h4><i class="fas fa-floppy-disk" aria-hidden="true"></i> Registrar na hierarquização</h4>
+              <h4><i class="fas fa-floppy-disk" aria-hidden="true"></i> Registrar na rodada de análise</h4>
               <p>Grave os valores calculados com a medida salva na seção 5.3. O processamento não será repetido.</p>
               <p class="fv-finalizacao-nota">Para habilitar o registro, escolha uma medida e clique em Salvar na seção anterior.</p>
               <div id="ev-resultados-registro-acoes" class="fv-finalizacao-acoes"></div>
@@ -311,7 +311,7 @@
             <div class="fv-finalizacao-card">
               <h4><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Baixar os arquivos da análise</h4>
               <p>Receba o relatório em PDF, as planilhas e as camadas geográficas de todas as demandas processadas.</p>
-              <p class="fv-finalizacao-nota">O download mantém os valores por feição e não registra resultados na hierarquização.</p>
+              <p class="fv-finalizacao-nota">O download mantém os valores por feição e não registra resultados na rodada de análise.</p>
               <div class="fv-finalizacao-acoes"><button class="ea-btn" id="ev-resultados-download" type="button" disabled><i class="fas fa-download" aria-hidden="true"></i> Baixar relatório e camadas (.zip)</button></div>
             </div>
           </div>
@@ -322,7 +322,7 @@
               <li>O manifesto do pacote registra os hashes SHA-256 dos arquivos para conferência de integridade.</li>
               <li>Nenhum desses arquivos reproduz as estatísticas exploratórias exibidas na tela; o pacote documenta os resultados calculados por demanda e feição, preservando o pacote original.</li>
               <li>O PDF mostra duas casas decimais; as tabelas preservam a precisão disponível. Os arquivos mantêm os valores por feição ou célula. Para raster, incluem também a média ponderada pela área e a cobertura válida; a medida escolhida para vetores não altera essa regra.</li>
-              <li>Editar as tabelas não atualiza o SICARD nem a hierarquização. Corrija os dados de origem e execute uma nova análise quando necessário.</li>
+              <li>Editar as tabelas não atualiza o SICARD nem a rodada de análise. Corrija os dados de origem e execute uma nova análise quando necessário.</li>
               <li>Após registrar os resultados, utilize a navegação superior para continuar à fase seguinte.</li>
               <li>Os resultados registrados subsidiam a Fase 3; baixar os arquivos não executa nem grava essa fase.</li>
             </ul>

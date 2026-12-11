@@ -322,17 +322,17 @@
     const geojson = hierarquizacaoParaGeoJson(hier);
     if (!geojson.features.length) return;
     const id = `hier_${codigoCurto(hier.codigo)}`;
-    const nome = `Hierarquização · ${hier.nome || hier.codigo}`;
+    const nome = `Rodada de análise · ${hier.nome || hier.codigo}`;
     comBancada((gpApp) => {
       try {
         gpApp.adicionarCamadaGeoJsonEmMemoria(id, nome, geojson, {
           tipo: "vetorial (memória)",
-          origem: "Hierarquização Elegibilidade territorial",
+          origem: "Rodada de análise Elegibilidade territorial",
           geometria_tipo: "Point",
           simbologia: "status",
         });
       } catch (e) {
-        console.warn("Falha ao adicionar hierarquização na bancada", e);
+        console.warn("Falha ao adicionar rodada de análise na bancada", e);
       }
     });
   }
@@ -436,7 +436,7 @@
     const layer = $("#gp-demandas");
 
     if (!hierarquizacao) {
-      // O rótulo do próprio seletor já pede a hierarquização; repetir aqui só enchia o card.
+      // O rótulo do próprio seletor já pede a rodada de análise; repetir aqui só enchia o card.
       if (layer) layer.innerHTML = "";
       ocultarRelatorio();
       return;
@@ -771,7 +771,7 @@
       let y = 31;
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
-      doc.text(texto(modelo.nome, "Hierarquização sem nome"), margem, y);
+      doc.text(texto(modelo.nome, "Rodada de análise sem nome"), margem, y);
       y += 5;
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
@@ -1345,7 +1345,7 @@
 
     if (!hierarquizacao || !camadaRestricao || !camadaRisco || (!pacote && !standalone)) {
       return erro(
-        "Selecione a hierarquização e as duas camadas homologadas."
+        "Selecione a rodada de análise e as duas camadas homologadas."
       );
     }
 
@@ -1354,7 +1354,7 @@
     const confirmado = await window.ProcessFeedback.confirmar({
       title: "Calcular risco e restrição (Fase 1)",
       message:
-        `Hierarquização ${hierarquizacao.codigo}. Restrição: ${nomeRestricao}. Risco: ${nomeRisco}.`,
+        `Rodada de análise ${hierarquizacao.codigo}. Restrição: ${nomeRestricao}. Risco: ${nomeRisco}.`,
       warning:
         "O resultado atual da Fase 1 será substituído. Como as Fases 2 e 3 partem dele, " +
         "elas podem ficar desatualizadas e precisar de novo cálculo.",
@@ -1390,7 +1390,7 @@
       proc.sucesso({
         title: "Elegibilidade territorial executada",
         message: "Confira o relatório de risco e restrição abaixo.",
-        summary: [{ label: "Hierarquização", value: atualizado.codigo, icon: "fa-layer-group" }],
+        summary: [{ label: "Rodada de análise", value: atualizado.codigo, icon: "fa-layer-group" }],
       });
     } catch (e) {
       proc.erro({ title: "O servidor interrompeu o cálculo", message: e?.message || String(e), detail: e?.detail });
@@ -1469,7 +1469,7 @@
       const selectHier = $("#fase-hierarquizacao");
       const elegiveis = hierarquizacoes.filter(executaFase1);
       selectHier.innerHTML =
-        '<option value="">Selecionar uma hierarquização</option>' +
+        '<option value="">Selecionar uma rodada de análise</option>' +
         elegiveis
           .map(
             (item) =>

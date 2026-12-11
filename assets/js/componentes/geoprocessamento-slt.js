@@ -15,7 +15,7 @@
       const modeloLabel = this.getAttribute("modelo-label") || fase;
       const botaoLabel = this.getAttribute("botao-label") || "Executar cálculo isolado";
       // Mesma alternativa do card de camadas, aplicada ao insumo do outro card:
-      // ou se escolhe uma hierarquização já cadastrada, ou se cadastra uma.
+      // ou se escolhe uma rodada de análise já cadastrada, ou se cadastra uma.
       const hierarquizacaoHref = this.getAttribute("hierarquizacao-href")
         || "/restrict/hierarquizacao/processos/";
 
@@ -27,7 +27,7 @@
               <div class="fase1-op-controls" id="${demandasId}-ctrl"></div>
               <div class="fase1-op-alternativa">
                 <p class="fase1-op-ou">ou</p>
-                <a class="btn btn-secondary fase1-op-upload" href="${hierarquizacaoHref}"><i class="fas fa-folder-plus"></i> Cadastrar uma hierarquização</a>
+                <a class="btn btn-secondary fase1-op-upload" href="${hierarquizacaoHref}"><i class="fas fa-folder-plus"></i> Cadastrar uma rodada de análise</a>
               </div>
               <div class="fase1-op-preview" id="${demandasId}"></div>
             </div>

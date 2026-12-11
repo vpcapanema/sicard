@@ -45,8 +45,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var environmentFilterColumns = [
     ["matriz_id", "ID Matriz"], ["matriz_nome", "Matriz"], ["status", "Situação"], ["nome", "Nome do julgamento"],
-    ["id", "ID Julgamento"], ["hierarquizacao_id", "ID Hierarquização"],
-    ["hierarquizacao_codigo", "Código da rodada de análise"], ["hierarquizacao_nome", "Hierarquização"], ["lista_colaboradores", "Lista de colaboradores"],
+    ["id", "ID Julgamento"], ["hierarquizacao_id", "ID Rodada de análise"],
+    ["hierarquizacao_codigo", "Código da rodada de análise"], ["hierarquizacao_nome", "Rodada de análise"], ["lista_colaboradores", "Lista de colaboradores"],
     ["valido_ate", "Prazo para respostas"], ["criadoEm", "Criado em"], ["atualizadoEm", "Atualizado em"]
   ];
 
@@ -1762,7 +1762,7 @@
       return '<p class="form-help">Pesos das dimensões homologados. Eles podem ser usados para calcular os pesos globais de um julgamento por grupo da mesma matriz.</p>';
     }
     if (analysisWorkspace && analysisWorkspace.ambiente.superficie_id) {
-      return '<div class="ami-homologada"><p><strong>Análise homologada da superfície da Fase 2.</strong></p><p>Os pesos correspondem exclusivamente aos critérios snapshot desta superfície, não aos critérios globais da hierarquização.</p><a href="/restrict/hierarquizacao/fase-2/" class="btn btn-secondary"><span>Favorabilidade territorial</span></a></div>';
+      return '<div class="ami-homologada"><p><strong>Análise homologada da superfície da Fase 2.</strong></p><p>Os pesos correspondem exclusivamente aos critérios snapshot desta superfície, não aos critérios globais da rodada de análise.</p><a href="/restrict/hierarquizacao/fase-2/" class="btn btn-secondary"><span>Favorabilidade territorial</span></a></div>';
     }
     return '<div class="ami-homologada"><p class="ami-homologada__titulo"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <strong>Análise homologada</strong></p>' +
       '<p class="ami-homologada__texto">Na Fase 3, o gestor pode escolher os pesos homologados para os critérios correspondentes. Cada fase mantém seus requisitos de execução.</p>' +
@@ -2202,7 +2202,7 @@
     $("ami-analysis-consolidations").querySelectorAll("[data-homologate-analysis]").forEach(function (button) {
       var message = analysisWorkspace.ambiente.modo_comparacao === "dimensoes"
         ? "Confirmar estes pesos como referência das dimensões desta matriz?"
-        : "Confirmar esta análise como referência de pesos da hierarquização?";
+        : "Confirmar esta análise como referência de pesos da rodada de análise?";
       button.addEventListener("click", function () { homologateAnalysis(button, message); });
     });
   }
@@ -3340,7 +3340,7 @@
       $("ami-hierarchy").dataset.source = hierarquizacoesSourceUrl;
       $("ami-hierarchy").insertAdjacentHTML("beforeend", hierarquizacoes.map(function (h) { return '<option value="' + escapeHtml(h.id) + '" data-hierarquizacao-id="' + escapeHtml(h.id) + '">' + escapeHtml((h.nome || "Sem nome") + " — " + (h.codigo || "Sem código")) + "</option>"; }).join(""));
       return loadRequestedSurface();
-      }).catch(function (err) { Notify.error("Gestão de julgamentos AHP", err.message); $("ami-hierarchy-summary").textContent = "Não foi possível carregar as hierarquizações: " + err.message; });
+      }).catch(function (err) { Notify.error("Gestão de julgamentos AHP", err.message); $("ami-hierarchy-summary").textContent = "Não foi possível carregar as rodadas de análise: " + err.message; });
       else loadRequestedSurface();
     }
 

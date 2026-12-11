@@ -1,5 +1,5 @@
 /**
- * Resumo compartilhado das fases de hierarquização.
+ * Resumo compartilhado das fases de rodada de análise.
  * Reproduz o "summary" da Elegibilidade territorial (seção 1 e card "Camada de demandas" da seção 3)
  * para reutilização nas Fases 2 e 3. Objetos são clicáveis e abrem o modal
  * `#modal-objetos` renderizado por SLTObjetoDetalhe.

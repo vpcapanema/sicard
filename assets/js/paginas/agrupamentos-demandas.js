@@ -219,8 +219,8 @@
       passos.push('Em Homologação e publicação dos resultados, um gestor diferente de quem homologou deve reverter a homologação dos registros abaixo.' + lista(homologadas));
     }
     const alvo = hierarquizacoes.length === 1
-      ? `a hierarquização ${rotulo(hierarquizacoes[0])}.`
-      : 'as hierarquizações abaixo.' + lista(hierarquizacoes);
+      ? `a rodada de análise ${rotulo(hierarquizacoes[0])}.`
+      : 'as rodadas de análise abaixo.' + lista(hierarquizacoes);
     passos.push('Na Rodadas de análise, exclua ' + alvo);
     passos.push(`Volte à página Agrupamento de Demandas, recarregue a lista e exclua o agrupamento ${nome}.`);
     return `Para excluir o agrupamento ${nome}, siga esta ordem.\n` + passos.map((passo, i) => `${i + 1}. ${passo}`).join('\n');
@@ -251,7 +251,7 @@
         window.StatusFeedback.erro({
           title: 'Agrupamento em uso', actionTitle: 'Excluir agrupamentos', codigo: 'agrupamento_em_uso',
           message: vinculados.map(instrucoesExclusaoGrupo).join('\n\n') + '\n\nNenhum agrupamento foi excluído.',
-          solution: 'Exclua as hierarquizações listadas somente se elas puderem ser descartadas. ' +
+          solution: 'Exclua as rodadas de análise listadas somente se elas puderem ser descartadas. ' +
             'Para excluir apenas os agrupamentos livres, desmarque os agrupamentos em uso.',
           solutionLink: GESTAO_HIERARQUIZACOES,
         });
@@ -265,7 +265,7 @@
         title: 'Excluir Agrupamentos',
         message: selecionados.length === 1 ? 'Excluir o agrupamento selecionado?' : `Excluir os ${selecionados.length} agrupamentos selecionados?`,
         warning: selecionados.map(g => `${g.codigo} — ${g.nome}`).join('\n') +
-          '\n\nAs demandas não serão excluídas. Agrupamentos utilizados por hierarquizações não podem ser excluídos. ' +
+          '\n\nAs demandas não serão excluídas. Agrupamentos utilizados por rodadas de análise não podem ser excluídos. ' +
           'Se houver algum vínculo, nenhum agrupamento desta seleção será excluído.',
         confirmLabel: 'Excluir', danger: true,
       }))) return;

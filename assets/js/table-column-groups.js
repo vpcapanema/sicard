@@ -23,23 +23,23 @@
       nome: "homologacao",
       assinatura: ["Identificador da configuração", "Código da rodada de análise", "Resultados por demanda"],
       grupos: [
-        grupo("principal", "Hierarquização", ["Situação", "Código da rodada de análise", "Nome", "Descrição"], PRINCIPAL, true),
+        grupo("principal", "Rodada de análise", ["Situação", "Código da rodada de análise", "Nome", "Descrição"], PRINCIPAL, true),
         grupo("composicao", "Composição", ["Matriz de critérios e premissas", "Demandas do grupo", "Julgamentos dos projetos", "Pesos dos projetos", "Resultados por demanda"], PALETA[0]),
         grupo("homologacao", "Homologação", ["Data da homologação", "Responsável pela homologação"], PALETA[1]),
         grupo("cadastro", "Cadastro", ["Responsável pelo cadastro", "Data de cadastro", "Última atualização"], PALETA[2]),
-        grupo("classificacao", "Configuração e classificação", ["Identificador da configuração", "Tipo de demanda", "Grupo comparável", "Dados completos da hierarquização"], PALETA[3])
+        grupo("classificacao", "Configuração e classificação", ["Identificador da configuração", "Tipo de demanda", "Grupo comparável", "Dados completos da rodada de análise"], PALETA[3])
       ]
     },
     {
       nome: "hierarquizacao",
       assinatura: ["Código da rodada de análise", "Tipo de demanda", "Relatório da Fase 1"],
       grupos: [
-        grupo("principal", "Hierarquização", ["Situação", "Código da rodada de análise", "ID Julgamento", "Nome", "Descrição"], PRINCIPAL, true),
+        grupo("principal", "Rodada de análise", ["Situação", "Código da rodada de análise", "ID Julgamento", "Nome", "Descrição"], PRINCIPAL, true),
         grupo("relatorios", "Relatórios", ["Relatório da Fase 1", "Relatório da Fase 2", "Relatório da Fase 3", "Relatório consolidado"], PALETA[0]),
         grupo("composicao", "Composição", ["Matriz de critérios e premissas", "Demandas do grupo", "Julgamentos dos projetos", "Pesos dos projetos", "Resultados por demanda"], PALETA[1]),
         grupo("homologacao", "Homologação", ["Data da homologação", "Responsável pela homologação"], PALETA[2]),
         grupo("cadastro", "Cadastro", ["Responsável pelo cadastro", "Data de cadastro", "Última atualização"], PALETA[3]),
-        grupo("classificacao", "Classificação", ["Tipo de demanda", "Grupo comparável", "Dados completos da hierarquização"], PALETA[4])
+        grupo("classificacao", "Classificação", ["Tipo de demanda", "Grupo comparável", "Dados completos da rodada de análise"], PALETA[4])
       ]
     },
     {

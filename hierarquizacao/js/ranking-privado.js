@@ -73,7 +73,7 @@
       confirmacao: homologar
       ? { title: "Homologar resultados da análise", message: `Homologar “${item.nome}”? As demandas do grupo passarão a Análise multicritério concluída e nenhuma fase poderá ser recalculada. A reversão exige outro gestor ou um administrador.`, confirmLabel: "Homologar" }
       : { title: "Reverter homologação", message: `Reverter a homologação de “${item.nome}”? As demandas voltarão a Em análise multicritério, o recálculo das fases será liberado e a publicação desta rodada será revogada.`, confirmLabel: "Reverter" },
-      tarefa: homologar ? "Homologar resultados da hierarquização" : "Reverter homologação dos resultados",
+      tarefa: homologar ? "Homologar resultados da rodada de análise" : "Reverter homologação dos resultados",
       executar: () => homologar ? HierApi.homologar(item.codigo) : HierApi.reverterHomologacao(item.codigo),
       sucesso: homologar
         ? {title: "Resultados da análise homologados", message: "As demandas foram concluídas e o recálculo das fases foi travado. Agora você pode publicar os resultados no painel público."}
@@ -90,7 +90,7 @@
       },
       tarefa: "Revogar publicação dos resultados",
       executar: () => HierApi.despublicar(item.codigo),
-      sucesso: {title: "Hierarquização despublicada", message: "Os resultados não estão mais disponíveis no painel público. A homologação foi preservada."},
+      sucesso: {title: "Publicação dos resultados retirada", message: "Os resultados não estão mais disponíveis no painel público. A homologação foi preservada."},
     });
   }
   function renderHierarquizacoes() {
