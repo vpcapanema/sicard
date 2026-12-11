@@ -245,8 +245,7 @@ def test_demand_form_requires_operator_profile() -> None:
         response = client.get("/public/cadastro/nova-demanda/")
         assert response.status_code == 200
         assert 'data-requer-autenticacao="true"' in response.text
-        if profile in ('VISUALIZADOR','GESTOR','ADMIN'):
-            assert 'id="access-mode-notice"' in response.text
+        assert 'id="access-mode-notice"' not in response.text
 
 
 def test_auth_redirect_rejects_different_host() -> None:

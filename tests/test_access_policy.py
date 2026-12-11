@@ -70,8 +70,8 @@ def test_operator_cannot_browse_other_internal_modules(path):
 def test_read_only_page_has_context_and_accessible_control_script(profile, path):
     response = client(profile).get(path)
     assert response.status_code == 200
-    assert 'id="access-mode-notice"' in response.text
-    assert "Somente visualização" in response.text
+    assert 'id="access-mode-notice"' not in response.text
+    assert "Somente visualização" not in response.text
     assert 'id="sicard-access-policy" src="/assets/js/access-mode.js' in response.text
 
 
