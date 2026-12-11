@@ -46,7 +46,7 @@ def preparar_notificacao(pedido: dict, destinatario: str | None, nome_hierarquia
              f"{pedido['hierarquizacao_codigo']} — {nome_hierarquia}.\n\n{mensagem}\n\n"
              "Acesse o SICARD com sua conta, na página Complementação. Abra o bloco Atributos da hierarquização. "
              "Preencha e salve os atributos pendentes. Esta solicitação não reabre a avaliação cadastral da demanda. "
-             "A conclusão validada devolve a demanda ao status Em hierarquização.") if atributos else mensagem
+             "A conclusão validada devolve a demanda ao status Em análise multicritério.") if atributos else mensagem
     previa = {
         "destinatario": destinatario or "", "assunto": f"SICARD: complementação da demanda {codigo}",
         "texto": texto, "mensagem": mensagem, "revisao": pedido.get("revisao"),
@@ -102,7 +102,7 @@ def _notificar(pedido: dict, destinatario: str | None, nome_hierarquia: str, use
         orientacao = (
             "Abra o bloco Atributos da hierarquização. Preencha e salve os atributos pendentes. "
             "Esta solicitação não reabre a avaliação cadastral da demanda. "
-            "A conclusão validada devolve a demanda ao status Em hierarquização."
+            "A conclusão validada devolve a demanda ao status Em análise multicritério."
             if atributos else
             "Abra o bloco Cadastro e geometria. Salve as categorias solicitadas e conclua a solicitação."
         )
@@ -163,7 +163,7 @@ def solicitar_hierarquizacao(codigo: str, *, descricao: str, user: SessionUser) 
             if not faltantes:
                 continue
             if cadastro["status"] not in {STATUS_EM_HIERARQUIZACAO, STATUS_HIERARQUIZACAO_COMPLEMENTACAO}:
-                raise DemandaValidationError(f"A demanda {cab['codigo']} não está em hierarquização.", field="status")
+                raise DemandaValidationError(f"A demanda {cab['codigo']} não está em análise multicritério.", field="status")
             pedido = abertos.get(cab["codigo"]) or solicitar(
                 cab["codigo"], categorias=["atributos_objeto"], descricao=descricao, user=user,
                 hierarquizacao_codigo=codigo,

@@ -5,8 +5,8 @@ tabela (ver `.github/instructions/tabelas-padrao.instructions.md`). Este
 documento complementa [docs/padrao-tabelas.md](./padrao-tabelas.md).
 
 Toda tabela deve reproduzir **exatamente** o layout da tabela de referência
-**"Tabela das hierarquizações realizadas"**, da página
-`/restrict/hierarquizacao/processos/` (seção "Hierarquizações realizadas").
+**"Tabela das rodadas de análise realizadas"**, da página
+`/restrict/hierarquizacao/processos/` (seção "Rodadas de análise realizadas").
 Os valores abaixo foram medidos nos estilos computados dessa página em
 produção, com viewport de 1440 px.
 
@@ -83,7 +83,7 @@ Não somar margens adicionais; o corpo da seção é flex column com `gap: 8px`.
 
 ## 4. Título da tabela
 
-- Texto no formato "Tabela de/das …" (ex.: "Tabela das hierarquizações realizadas").
+- Texto no formato "Tabela de/das …" (ex.: "Tabela das rodadas de análise realizadas").
 - 16 px, peso 600, line-height 22,4 px, cor escura institucional (referência
   `#003b5a`), alinhado à esquerda, margem inferior 8 px.
 

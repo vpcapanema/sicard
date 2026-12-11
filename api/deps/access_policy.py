@@ -114,6 +114,8 @@ def write_permissions(path, method):
         if method == 'PATCH' and len(parts) == 4 and parts[2] == 'hierarquizacoes':
             return ('mad.operar', 'solicitacao.cumprir')
         return ('solicitacao.cumprir',)
+    if name == 'encaminhamentos':
+        return ('mad.operar',)
     if name == 'sei':
         return ('mocad.cadastrar_lote',)
     if path == '/api/demandas/hierarquia':

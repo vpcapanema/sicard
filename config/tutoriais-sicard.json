@@ -16,12 +16,12 @@
     {
       "id": "fases-mad",
       "titulo": "MAD · Análises e síntese",
-      "descricao": "Consulte as fases previstas para a rodada e prepare o índice geral."
+      "descricao": "Execute as fases previstas na rodada e prepare a síntese por demanda."
     },
     {
       "id": "resultados",
-      "titulo": "Resultados e transparência",
-      "descricao": "Confira a classificação, formalize o resultado e consulte a divulgação pública."
+      "titulo": "Resultados e encaminhamento",
+      "descricao": "Confira a síntese, homologue os resultados e consulte a divulgação pública."
     },
     {
       "id": "geoprocessamento",
@@ -98,9 +98,9 @@
     {
       "id": "agrupamento-demandas",
       "grupo": "preparacao-mad",
-      "titulo": "Agrupar demandas para hierarquização",
+      "titulo": "Agrupar demandas para uma rodada de análise",
       "perfil": "Gestor",
-      "resumo": "Defina o recorte comparável antes de cadastrar uma rodada.",
+      "resumo": "Crie um agrupamento, selecione os objetos de demanda e confirme os registros que integrarão a rodada.",
       "duracao": "0:39",
       "video": "04_agrupando_demandas.mp4",
       "capa": "04_agrupando_demandas_capa.jpg",
@@ -110,14 +110,14 @@
     {
       "id": "cadastrar-rodada",
       "grupo": "preparacao-mad",
-      "titulo": "Cadastrar uma rodada de hierarquização",
+      "titulo": "Criar uma rodada de análise",
       "perfil": "Gestor",
-      "resumo": "Associe um grupo de demandas a uma matriz de critérios e premissas.",
-      "duracao": "0:32",
-      "video": "05_cadastrando_hierarquizacao.mp4",
-      "capa": "05_cadastrando_hierarquizacao_capa.jpg",
-      "vtt": "05_cadastrando_hierarquizacao.vtt",
-      "srt": "05_cadastrando_hierarquizacao.srt"
+      "resumo": "Crie a rodada de análise, vincule o agrupamento e escolha a matriz de critérios e premissas.",
+      "duracao": "0:33",
+      "video": "05_criando_rodada_de_analise.mp4",
+      "capa": "05_criando_rodada_de_analise_capa.jpg",
+      "vtt": "05_criando_rodada_de_analise.vtt",
+      "srt": "05_criando_rodada_de_analise.srt"
     },
     {
       "id": "cadastrar-julgamento",
@@ -170,9 +170,9 @@
     {
       "id": "complementar-atributos",
       "grupo": "fases-mad",
-      "titulo": "Complementar atributos de demanda na Fase 3",
+      "titulo": "Complementar atributos de uma demanda",
       "perfil": "Gestor e Operador",
-      "resumo": "Trate as lacunas de atributos vinculadas à rodada antes de calcular a prioridade.",
+      "resumo": "Localize a pendência na Fase 3, abra a tabela de complementação e registre o valor com o perfil autorizado.",
       "duracao": "0:35",
       "video": "15_complementando_atributos.mp4",
       "capa": "15_complementando_atributos_capa.jpg",
@@ -182,22 +182,22 @@
     {
       "id": "priorizacao-e-sintese",
       "grupo": "fases-mad",
-      "titulo": "Calcular a prioridade e salvar a síntese",
+      "titulo": "Calcular os índices da Fase 3 e salvar a síntese",
       "perfil": "Gestor",
-      "resumo": "Fase 3. Calcule os índices por atributos e consolide a ordenação da rodada.",
+      "resumo": "Calcule o Índice de avaliação multiatributo, confira os valores e salve a síntese com o índice consolidado.",
       "duracao": "0:37",
-      "video": "10_calculando_priorizacao.mp4",
-      "capa": "10_calculando_priorizacao_capa.jpg",
-      "vtt": "10_calculando_priorizacao.vtt",
-      "srt": "10_calculando_priorizacao.srt"
+      "video": "10_calculando_indice_multiatributo.mp4",
+      "capa": "10_calculando_indice_multiatributo_capa.jpg",
+      "vtt": "10_calculando_indice_multiatributo.vtt",
+      "srt": "10_calculando_indice_multiatributo.srt"
     },
     {
       "id": "homologar-publicar",
       "grupo": "resultados",
-      "titulo": "Homologar, publicar e acompanhar o ranking",
+      "titulo": "Homologar e publicar resultados da análise",
       "perfil": "Gestor",
-      "resumo": "Confira a classificação, homologue a rodada e publique o ranking no painel público.",
-      "duracao": "0:31",
+      "resumo": "Confira a síntese por demanda e execute as ações de homologação e publicação dos resultados.",
+      "duracao": "0:34",
       "video": "homologar-publicar-sicard.mp4",
       "capa": "homologar-publicar-sicard_capa.jpg",
       "vtt": "homologar-publicar-sicard.vtt",
@@ -253,294 +253,294 @@
     }
   ],
   "arquivos": {
-    "01_cadastrando_demanda_sei.mp4": {
-      "bytes": 1261951,
-      "sha256": "c12927223d7a79679b431876dddf38fe1a2f7a982d91f027a5f84226135fd625"
-    },
-    "01_cadastrando_demanda_sei.srt": {
-      "bytes": 953,
-      "sha256": "7fcb0a922f2d948edcd789c6fcef9e8755cd90ee5b4e912552b7f51ef3646899"
-    },
-    "01_cadastrando_demanda_sei.vtt": {
-      "bytes": 932,
-      "sha256": "078463ea76b69e33cff21a2ef34d212aa801a3e24423a0dde9253693a9f594c4"
-    },
-    "01_cadastrando_demanda_sei_capa.jpg": {
-      "bytes": 152123,
-      "sha256": "db58357d540baeb5882a3e8371f74a5d5e6a667a736911d52a3035af6142f72a"
-    },
     "02_cadastrando_demanda_formulario.mp4": {
       "bytes": 2719931,
       "sha256": "476a12b531d5bb928d62908884ee99e1da100733214d29cfdd33a6b08ae7ea86"
-    },
-    "02_cadastrando_demanda_formulario.srt": {
-      "bytes": 1387,
-      "sha256": "2f1cebaf6e7cf3ca5f41e9735adaae7df22cbbb39ebaa6876d889338f8148494"
-    },
-    "02_cadastrando_demanda_formulario.vtt": {
-      "bytes": 1346,
-      "sha256": "c6a0c8e04c73a9eb5a7105208cbfc4fa4a3c26de331ead1c0d839d4dafceb340"
     },
     "02_cadastrando_demanda_formulario_capa.jpg": {
       "bytes": 169730,
       "sha256": "45f800f74d808fff729c5640f0d504bc4567bb2bb2a09c897e79f69f92b39f1e"
     },
-    "03_tributando_camadas.mp4": {
-      "bytes": 1377310,
-      "sha256": "70d533b753753c55f4b74e25020cc758f18d246479a690609d4f48ff214606b7"
+    "02_cadastrando_demanda_formulario.vtt": {
+      "bytes": 1346,
+      "sha256": "c6a0c8e04c73a9eb5a7105208cbfc4fa4a3c26de331ead1c0d839d4dafceb340"
     },
-    "03_tributando_camadas.srt": {
-      "bytes": 672,
-      "sha256": "726f34b89be2f60f96b9e797902ac81207a0225b53e308dea73e049e9f116f39"
+    "02_cadastrando_demanda_formulario.srt": {
+      "bytes": 1387,
+      "sha256": "2f1cebaf6e7cf3ca5f41e9735adaae7df22cbbb39ebaa6876d889338f8148494"
     },
-    "03_tributando_camadas.vtt": {
-      "bytes": 661,
-      "sha256": "c3a6338d2c05db6a4dc2660bc9060dfe0614f98240961f12629bf8986eb731c5"
+    "01_cadastrando_demanda_sei.mp4": {
+      "bytes": 1261951,
+      "sha256": "c12927223d7a79679b431876dddf38fe1a2f7a982d91f027a5f84226135fd625"
     },
-    "03_tributando_camadas_capa.jpg": {
-      "bytes": 157691,
-      "sha256": "19f233ddef87a3bb6fd8c81479e60396f66784ca5a1e8326ff43a6d728141659"
+    "01_cadastrando_demanda_sei_capa.jpg": {
+      "bytes": 152123,
+      "sha256": "db58357d540baeb5882a3e8371f74a5d5e6a667a736911d52a3035af6142f72a"
     },
-    "04_agrupando_demandas.mp4": {
-      "bytes": 1383540,
-      "sha256": "7226d0207e56e368acf7d7630f226da1b1f6141f54afb32c3d807d70cd751703"
+    "01_cadastrando_demanda_sei.vtt": {
+      "bytes": 932,
+      "sha256": "078463ea76b69e33cff21a2ef34d212aa801a3e24423a0dde9253693a9f594c4"
     },
-    "04_agrupando_demandas.srt": {
-      "bytes": 904,
-      "sha256": "3cd274c2f3191f8f3e984fafc5f68f0554ce7a7240f6f2b648ce0b4e0d904d7c"
-    },
-    "04_agrupando_demandas.vtt": {
-      "bytes": 883,
-      "sha256": "7ab89fd35211b7b6bd15f81f1c28dc3ec58c310f328287ceb15d1a58c058ffb7"
-    },
-    "04_agrupando_demandas_capa.jpg": {
-      "bytes": 129391,
-      "sha256": "6f298411be5469ea57b0306a3cd87de2311143c64800fa9770cc99dad259e6eb"
-    },
-    "05_cadastrando_hierarquizacao.mp4": {
-      "bytes": 1086539,
-      "sha256": "f4033325631966b56005176be27fe136060582136a76cd47ee787ccf5953283c"
-    },
-    "05_cadastrando_hierarquizacao.srt": {
-      "bytes": 745,
-      "sha256": "e50061a8fea1bde38079b542b21cde9f42d8695d725aaccb512112d3f7bf656d"
-    },
-    "05_cadastrando_hierarquizacao.vtt": {
-      "bytes": 731,
-      "sha256": "7626f367905cac351657220f4e8f0623c5e20a79f8c32bba24c3519c436c960e"
-    },
-    "05_cadastrando_hierarquizacao_capa.jpg": {
-      "bytes": 154260,
-      "sha256": "e2eceeedaf08962cc820db99661271eb9ad0a06defbd8e966d2d00fee3602fd9"
-    },
-    "06_cadastrando_julgamento.mp4": {
-      "bytes": 2262133,
-      "sha256": "ab42c4b592032bd5f7ce04ea5e935155c6eaf2fae917944842a180ab924e2335"
-    },
-    "06_cadastrando_julgamento.srt": {
-      "bytes": 867,
-      "sha256": "88d0a98e0b9e8e9f9c00425c09501ca8ff615299443c86bdb6eb4bf2e9c6412d"
-    },
-    "06_cadastrando_julgamento.vtt": {
-      "bytes": 850,
-      "sha256": "54c6be265bdad62441a648216da05c1c4384f9e5a553f8435e58fd675bc69cd6"
-    },
-    "06_cadastrando_julgamento_capa.jpg": {
-      "bytes": 171736,
-      "sha256": "96af700cd4bf69529fc0089c57b9e64665d8cdbcb177eac96c2879675a8785fd"
-    },
-    "07_consolidando_respostas.mp4": {
-      "bytes": 1356987,
-      "sha256": "ebdac2893fcb6aa975f6a69765f14ea5de438d6f74d9a99cf473360d2a209059"
-    },
-    "07_consolidando_respostas.srt": {
-      "bytes": 863,
-      "sha256": "f9e96762ac06d211bfdc229e7fd8660d1856cff1c2268ee31381ade57d5988f0"
-    },
-    "07_consolidando_respostas.vtt": {
-      "bytes": 846,
-      "sha256": "9666943939a93dd1d114c15fb1984c5ea5861e15365c8063b3248bc480211e6e"
-    },
-    "07_consolidando_respostas_capa.jpg": {
-      "bytes": 158923,
-      "sha256": "1a0f427fa082cbaee4d4fefffaf9de630694b30bde5d3a2f30ec21cefe7d744b"
-    },
-    "08_analisando_elegibilidade.mp4": {
-      "bytes": 3733396,
-      "sha256": "fcba5da2d5779342594858a0ba4ec8e1b6c678a6d38e022a2807e24ab2520302"
-    },
-    "08_analisando_elegibilidade.srt": {
-      "bytes": 1058,
-      "sha256": "ae3de6eda53ba7b74096998fc6d091318a28adaffbca926112a4851d81cccd02"
-    },
-    "08_analisando_elegibilidade.vtt": {
-      "bytes": 1033,
-      "sha256": "f4d7ac09ec4fd0453ef5e92b172764261bcf9f25ec83f6281f74a97329e3903c"
-    },
-    "08_analisando_elegibilidade_capa.jpg": {
-      "bytes": 204939,
-      "sha256": "be2970414c07a05ac328671363db277eb5136a127073409c5be5a57bad2e2490"
-    },
-    "09_preparando_favorabilidade.mp4": {
-      "bytes": 3993984,
-      "sha256": "bde07f1ec322dcc02d991fd46c7e6ff8fc8b1e59c4dad7bd7a7a47faf2103c7d"
-    },
-    "09_preparando_favorabilidade.srt": {
-      "bytes": 1034,
-      "sha256": "a0959404854ffbfe3129450548d35d5e36c0fa034a9772af5e7a95f359141514"
-    },
-    "09_preparando_favorabilidade.vtt": {
-      "bytes": 1009,
-      "sha256": "0b808856ca9f52f622103a0c7abdb3a15b9ceaee86e008738f4b0b371ad2be83"
-    },
-    "09_preparando_favorabilidade_capa.jpg": {
-      "bytes": 216397,
-      "sha256": "56b1894512cd783ee6d35d33718121897da61d823e9ff505e7be4ca15a1a44aa"
-    },
-    "10_calculando_priorizacao.mp4": {
-      "bytes": 2296990,
-      "sha256": "664beeb87808370f3b6f2f08155b50725885bc39b2cae05741cf36964cf46e69"
-    },
-    "10_calculando_priorizacao.srt": {
-      "bytes": 791,
-      "sha256": "4d54335b5dd4944ca0851ca4291db35ec5a0eaa9827dc38c35c0f342aed280af"
-    },
-    "10_calculando_priorizacao.vtt": {
-      "bytes": 777,
-      "sha256": "29ff6a0102a7bb9b5f30d9d70b90dd6b9e972c797d48a04ab680b842222a8e52"
-    },
-    "10_calculando_priorizacao_capa.jpg": {
-      "bytes": 112916,
-      "sha256": "0aa1f5da894507de08423690b2488ecf128bfa1a2e1eec16323b5fd461844f7b"
-    },
-    "11_consultando_extracoes.mp4": {
-      "bytes": 709830,
-      "sha256": "e168d4fccd077912ef2a26a41e7ea01a481161682fa2150c60cca9ab66b35da6"
-    },
-    "11_consultando_extracoes.srt": {
-      "bytes": 566,
-      "sha256": "335466e69c5bd4a484ec2dc4b1951edd855bf9f0a74a763a58a3b22e89795e75"
-    },
-    "11_consultando_extracoes.vtt": {
-      "bytes": 558,
-      "sha256": "99edbc88f7b79e502446b4108a26ab25062cd94510813e028b8d400b0407ff13"
-    },
-    "11_consultando_extracoes_capa.jpg": {
-      "bytes": 141401,
-      "sha256": "572d41557deaa9296e4ffee0535894952ce349252148c527a59018f89801af46"
-    },
-    "12_preparando_extracao.mp4": {
-      "bytes": 2698438,
-      "sha256": "8cf917b54d8f0fc53d7edc361e76a366b9b745ad07ac8932ce09ccb620c1d8b3"
-    },
-    "12_preparando_extracao.srt": {
-      "bytes": 897,
-      "sha256": "f8cc27f39617695191865bbbbab2e58a16e4e05806a38ef0e8b8e85ae855269d"
-    },
-    "12_preparando_extracao.vtt": {
-      "bytes": 880,
-      "sha256": "db2ae6daf0f15f6cf63837dd2128463ac7c591a2b0834092ee55310c5f5b9f98"
-    },
-    "12_preparando_extracao_capa.jpg": {
-      "bytes": 178446,
-      "sha256": "60dc486d0e636a55aee6cd82bd1cbaf3755d2af99e26ac6862f29eda64707250"
-    },
-    "13_complementando_dados_cadastrais.mp4": {
-      "bytes": 1178740,
-      "sha256": "04414a504cd1c0f76a2666e87d7c2e1f7f9abaae8763f749a5c2d0db1a62112c"
-    },
-    "13_complementando_dados_cadastrais.srt": {
-      "bytes": 712,
-      "sha256": "2498d983d8e153c78c3d9739fa5a5d00bc08f184ff5d1a565ea29ebdfb5caa33"
-    },
-    "13_complementando_dados_cadastrais.vtt": {
-      "bytes": 698,
-      "sha256": "80897fd6ca29ed2368f7b7065984f96495bf0cc7f297f1dac43a9190be7186a7"
-    },
-    "13_complementando_dados_cadastrais_capa.jpg": {
-      "bytes": 185196,
-      "sha256": "35f7bc5fc39a022333e67b52c1093c647d148ec57ff6b43f8a8763646f39a453"
-    },
-    "14_complementando_geometria.mp4": {
-      "bytes": 976754,
-      "sha256": "9aa8ba25e092d3acb507b57f696eb82f46e045ca11f2e04f7b26331a0252ed4c"
-    },
-    "14_complementando_geometria.srt": {
-      "bytes": 641,
-      "sha256": "e22c39289f126830dc31d3ed596dc0275198ccd62bd3724f270f01c0fd582072"
-    },
-    "14_complementando_geometria.vtt": {
-      "bytes": 630,
-      "sha256": "b078a28380f2d10eec03e73c6563751075a4703536936465503acbc9d2391811"
-    },
-    "14_complementando_geometria_capa.jpg": {
-      "bytes": 185196,
-      "sha256": "35f7bc5fc39a022333e67b52c1093c647d148ec57ff6b43f8a8763646f39a453"
-    },
-    "15_complementando_atributos.mp4": {
-      "bytes": 1704829,
-      "sha256": "971f0e47dae2e4974178c1e00753d813cbd6cd6ffbe6f90665b791969bbba760"
-    },
-    "15_complementando_atributos.srt": {
-      "bytes": 786,
-      "sha256": "49c3636dc706a194573b9b9b5dd39d320050d4969ca2401e603f4b0c8ce7395a"
-    },
-    "15_complementando_atributos.vtt": {
-      "bytes": 772,
-      "sha256": "e5614e0b70fcdc6d7a47a6d495bbbf052f7f23829efe6b2e87d4063fb2abb180"
-    },
-    "15_complementando_atributos_capa.jpg": {
-      "bytes": 112916,
-      "sha256": "0aa1f5da894507de08423690b2488ecf128bfa1a2e1eec16323b5fd461844f7b"
-    },
-    "16_cadastrando_usuario.mp4": {
-      "bytes": 1144252,
-      "sha256": "14e1d38b2e917e1b4a9d93b8f78f6845e364fff20fbf68884718eba955115c28"
-    },
-    "16_cadastrando_usuario.srt": {
-      "bytes": 864,
-      "sha256": "b062d481db5c2bbf6b397888c227aa9581795d001b9243505fd25da7cc47bfd3"
-    },
-    "16_cadastrando_usuario.vtt": {
-      "bytes": 847,
-      "sha256": "4b95ea8c911872a023fd7b734c0174908014410bd0bb685bbd3905200eaf4521"
-    },
-    "16_cadastrando_usuario_capa.jpg": {
-      "bytes": 153010,
-      "sha256": "ad51a04563bba0a6c4f3b210e88a8f3020452de260c9f6f940625a91d0288cac"
+    "01_cadastrando_demanda_sei.srt": {
+      "bytes": 953,
+      "sha256": "7fcb0a922f2d948edcd789c6fcef9e8755cd90ee5b4e912552b7f51ef3646899"
     },
     "analise-demanda-sicard.mp4": {
       "bytes": 1718188,
       "sha256": "9d3b2f3f5552b7de695eaa3f602d55db0eca2b467f967b798632b4f583ba55c1"
     },
-    "analise-demanda-sicard.srt": {
-      "bytes": 1246,
-      "sha256": "62df3ce10be45a692e65cd9f981e2e0526cedd26615c8de9c68b73ed40784a4a"
+    "analise-demanda-sicard_capa.jpg": {
+      "bytes": 167867,
+      "sha256": "6441614a089e8a8e90a09d716f2190f0e0907349ecd66ce11e0a7bac2cd78015"
     },
     "analise-demanda-sicard.vtt": {
       "bytes": 1213,
       "sha256": "d470ba7f220f176063011dfd3cdfc5cc1cbb7ab3b2e0ceabf5d79647df87b19d"
     },
-    "analise-demanda-sicard_capa.jpg": {
-      "bytes": 167867,
-      "sha256": "6441614a089e8a8e90a09d716f2190f0e0907349ecd66ce11e0a7bac2cd78015"
+    "analise-demanda-sicard.srt": {
+      "bytes": 1246,
+      "sha256": "62df3ce10be45a692e65cd9f981e2e0526cedd26615c8de9c68b73ed40784a4a"
+    },
+    "13_complementando_dados_cadastrais.mp4": {
+      "bytes": 1178740,
+      "sha256": "04414a504cd1c0f76a2666e87d7c2e1f7f9abaae8763f749a5c2d0db1a62112c"
+    },
+    "13_complementando_dados_cadastrais_capa.jpg": {
+      "bytes": 185196,
+      "sha256": "35f7bc5fc39a022333e67b52c1093c647d148ec57ff6b43f8a8763646f39a453"
+    },
+    "13_complementando_dados_cadastrais.vtt": {
+      "bytes": 698,
+      "sha256": "80897fd6ca29ed2368f7b7065984f96495bf0cc7f297f1dac43a9190be7186a7"
+    },
+    "13_complementando_dados_cadastrais.srt": {
+      "bytes": 712,
+      "sha256": "2498d983d8e153c78c3d9739fa5a5d00bc08f184ff5d1a565ea29ebdfb5caa33"
+    },
+    "14_complementando_geometria.mp4": {
+      "bytes": 976754,
+      "sha256": "9aa8ba25e092d3acb507b57f696eb82f46e045ca11f2e04f7b26331a0252ed4c"
+    },
+    "14_complementando_geometria_capa.jpg": {
+      "bytes": 185196,
+      "sha256": "35f7bc5fc39a022333e67b52c1093c647d148ec57ff6b43f8a8763646f39a453"
+    },
+    "14_complementando_geometria.vtt": {
+      "bytes": 630,
+      "sha256": "b078a28380f2d10eec03e73c6563751075a4703536936465503acbc9d2391811"
+    },
+    "14_complementando_geometria.srt": {
+      "bytes": 641,
+      "sha256": "e22c39289f126830dc31d3ed596dc0275198ccd62bd3724f270f01c0fd582072"
+    },
+    "04_agrupando_demandas.mp4": {
+      "bytes": 1280414,
+      "sha256": "9318c38e3061941491b89acab60cc92e1cd93bb120200ccecaa4c21f37700232"
+    },
+    "04_agrupando_demandas_capa.jpg": {
+      "bytes": 119537,
+      "sha256": "4395174f470fe15fdea41e3ebb87376aefe624c6ae2bc10a9976f3664b379179"
+    },
+    "04_agrupando_demandas.vtt": {
+      "bytes": 881,
+      "sha256": "88b33a603e2255ea74ee0e6e3737e7d9e13f65fb3f9f97a7c226900fffa0d9a7"
+    },
+    "04_agrupando_demandas.srt": {
+      "bytes": 902,
+      "sha256": "09df3c8a5c1bffc351b83abc6face0998c17706c9d35a75392e3964df626f1a0"
+    },
+    "05_criando_rodada_de_analise.mp4": {
+      "bytes": 1166941,
+      "sha256": "f90a83c30020c805c362200eb593b9de72bc6fcd292fd2e374d1fb24094e28f8"
+    },
+    "05_criando_rodada_de_analise_capa.jpg": {
+      "bytes": 151713,
+      "sha256": "8b7a9b026d4d62ebed3c0d867c23a4007c9fa02acc0e19cf04afd731c4520388"
+    },
+    "05_criando_rodada_de_analise.vtt": {
+      "bytes": 726,
+      "sha256": "7adf77761c1ae992c74c0053360e696b893febf0d8911ff2a7772e0ab5d2a296"
+    },
+    "05_criando_rodada_de_analise.srt": {
+      "bytes": 740,
+      "sha256": "0913494abd73e6e1121a829c3a6eea3fdb6cf6e2be2219fc504bfdf6fff95cd5"
+    },
+    "06_cadastrando_julgamento.mp4": {
+      "bytes": 2262133,
+      "sha256": "ab42c4b592032bd5f7ce04ea5e935155c6eaf2fae917944842a180ab924e2335"
+    },
+    "06_cadastrando_julgamento_capa.jpg": {
+      "bytes": 171736,
+      "sha256": "96af700cd4bf69529fc0089c57b9e64665d8cdbcb177eac96c2879675a8785fd"
+    },
+    "06_cadastrando_julgamento.vtt": {
+      "bytes": 850,
+      "sha256": "54c6be265bdad62441a648216da05c1c4384f9e5a553f8435e58fd675bc69cd6"
+    },
+    "06_cadastrando_julgamento.srt": {
+      "bytes": 867,
+      "sha256": "88d0a98e0b9e8e9f9c00425c09501ca8ff615299443c86bdb6eb4bf2e9c6412d"
+    },
+    "07_consolidando_respostas.mp4": {
+      "bytes": 1356987,
+      "sha256": "ebdac2893fcb6aa975f6a69765f14ea5de438d6f74d9a99cf473360d2a209059"
+    },
+    "07_consolidando_respostas_capa.jpg": {
+      "bytes": 158923,
+      "sha256": "1a0f427fa082cbaee4d4fefffaf9de630694b30bde5d3a2f30ec21cefe7d744b"
+    },
+    "07_consolidando_respostas.vtt": {
+      "bytes": 846,
+      "sha256": "9666943939a93dd1d114c15fb1984c5ea5861e15365c8063b3248bc480211e6e"
+    },
+    "07_consolidando_respostas.srt": {
+      "bytes": 863,
+      "sha256": "f9e96762ac06d211bfdc229e7fd8660d1856cff1c2268ee31381ade57d5988f0"
+    },
+    "08_analisando_elegibilidade.mp4": {
+      "bytes": 3701708,
+      "sha256": "863875b45851f58105b01a6a67e20e24ee6ef247e73e5102e0a80444d65aaf44"
+    },
+    "08_analisando_elegibilidade_capa.jpg": {
+      "bytes": 204938,
+      "sha256": "ede591d7b9b35c11b008ceb525896f9687a938abbd29a7264f16574a929335e6"
+    },
+    "08_analisando_elegibilidade.vtt": {
+      "bytes": 1025,
+      "sha256": "bfd81096b718f47307ff9f1235313a1745931163b52e79eb88e40caa3d352996"
+    },
+    "08_analisando_elegibilidade.srt": {
+      "bytes": 1050,
+      "sha256": "94ec3a2fa59c77e2e22ddef49cd7d7a3981591ea9c2bd790ec01493d76e2dcf6"
+    },
+    "09_preparando_favorabilidade.mp4": {
+      "bytes": 3872457,
+      "sha256": "066e2e3cec6e6fade3215a7bbf620e3b9736c6ef96ffceced0764cf3a0c388f7"
+    },
+    "09_preparando_favorabilidade_capa.jpg": {
+      "bytes": 216397,
+      "sha256": "56b1894512cd783ee6d35d33718121897da61d823e9ff505e7be4ca15a1a44aa"
+    },
+    "09_preparando_favorabilidade.vtt": {
+      "bytes": 1011,
+      "sha256": "5bd5617eb1fcf5bdbfa5b5b421408e57177b52c4cbcc1efc71aa760616ecb9d5"
+    },
+    "09_preparando_favorabilidade.srt": {
+      "bytes": 1036,
+      "sha256": "047ab312733e6f3947232764f8771e1c78d4b0369b9094d0e65eaa47c261f697"
+    },
+    "15_complementando_atributos.mp4": {
+      "bytes": 1328083,
+      "sha256": "d894659784421d2dcca12f27c052716816558b0bd001629c9f014e1113e4c675"
+    },
+    "15_complementando_atributos_capa.jpg": {
+      "bytes": 112631,
+      "sha256": "31e97e42f303a6730e0930debd72fa592addac7b86df2d5d47863b3832d959ed"
+    },
+    "15_complementando_atributos.vtt": {
+      "bytes": 775,
+      "sha256": "a0dcfbc64d9d651341d0fef3b8c35b245681e23aa2e5873ab4fa545d0ece6baa"
+    },
+    "15_complementando_atributos.srt": {
+      "bytes": 789,
+      "sha256": "9e7378644ceb806c791a7a22ee7f3ca86e2ad460299768349a87ba6f604a838b"
+    },
+    "10_calculando_indice_multiatributo.mp4": {
+      "bytes": 2390888,
+      "sha256": "55d868015b6c67b144f2f7909397f03f5dabe7a9108242a083c55b86985ddf1c"
+    },
+    "10_calculando_indice_multiatributo_capa.jpg": {
+      "bytes": 112631,
+      "sha256": "31e97e42f303a6730e0930debd72fa592addac7b86df2d5d47863b3832d959ed"
+    },
+    "10_calculando_indice_multiatributo.vtt": {
+      "bytes": 833,
+      "sha256": "60a7fb5b22d6a4118f940e0b1c7e56c8d0c2724b91b602a99c3cf119da0774ba"
+    },
+    "10_calculando_indice_multiatributo.srt": {
+      "bytes": 850,
+      "sha256": "ba5036da2778f98cab708f2992dbfb072e7a3ab9e66df8a958f4f22bb1678956"
     },
     "homologar-publicar-sicard.mp4": {
-      "bytes": 1947360,
-      "sha256": "fe9d861abeac33e4b388f3d3cf4e69269791d334e91e062246d0ed65d47703c2"
-    },
-    "homologar-publicar-sicard.srt": {
-      "bytes": 689,
-      "sha256": "3cc0ad5bb2e658d2e7fe0555fdfd2e8038062c6e80377f1ed58743601edfbd7a"
-    },
-    "homologar-publicar-sicard.vtt": {
-      "bytes": 678,
-      "sha256": "1374b7b0e5728bdc97fe2d8a7f9289bb805b657c868a8cb4dad1d62bda45a508"
+      "bytes": 2566144,
+      "sha256": "a7075681551db523000dfab91c860daf9c2a24c6a0ed1140f2f851daee1923c1"
     },
     "homologar-publicar-sicard_capa.jpg": {
-      "bytes": 142479,
-      "sha256": "6f72d92e921370fb26a45ba297dcb5a0f99fe599d8942edff6ad4256566ae3d3"
+      "bytes": 152234,
+      "sha256": "bc3e9795a3fe21426c8b4d98b3a7ace872aa1aa4526b6ecf3c357ecdfea7e8d1"
+    },
+    "homologar-publicar-sicard.vtt": {
+      "bytes": 754,
+      "sha256": "17bf19db0d9e2c0759074aefaa83929ffd57796bcc47cc8308a144f6f0ac39bf"
+    },
+    "homologar-publicar-sicard.srt": {
+      "bytes": 768,
+      "sha256": "af18ba1c18170fdde8ab3303a0362a4c98a7eecd068d41a303f55da27a624045"
+    },
+    "03_tributando_camadas.mp4": {
+      "bytes": 1377310,
+      "sha256": "70d533b753753c55f4b74e25020cc758f18d246479a690609d4f48ff214606b7"
+    },
+    "03_tributando_camadas_capa.jpg": {
+      "bytes": 157691,
+      "sha256": "19f233ddef87a3bb6fd8c81479e60396f66784ca5a1e8326ff43a6d728141659"
+    },
+    "03_tributando_camadas.vtt": {
+      "bytes": 661,
+      "sha256": "c3a6338d2c05db6a4dc2660bc9060dfe0614f98240961f12629bf8986eb731c5"
+    },
+    "03_tributando_camadas.srt": {
+      "bytes": 672,
+      "sha256": "726f34b89be2f60f96b9e797902ac81207a0225b53e308dea73e049e9f116f39"
+    },
+    "12_preparando_extracao.mp4": {
+      "bytes": 2698438,
+      "sha256": "8cf917b54d8f0fc53d7edc361e76a366b9b745ad07ac8932ce09ccb620c1d8b3"
+    },
+    "12_preparando_extracao_capa.jpg": {
+      "bytes": 178446,
+      "sha256": "60dc486d0e636a55aee6cd82bd1cbaf3755d2af99e26ac6862f29eda64707250"
+    },
+    "12_preparando_extracao.vtt": {
+      "bytes": 880,
+      "sha256": "db2ae6daf0f15f6cf63837dd2128463ac7c591a2b0834092ee55310c5f5b9f98"
+    },
+    "12_preparando_extracao.srt": {
+      "bytes": 897,
+      "sha256": "f8cc27f39617695191865bbbbab2e58a16e4e05806a38ef0e8b8e85ae855269d"
+    },
+    "11_consultando_extracoes.mp4": {
+      "bytes": 709830,
+      "sha256": "e168d4fccd077912ef2a26a41e7ea01a481161682fa2150c60cca9ab66b35da6"
+    },
+    "11_consultando_extracoes_capa.jpg": {
+      "bytes": 141401,
+      "sha256": "572d41557deaa9296e4ffee0535894952ce349252148c527a59018f89801af46"
+    },
+    "11_consultando_extracoes.vtt": {
+      "bytes": 558,
+      "sha256": "99edbc88f7b79e502446b4108a26ab25062cd94510813e028b8d400b0407ff13"
+    },
+    "11_consultando_extracoes.srt": {
+      "bytes": 566,
+      "sha256": "335466e69c5bd4a484ec2dc4b1951edd855bf9f0a74a763a58a3b22e89795e75"
+    },
+    "16_cadastrando_usuario.mp4": {
+      "bytes": 1144252,
+      "sha256": "14e1d38b2e917e1b4a9d93b8f78f6845e364fff20fbf68884718eba955115c28"
+    },
+    "16_cadastrando_usuario_capa.jpg": {
+      "bytes": 153010,
+      "sha256": "ad51a04563bba0a6c4f3b210e88a8f3020452de260c9f6f940625a91d0288cac"
+    },
+    "16_cadastrando_usuario.vtt": {
+      "bytes": 847,
+      "sha256": "4b95ea8c911872a023fd7b734c0174908014410bd0bb685bbd3905200eaf4521"
+    },
+    "16_cadastrando_usuario.srt": {
+      "bytes": 864,
+      "sha256": "b062d481db5c2bbf6b397888c227aa9581795d001b9243505fd25da7cc47bfd3"
     }
   },
-  "diretorio_storage": "aplicacao/documentacao/tutoriais/20261211-b77d2798e237e695"
+  "diretorio_storage": "aplicacao/documentacao/tutoriais/20261211-1a371f8691c9e9f1"
 }

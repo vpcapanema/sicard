@@ -17,7 +17,7 @@
   function padronizarTabela(table, ranking = false, item) {
     SLTAnalysisTable(table, item);
     if (ranking) {
-      table.analysisControls.sort = rows => [...rows].sort((a, b) => Number(a.dataset.posicao || Infinity) - Number(b.dataset.posicao || Infinity));
+      table.analysisControls.sort = rows => [...rows].sort((a, b) => a.dataset.nome.localeCompare(b.dataset.nome, "pt-BR"));
       table.analysisControls.draw();
     }
     return table.analysisControls;
@@ -58,25 +58,25 @@
     if (!item || item.status !== "homologada" || !gestor()) return;
     await executarAcao(item, {
       confirmacao: {
-        title: "Publicar hierarquização",
-        message: `Publicar os índices e as posições de “${item.nome}” no painel público? Os resultados serão identificados pelo grupo e pela rodada. Dados pessoais não serão publicados.`,
+        title: "Publicar resultados da análise",
+        message: `Publicar os indicadores por demanda de “${item.nome}” no painel público? Os resultados serão identificados pelo grupo e pela rodada. Dados pessoais não serão publicados.`,
         confirmLabel: "Publicar",
       },
       tarefa: "Publicar resultados homologados",
       executar: () => HierApi.publicar(item.codigo),
-      sucesso: {title: "Hierarquização publicada", message: "Os índices e as posições desta rodada estão disponíveis no painel público."},
+      sucesso: {title: "Resultados da análise publicados", message: "Os indicadores desta rodada estão disponíveis para consulta por demanda."},
     });
   }
   async function alterarHomologacao(item, homologar) {
     if (!item) return;
     await executarAcao(item, {
       confirmacao: homologar
-      ? { title: "Homologar hierarquização", message: `Homologar “${item.nome}”? As demandas do grupo passarão a Hierarquização concluída e nenhuma fase poderá ser recalculada. A reversão exige outro gestor ou um administrador.`, confirmLabel: "Homologar" }
-      : { title: "Reverter homologação", message: `Reverter a homologação de “${item.nome}”? As demandas voltarão a Em hierarquização, o recálculo das fases será liberado e a publicação desta rodada será revogada.`, confirmLabel: "Reverter" },
+      ? { title: "Homologar resultados da análise", message: `Homologar “${item.nome}”? As demandas do grupo passarão a Análise multicritério concluída e nenhuma fase poderá ser recalculada. A reversão exige outro gestor ou um administrador.`, confirmLabel: "Homologar" }
+      : { title: "Reverter homologação", message: `Reverter a homologação de “${item.nome}”? As demandas voltarão a Em análise multicritério, o recálculo das fases será liberado e a publicação desta rodada será revogada.`, confirmLabel: "Reverter" },
       tarefa: homologar ? "Homologar resultados da hierarquização" : "Reverter homologação dos resultados",
       executar: () => homologar ? HierApi.homologar(item.codigo) : HierApi.reverterHomologacao(item.codigo),
       sucesso: homologar
-        ? {title: "Hierarquização homologada", message: "As demandas foram concluídas e o recálculo das fases foi travado. Agora você pode publicar os resultados no painel público."}
+        ? {title: "Resultados da análise homologados", message: "As demandas foram concluídas e o recálculo das fases foi travado. Agora você pode publicar os resultados no painel público."}
         : {title: "Homologação revertida", message: "O recálculo das fases foi liberado e a publicação desta rodada foi revogada."},
     });
   }
@@ -84,8 +84,8 @@
     if (!item || !gestor() || !item.dados_hierarquizacao?.cabecalho_grupo?.publicacao?.ativa) return;
     await executarAcao(item, {
       confirmacao: {
-        title: "Despublicar hierarquização",
-        message: `Retirar os índices e as posições de “${item.nome}” do painel público? A homologação e os resultados salvos serão preservados.`,
+        title: "Retirar publicação dos resultados",
+        message: `Retirar os indicadores por demanda de “${item.nome}” do painel público? A homologação e os resultados salvos serão preservados.`,
         confirmLabel: "Despublicar",
       },
       tarefa: "Revogar publicação dos resultados",
@@ -96,7 +96,7 @@
   function renderHierarquizacoes() {
     const body = $("ranking-hier-tbody");
     body.innerHTML = hierarquizacoes.map(item => `<tr data-row-codigo="${esc(item.codigo)}">
-      <td><span class="ranking-finalizado">${item.status === "homologada" ? "Finalizada e homologada" : "Ranking calculado — aguardando homologação"}${item.dados_hierarquizacao?.cabecalho_grupo?.publicacao?.ativa ? " · Publicada" : " · Não publicada"}</span></td>
+      <td><span class="ranking-finalizado">${item.status === "homologada" ? "Finalizada e homologada" : "Resultados calculados — aguardando homologação"}${item.dados_hierarquizacao?.cabecalho_grupo?.publicacao?.ativa ? " · Publicada" : " · Não publicada"}</span></td>
       <td><button type="button" class="ami-cell-link" data-visualizar="${esc(item.codigo)}">${esc(item.codigo)}</button></td>
       <td>${item.config_codigo || item.config_id ? `<button type="button" class="ami-cell-link" data-visualizar="${esc(item.codigo)}">${esc(item.config_codigo || item.config_id)}</button>` : "—"}</td>
       <td><button type="button" class="ami-cell-link" data-detalhes="${esc(item.codigo)}">${esc(item.nome)}</button></td>
@@ -115,9 +115,9 @@
     const table = body.closest("table");
     const state = padronizarTabela(table);
     const controls = table.closest(".ami-report-table").querySelector(".admin-actions");
-    controls.innerHTML = '<button type="button" class="admin-icon-btn view" aria-label="Visualizar" title="Visualizar ranking e informações do grupo selecionado"><i class="fas fa-eye" aria-hidden="true"></i></button><button type="button" class="admin-icon-btn edit-group" aria-label="Visualizar no painel restrito" title="Abrir painel restrito existente"><i class="fas fa-lock" aria-hidden="true"></i></button><button type="button" class="admin-icon-btn reload" aria-label="Visualizar no painel público" title="Abrir painel público existente"><i class="fas fa-globe" aria-hidden="true"></i></button>'
-      + '<button type="button" class="admin-icon-btn save" data-acao="homologar" aria-label="Homologar" title="Homologar: conclui as demandas do grupo e trava o recálculo"><i class="fas fa-circle-check" aria-hidden="true"></i></button>'
-      + '<button type="button" class="admin-icon-btn save" data-acao="publicar" aria-label="Publicar" title="Publicar os resultados homologados no painel público"><i class="fas fa-bullhorn" aria-hidden="true"></i></button>'
+    controls.innerHTML = '<button type="button" class="admin-icon-btn view" aria-label="Visualizar" title="Visualizar resultados e informações do grupo selecionado"><i class="fas fa-eye" aria-hidden="true"></i></button><button type="button" class="admin-icon-btn edit-group" aria-label="Visualizar no painel restrito" title="Abrir painel restrito existente"><i class="fas fa-lock" aria-hidden="true"></i></button><button type="button" class="admin-icon-btn reload" aria-label="Visualizar no painel público" title="Abrir painel público existente"><i class="fas fa-globe" aria-hidden="true"></i></button>'
+      + '<button type="button" class="admin-icon-btn save" data-acao="homologar" aria-label="Homologar resultados da análise" title="Homologar resultados da análise"><i class="fas fa-circle-check" aria-hidden="true"></i></button>'
+      + '<button type="button" class="admin-icon-btn save" data-acao="publicar" aria-label="Publicar resultados da análise" title="Publicar resultados da análise"><i class="fas fa-bullhorn" aria-hidden="true"></i></button>'
       + '<button type="button" class="admin-icon-btn cancel" data-acao="despublicar" aria-label="Despublicar" title="Retirar os resultados do painel público sem reverter a homologação"><i class="fas fa-eye-slash" aria-hidden="true"></i></button>'
       + '<button type="button" class="admin-icon-btn delete" data-acao="reverter" aria-label="Reverter homologação" title="Reverter homologação (outro gestor ou administrador)"><i class="fas fa-rotate-left" aria-hidden="true"></i></button>';
     const selecionados = () => state.rows.filter(row => row.querySelector('input[type="checkbox"]:checked'));
@@ -136,7 +136,7 @@
     };
     controls.children[0].onclick = () => selecionar(selecionados()[0]?.dataset.rowCodigo);
     controls.children[1].onclick = () => window.open("/restrict/painel/", "_blank", "noopener,noreferrer");
-    controls.children[2].onclick = () => window.open("/public/painel/", "_blank", "noopener,noreferrer");
+    controls.children[2].onclick = () => window.open("/public/transparencia/", "_blank", "noopener,noreferrer");
     controls.querySelector('[data-acao="homologar"]').onclick = () => alterarHomologacao(itemSelecionado(), true);
     controls.querySelector('[data-acao="publicar"]').onclick = () => publicar(itemSelecionado());
     controls.querySelector('[data-acao="despublicar"]').onclick = () => despublicar(itemSelecionado());
@@ -150,8 +150,8 @@
     });
   }
   function renderTabela(item) {
-    const linhas = D.dadosRanking(item).map(r => `<tr data-posicao="${r.posicao}" data-demanda="${esc(r.codigo || r.demanda_id)}" tabindex="0" aria-label="Enquadrar ${esc(r.nome)} no mapa"><td class="ranking-posicao">${r.posicao}º</td><td class="ranking-objeto-identidade"><strong>${esc(r.nome)}</strong><small>${esc(r.codigo)}</small></td><td>${indice(r.indiceRede)}</td><td>${indice(r.indiceGrade)}</td><td>${indice(r.indicePrioridade)}</td><td>${indice(r.score)}</td></tr>`).join("");
-    $("ranking-objetos-tabela").innerHTML = `<table class="admin-table ranking-objetos-table" data-table-sort="off" aria-labelledby="ranking-objetos-titulo"><thead><tr><th>Posição</th><th>Objeto de demanda</th><th>Índice de favorabilidade de rede</th><th>Índice de favorabilidade territorial</th><th>Índice de prioridade</th><th>Índice geral de hierarquização</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    const linhas = D.dadosRanking(item).map(r => `<tr data-nome="${esc(r.nome)}" data-demanda="${esc(r.codigo || r.demanda_id)}" tabindex="0" aria-label="Enquadrar ${esc(r.nome)} no mapa"><td class="ranking-objeto-identidade"><strong>${esc(r.nome)}</strong><small>${esc(r.codigo)}</small></td><td>${indice(r.indiceRede)}</td><td>${indice(r.indiceGrade)}</td><td>${indice(r.indicePrioridade)}</td><td>${indice(r.score)}</td></tr>`).join("");
+    $("ranking-objetos-tabela").innerHTML = `<table class="admin-table ranking-objetos-table" data-table-sort="off" aria-labelledby="ranking-objetos-titulo"><thead><tr><th>Objeto de demanda</th><th>Índice de favorabilidade de rede</th><th>Índice de favorabilidade territorial</th><th>Índice de avaliação multiatributo</th><th>Índice consolidado da análise multicritério</th></tr></thead><tbody>${linhas}</tbody></table>`;
     const table = $("ranking-objetos-tabela").querySelector("table");
     padronizarTabela(table, true, item);
     const focarLinha = event => {
@@ -178,11 +178,11 @@
     if (!item) return;
     codigoSelecionado = codigo;
     const plural = plurais[D.tipo(item)] || "objetos de demanda";
-    $("ranking-objetos-titulo").textContent = `Ranking de ${plural} do grupo ${item.nome} aptos à implementação`;
+    $("ranking-objetos-titulo").textContent = `Resultados da análise dos ${plural} · ${item.nome}`;
     renderTabela(item);
     $("ranking-objetos-section").classList.remove("hidden");
     $("ranking-mapa-section").classList.remove("hidden");
-    $("ranking-mapa-titulo").textContent = `Mapa do ranking de ${plural} do grupo ${item.nome}`;
+    $("ranking-mapa-titulo").textContent = `Mapa dos resultados dos ${plural} · ${item.nome}`;
     SLTStatusColors.renderLegend($("ranking-mapa-legenda"), {
       layout: "painel", title: "Legenda das demandas",
     });
@@ -261,7 +261,7 @@
       const r = ordenados.get(c.codigo);
       const pesosF2 = Object.fromEntries(Object.entries(f2.valor_por_criterio || {})
         .filter(([, criterio]) => criterio && criterio.peso != null).map(([chave, criterio]) => [criterio.nome || criterio.criterio || chave, criterio.peso]));
-      return `<tr data-posicao="${r?.posicao || ''}"><td>${r?.posicao ? `${r.posicao}º` : "—"}</td>
+      return `<tr data-nome="${esc(c.nome || c.codigo || "")}">
         <td>${esc(c.nome || "Nome não informado")}<small>${esc(c.codigo)}</small></td>
         <td>${indice(r?.score ?? s.score_final)}</td><td>${esc(pesosSintese(cab.sintese, s))}</td>
         <td>${esc(f1.status_fase1 || "Não calculada")}</td><td>${indice(f1.resumo_elegibilidade?.indice_de_risco_ambiental_e_territorial)}</td>
@@ -270,10 +270,10 @@
         <td>${pesosHtml(pesosF2)}</td><td>${indice(r?.indicePrioridade ?? f3.score_fase3)}</td>
         <td>${pesosHtml(f3.pesos_fase3)}</td></tr>`;
     }).join("");
-    $("ranking-detalhes-titulo").textContent = `Detalhes da hierarquização — ${item.nome}`;
+    $("ranking-detalhes-titulo").textContent = `Detalhes da rodada de análise — ${item.nome}`;
     $("ranking-detalhes-conteudo").innerHTML = `<dl class="ranking-detalhes-meta"><dt>Código</dt><dd>${esc(item.codigo)}</dd><dt>Tipo de demanda</dt><dd>${esc(nomesTipo[D.tipo(item)] || "Não informado")}</dd><dt>Descrição</dt><dd>${esc(item.descricao || "Não informada")}</dd><dt>Operador da síntese</dt><dd>${esc({media_simples: "Média simples", media_ponderada: "Média ponderada"}[cab.sintese?.operador] || "Não registrado")}</dd><dt>Publicação</dt><dd>${cab.publicacao?.ativa ? "Publicada" : "Não publicada"}</dd><dt>Última publicação</dt><dd>${esc(dataPt(cab.publicacao?.publicado_em))}</dd><dt>Responsável pela publicação</dt><dd>${esc(cab.publicacao?.publicado_por || "—")}</dd></dl>
-      <p class="ahp-help-text">Resumo dos resultados e pesos salvos. A Fase 1 verifica a elegibilidade territorial e fornece o Índice de risco ambiental e territorial, utilizado na composição do Índice de prioridade da Fase 3, conforme os critérios e pesos da rodada. A síntese final combina os índices de favorabilidade de rede, favorabilidade territorial e prioridade, sem contabilizar o índice de risco separadamente. Valores ausentes não são substituídos por zero.</p>
-      <div class="hier-table-shell"><table class="admin-table" data-table-sort="off" aria-label="Resumo das fases por demanda"><thead><tr><th>Posição final</th><th>Demanda</th><th>Índice geral de hierarquização</th><th data-grupo-colunas="pesos">Pesos da síntese</th><th data-grupo-colunas="elegibilidade">Elegibilidade territorial</th><th data-grupo-colunas="indices">Índice de risco ambiental e territorial</th><th data-grupo-colunas="indices">Índice de favorabilidade de rede</th><th data-grupo-colunas="indices">Índice de favorabilidade territorial</th><th data-grupo-colunas="pesos">Pesos da Fase 2</th><th data-grupo-colunas="indices">Índice de prioridade</th><th data-grupo-colunas="pesos">Pesos da Fase 3</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+      <p class="ahp-help-text">Resumo dos resultados e pesos salvos. A Fase 1 verifica a elegibilidade territorial e fornece o Índice de risco ambiental e territorial, utilizado na composição do Índice de avaliação multiatributo da Fase 3, conforme os critérios e pesos da rodada. A síntese final combina os índices de favorabilidade de rede, favorabilidade territorial e avaliação multiatributo. Valores ausentes não são substituídos por zero.</p>
+      <div class="hier-table-shell"><table class="admin-table" data-table-sort="off" aria-label="Resumo das fases por demanda"><thead><tr><th>Demanda</th><th>Índice consolidado da análise multicritério</th><th data-grupo-colunas="pesos">Pesos da síntese</th><th data-grupo-colunas="elegibilidade">Elegibilidade territorial</th><th data-grupo-colunas="indices">Índice de risco ambiental e territorial</th><th data-grupo-colunas="indices">Índice de favorabilidade de rede</th><th data-grupo-colunas="indices">Índice de favorabilidade territorial</th><th data-grupo-colunas="pesos">Pesos da Fase 2</th><th data-grupo-colunas="indices">Índice de avaliação multiatributo</th><th data-grupo-colunas="pesos">Pesos da Fase 3</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
     acionadorModal = acionador;
     $("ranking-detalhes-modal").classList.remove("hidden");
     padronizarTabela($("ranking-detalhes-conteudo").querySelector("table"), true, item);

@@ -182,7 +182,7 @@ def _pasta_resultados(resultados: list[dict], *, analise: str = 'elegibilidade')
         pastas.add(pasta if pasta and str(caminho.parent) == pasta else None)
         codigo = auditoria.get('hierarquizacao')
         if codigo is not None and not isinstance(codigo, str):
-            raise ValueError('O código da hierarquização nos metadados da saída é inválido.')
+            raise ValueError('O código da rodada de análise nos metadados da saída é inválido.')
         codigos.add(codigo)
     if len(pastas) == 1 and None not in pastas:
         pasta = pastas.pop()

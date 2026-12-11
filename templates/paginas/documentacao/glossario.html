@@ -3,7 +3,7 @@
 {% set navegacao = "publica" %}
 {% set requer_autenticacao = false %}
 {% block titulo %}Glossário técnico-conceitual — SICARD{% endblock %}
-{% block descricao %}Termos, siglas e conceitos de cadastro, análise multicritério, hierarquização e geoprocessamento no SICARD.{% endblock %}
+{% block descricao %}Termos, siglas e conceitos de cadastro, análise multicritério, encaminhamento e geoprocessamento no SICARD.{% endblock %}
 {% block classes_body %}pagina-glossario{% endblock %}
 {% block estilos_pagina %}
 <link rel="stylesheet" href="/assets/css/glossario.css?v=20261116-responsivo">
@@ -18,23 +18,23 @@
    de todos os procedimentos previstos nas especificações. #}
 {% set grupos = [
   {"id": "sistema", "titulo": "Sistema e cadastro", "termos": [
-    ("sicard", "SICARD", "Sistema Inteligente de Cadastro e Ranking de Demandas. Aplicação que reúne cadastro, análise, hierarquização e acompanhamento de planos, programas e projetos, com análise multicritério e informação geoespacial."),
+    ("sicard", "SICARD", "Sistema de Apoio Técnico ao Planejamento Estratégico. Aplicação que reúne cadastro, análise, análise multicritério e encaminhamento de planos, programas e projetos, com análise multicritério e informação geoespacial."),
     ("slt", "SLT", "Subsecretaria de Logística e Transporte, referência institucional das demandas e dos processos de apoio à decisão tratados no SICARD."),
     ("mocad", "MOCAD", "Módulo de Cadastro e Análise de Demandas. Organiza o registro, a complementação e a análise das informações de planos, programas e projetos."),
-    ("mad", "MAD", "Módulo de Apoio à Decisão. Reúne a análise multicritério e a hierarquização das demandas para apoiar a definição de prioridades."),
+    ("mad", "MAD", "Módulo de Apoio à Decisão. Reúne as rodadas de análise, critérios, pesos e resultados técnicos que apoiam a avaliação das demandas."),
     ("sigma-pli", "SIGMA-PLI", "Sistema externo utilizado pelo SICARD para autenticação e consulta de pessoas e instituições. Os cadastros de referência são mantidos no SIGMA-PLI; as demandas são persistidas no banco do SICARD."),
     ("demanda", "Demanda", "Registro de uma necessidade ou proposta de intervenção, classificado como plano, programa ou projeto. Suas informações e seu histórico acompanham o avanço no fluxo de cadastro, análise e execução."),
-    ("objeto-demanda", "Objeto de demanda", "Termo geral para o plano, programa ou projeto cadastrado e considerado nas atividades de análise, hierarquização e acompanhamento. O tipo identifica a natureza do objeto; a situação indica sua posição no fluxo de trabalho."),
+    ("objeto-demanda", "Objeto de demanda", "Termo geral para o plano, programa ou projeto cadastrado e considerado nas atividades de análise, análise multicritério e encaminhamento. O tipo identifica a natureza do objeto; a situação indica sua posição no fluxo de trabalho."),
     ("plano", "Plano", "Instrumento de planejamento que estabelece diretrizes e objetivos para orientar intervenções. No cadastro do SICARD, é um dos tipos de demanda."),
     ("programa", "Programa", "Conjunto articulado de ações ou projetos voltados a um objetivo comum. É um tipo de demanda distinto de plano e projeto."),
-    ("projeto", "Projeto", "Proposta de intervenção com objeto e escopo próprios. Sua localização e seus atributos podem ser utilizados na avaliação e na hierarquização."),
-    ("status", "Status da demanda", "Estado do registro no fluxo de trabalho. As transições permitidas dependem das regras do sistema e das permissões do usuário; o status não é a posição da demanda no ranking.")
+    ("projeto", "Projeto", "Proposta de intervenção com objeto e escopo próprios. Sua localização e seus atributos podem ser utilizados na análise multicritério."),
+    ("status", "Status da demanda", "Estado do registro no fluxo de trabalho. As transições permitidas dependem das regras do sistema e das permissões do usuário.")
   ]},
   {"id": "multicriterio", "titulo": "Análise multicritério", "termos": [
     ("analise-multicriterio", "Análise multicritério", "Avaliação que considera vários critérios simultaneamente. Explicita quais aspectos importam, como são medidos e qual importância relativa recebem na decisão."),
     ("ahp", "AHP — Analytic Hierarchy Process", "Método de análise hierárquica que usa comparações pareadas para obter prioridades relativas e avaliar a consistência dos julgamentos. No SICARD, fundamenta a atribuição de pesos na análise multicritério."),
     ("criterio", "Critério", "Propriedade pela qual as alternativas são avaliadas e comparadas, como atendimento à população, acessibilidade ou custo de implantação. É operacionalizado por uma variável e interpretado segundo uma premissa de avaliação. Não se confunde com a frase que declara a direção da relação entre a variável e o fenômeno avaliado."),
-    ("indicador-demanda", "Indicador de demanda", "Medida utilizada para acompanhar a execução e os resultados de uma demanda, equivalente aos indicadores de monitoramento de projetos. Distingue-se do critério, que é uma propriedade de avaliação utilizada para comparar e priorizar alternativas na análise multicritério. Um indicador pode subsidiar um critério quando esse uso estiver explicitamente definido pela metodologia; indicador de demanda e critério não são sinônimos automáticos."),
+    ("indicador-demanda", "Indicador de demanda", "Medida utilizada para acompanhar a execução e os resultados de uma demanda, equivalente aos indicadores de monitoramento de projetos. Distingue-se do critério, que é uma propriedade de avaliação utilizada para avaliar alternativas na análise multicritério. Um indicador pode subsidiar um critério quando esse uso estiver explicitamente definido pela metodologia; indicador de demanda e critério não são sinônimos automáticos."),
     ("premissa", "Premissa", "Proposição assumida na análise que sustenta a escolha ou a interpretação de um critério. Pode declarar uma orientação de avaliação, mas deve ter seu fundamento e suas referências explicitados; uma frase de orientação não constitui, por si só, justificativa técnica ou científica."),
     ("premissa-avaliacao", "Premissa de avaliação", "Proposição que estabelece como a grandeza medida pela variável deve ser interpretada em relação ao fenômeno avaliado. Padrão de redação: Quanto maior [grandeza medida pela variável], maior/menor [fenômeno avaliado]. Exemplo: Quanto maior a população beneficiada, maior a favorabilidade territorial. A frase explicita uma orientação assumida, não comprova causalidade nem substitui seu fundamento."),
     ("fundamento", "Fundamento da premissa", "Justificativa teórica, empírica ou normativa que explica por que a premissa é adotada, com referências e limites de aplicação. Exemplo: atender mais pessoas amplia o alcance social do investimento. Deve ser documentado e verificado; não pode ser presumido a partir do nome da variável ou da relação positiva ou negativa."),
@@ -42,29 +42,29 @@
     ("relacao", "Relação", "Sentido em que a variação da grandeza medida se relaciona com o fenômeno avaliado. É positiva quando valores maiores correspondem a maior intensidade do fenômeno e negativa quando correspondem a menor intensidade. Deve ser explicitada para a variável efetivamente utilizada; maior intensidade não significa necessariamente uma condição desejável."),
     ("fenomeno-avaliado", "Fenômeno avaliado", "Condição ou processo cuja intensidade ou comportamento é estudado na avaliação, como favorabilidade territorial, vulnerabilidade socioeconômica ou acessibilidade territorial. É identificado no consequente da premissa de avaliação e não se confunde com a demanda avaliada."),
     ("dimensao-criterios", "Dimensão de critérios", "Agrupamento de critérios de uma mesma perspectiva de avaliação. A relação oficial contém 12 dimensões: Técnica, Financeiro, Econômica, Social, Segurança, Ambiental, Territorial, Institucional, Risco, Fundiário-patrimonial, Infraestrutura e servidões e Jurídico-institucional. Uma análise pode reunir critérios de diferentes dimensões, mantendo a identificação de cada um. A dimensão temática não determina, por si só, se o critério depende de território, rede ou atributos do projeto."),
-    ("alternativa", "Alternativa", "Elemento submetido à avaliação em uma decisão. Na hierarquização de demandas, corresponde ao objeto que será comparado e ordenado no universo selecionado."),
+    ("alternativa", "Alternativa", "Elemento submetido à avaliação em uma decisão. Na análise multicritério das demandas, corresponde ao objeto que será comparado e ordenado no universo selecionado."),
     ("comparacao-pareada", "Comparação pareada", "Julgamento da importância relativa de dois elementos por vez, sob uma mesma referência de decisão. O conjunto dessas comparações forma a matriz utilizada pelo AHP."),
     ("matriz-pareada", "Matriz de comparação pareada", "Tabela quadrada que reúne os julgamentos entre os elementos. Na estrutura recíproca do AHP, a diagonal vale 1 e a comparação inversa corresponde ao recíproco do valor informado."),
     ("peso", "Peso", "Importância relativa atribuída a um critério. Os pesos normalizados somam 1 e orientam a composição dos resultados; não representam o desempenho de um projeto."),
-    ("vetor-prioridades", "Vetor de prioridades", "Conjunto de pesos obtido da matriz de comparação pareada. Expressa a importância relativa dos elementos avaliados na mesma matriz."),
+    ("vetor-prioridades", "Vetor de avaliação multiatributos", "Conjunto de pesos obtido da matriz de comparação pareada. Expressa a importância relativa dos elementos avaliados na mesma matriz."),
     ("consistencia", "Consistência dos julgamentos", "Coerência interna das comparações de uma matriz AHP. Uma matriz consistente pode ainda refletir premissas inadequadas: consistência matemática não comprova a qualidade dos dados nem a validade da decisão."),
-    ("lambda-max", "Lambda máximo (λmax)", "Valor associado à matriz e ao vetor de prioridades, utilizado no cálculo da consistência. Em uma matriz perfeitamente consistente, coincide com o número de elementos comparados."),
+    ("lambda-max", "Lambda máximo (λmax)", "Valor associado à matriz e ao vetor de avaliação multiatributos, utilizado no cálculo da consistência. Em uma matriz perfeitamente consistente, coincide com o número de elementos comparados."),
     ("indice-consistencia", "Índice de consistência (IC / CI)", "Medida da diferença entre λmax e o número n de elementos da matriz, calculada por IC = (λmax − n) / (n − 1), para n maior que 1."),
     ("indice-aleatorio", "Índice aleatório (IA / RI)", "Valor de referência associado à dimensão da matriz, utilizado para contextualizar o índice de consistência. No motor AHP do SICARD, é obtido de uma tabela por número de elementos."),
     ("razao-consistencia", "Razão de consistência (RC / CR)", "Relação entre o índice de consistência e o índice aleatório: RC = IC / IA, quando IA é positivo. Quanto menor o valor, maior a coerência interna. O motor trata separadamente matrizes de até dois elementos."),
     ("julgamento-colaborativo", "Julgamento colaborativo", "Ambiente que reúne contribuições de participantes para uma análise multicritério. Os convites, o prazo de resposta e as matrizes recebidas permitem acompanhar a participação e analisar os resultados.")
   ]},
-  {"id": "tema-hierarquizacao", "titulo": "Hierarquização e resultados", "termos": [
-    ("hierarquizacao", "Hierarquização", "Processo de avaliação e ordenação de um conjunto de demandas segundo critérios, pesos e regras explícitos. Organiza a prioridade relativa dentro do universo considerado."),
-    ("rodada", "Rodada de hierarquização", "Execução identificável do processo, com seu universo, configurações, fases e resultados. Permite relacionar um ranking às condições em que foi produzido."),
+  {"id": "tema-hierarquizacao", "titulo": "Análise multicritério e resultados", "termos": [
+    ("hierarquizacao", "Análise multicritério", "Avaliação de demandas com critérios, pesos e regras explícitos. Produz índices e evidências técnicas para o universo analisado."),
+    ("rodada", "Rodada de análise multicritério", "Execução identificável do processo, com seu universo, configurações, fases e resultados. Permite relacionar os resultados às condições em que foi produzido."),
     ("universo", "Universo de avaliação", "Conjunto de objetos selecionados para uma análise. A interpretação dos pesos, escores e posições depende desse recorte e da configuração adotada."),
     ("elegibilidade", "Elegibilidade territorial — Fase 1", "Avaliação territorial que cruza a localização dos objetos de demanda com camadas de restrição e risco. Sua finalidade metodológica é qualificar a continuidade da avaliação a partir das sobreposições identificadas."),
-    ("restricao", "Restrição territorial", "Condição espacial tratada como impedimento ou motivo de segregação na triagem. No modelo metodológico, a interseção com uma restrição retira o projeto do ranking ordinário, salvo decisão explícita."),
+    ("restricao", "Restrição territorial", "Condição espacial tratada como impedimento ou motivo de segregação na triagem. No modelo metodológico, a interseção com uma restrição retira o projeto dos resultados ordinário, salvo decisão explícita."),
     ("risco", "Risco territorial", "Condição espacial que gera ressalva e demanda atenção na avaliação. No modelo da Fase 1, o risco é registrado sem excluir automaticamente o projeto e pode subsidiar o ajuste da Fase 3."),
-    ("favorabilidade", "Favorabilidade territorial — município e rede rodoviária — Fase 2", "Avaliação das condições territoriais que favorecem a priorização, conforme critérios e premissas definidos. Município indica um recorte administrativo; grade indica uma representação em células; rede rodoviária indica conexões e trechos de rodovias. A representação e a unidade espacial utilizadas são identificadas em cada camada."),
-    ("ajuste-fino", "Priorização de demandas por atributos — Fase 3", "Etapa metodológica opcional que considera informações próprias dos objetos de demanda, como maturidade e prazo. Depende de atributos suficientes e deve evitar contar novamente aspectos já avaliados na Fase 2."),
-    ("escore", "Escore (score)", "Valor numérico que resume o desempenho de um objeto em um critério, fase ou síntese. Sua escala e interpretação dependem da regra de cálculo; não equivale à posição no ranking."),
-    ("ranking", "Ranking", "Ordenação dos objetos a partir dos resultados da avaliação. Expressa prioridade relativa no universo e na configuração utilizados, sem constituir por si só uma decisão de contratação ou execução."),
+    ("favorabilidade", "Favorabilidade territorial — município e rede rodoviária — Fase 2", "Avaliação das condições territoriais identificadas, conforme critérios e premissas definidos. Município indica um recorte administrativo; grade indica uma representação em células; rede rodoviária indica conexões e trechos de rodovias. A representação e a unidade espacial utilizadas são identificadas em cada camada."),
+    ("ajuste-fino", "Análise multicritério por atributos — Fase 3", "Etapa metodológica opcional que considera informações próprias dos objetos de demanda, como maturidade e prazo. Depende de atributos suficientes e deve evitar contar novamente aspectos já avaliados na Fase 2."),
+    ("escore", "Escore (score)", "Valor numérico que resume o desempenho de um objeto em um critério, fase ou síntese. Sua escala e interpretação dependem da regra de cálculo."),
+    ("ranking", "Síntese da análise por demanda", "Consulta dos resultados de cada demanda, com os índices das dimensões calculadas na rodada."),
     ("sintese", "Síntese de resultados", "Composição das saídas das fases selecionadas segundo regras e pesos explícitos. Deve preservar a possibilidade de identificar a contribuição de cada fase para o resultado final.")
   ]},
   {"id": "geoespacial", "titulo": "Dados e geoprocessamento", "termos": [
@@ -146,9 +146,9 @@
         <h2>Para aprofundar</h2>
         <p>As definições sintetizam o uso dos termos no SICARD. Os documentos metodológicos detalham o modelo de avaliação e as regras previstas para cada fase.</p>
         <ul>
-          <li><a href="/public/documentacao/processo-hierarquizacao/">Estrutura metodológica da hierarquização</a></li>
+          <li><a href="/public/documentacao/processo-hierarquizacao/">Estrutura metodológica da rodada de análise</a></li>
           <li><a href="/public/documentacao/hierarquizacao/MODELO_HIERARQUIZACAO_ESPACIAL.md">Modelo de avaliação espacial: grade, rede e atributos</a></li>
-          <li><a href="/public/documentacao/priorizacao-atributos/">Fundamentos da priorização de implementação por atributos</a></li>
+          <li><a href="/public/documentacao/priorizacao-atributos/">Fundamentos da análise multicritério por atributos</a></li>
         </ul>
         <a href="#glossario">Voltar ao início ↑</a>
       </section>

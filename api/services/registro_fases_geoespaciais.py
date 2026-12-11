@@ -39,7 +39,7 @@ def registrar(identificadores, dono, *, analise, nomes, revisados, versao=None, 
         if not row:
             raise ValueError('Hierarquização não encontrada.')
         if row.get('status') in hier.STATUS_SEM_ALTERACAO:
-            raise ValueError('Não é permitido registrar resultados em uma hierarquização homologada ou arquivada.')
+            raise ValueError('Não é permitido registrar resultados em uma resultados da análise homologados ou arquivada.')
         dados = row.get('dados_hierarquizacao') or {}
         if fase not in hier._fases_configuradas(dados):
             raise ValueError('Esta fase não faz parte da hierarquização.')

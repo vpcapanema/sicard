@@ -16,6 +16,7 @@ from api.routers.configuracoes import router as configuracoes_router
 from api.routers.demandas import router as demandas_router
 from api.routers.dominios import router as dominios_router
 from api.routers.email import router as email_router
+from api.routers.encaminhamentos import router as encaminhamentos_router
 from api.routers.email_convites import router as email_convites_router
 from api.routers.lembretes_ahp import router as lembretes_ahp_router
 from api.routers.geo import router as geo_router
@@ -37,6 +38,7 @@ api_router = APIRouter(prefix="/api", dependencies=[Depends(require_module_polic
 api_router.include_router(health_router)
 api_router.include_router(auth_router)
 api_router.include_router(email_router)
+api_router.include_router(encaminhamentos_router)
 api_router.include_router(email_convites_router)
 api_router.include_router(lembretes_ahp_router)
 api_router.include_router(admin_tabelas_router)

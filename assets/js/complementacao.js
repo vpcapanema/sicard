@@ -395,7 +395,7 @@
     atualizarAcoes();
     recarregar.classList.add('hidden');
     document.querySelector('#complementacao-pedidos-atributos').replaceChildren();
-    mensagemAtributos('Carregando pendências de atributos da hierarquização…');
+    mensagemAtributos('Carregando pendências de atributos da rodada de análise…');
     try {
       const usuario = SLTAdminAuth.currentUser || await SLTAdminAuth.fetchMe();
       if (!usuario) throw new Error('Sessão indisponível. Entre novamente para consultar suas demandas autorizadas.');
@@ -407,9 +407,9 @@
       administrador = Boolean(usuario.permissoes?.['mad.operar']);
       itens = await api('/api/complementacao/objetos');
       const hierarquizacoes = [...new Map(itens.map(item => [item.hierarquizacao_codigo, item])).values()];
-      document.querySelector('#complementacao-seletor-label').textContent = administrador ? 'Hierarquização' : 'Demanda autorizada';
+      document.querySelector('#complementacao-seletor-label').textContent = administrador ? 'Rodada de análise' : 'Demanda autorizada';
       document.querySelector('#complementacao-demanda-filtro').classList.toggle('hidden', !administrador);
-      select.innerHTML = `<option value="">${administrador ? 'Selecione uma hierarquização' : 'Selecione uma demanda autorizada'}</option>` +
+      select.innerHTML = `<option value="">${administrador ? 'Selecione uma rodada de análise' : 'Selecione uma demanda autorizada'}</option>` +
         (administrador ? hierarquizacoes.map(item =>
           `<option value="${esc(item.hierarquizacao_codigo)}">${esc(item.hierarquizacao_codigo)} — ${esc(item.hierarquizacao_nome || '')}</option>`)
           : itens.map(item => `<option value="${esc(JSON.stringify([item.hierarquizacao_codigo, item.objeto_codigo]))}">${esc(item.objeto_codigo)} — ${esc(item.objeto_nome || '')} · ${esc(item.hierarquizacao_codigo)} — ${esc(item.hierarquizacao_nome || '')}</option>`)).join('');
@@ -419,7 +419,7 @@
       atual = null;
       mensagemAtributos(itens.length ? 'Selecione uma opção para abrir os atributos autorizados, mesmo sem pedido ou e-mail prévio.' : '');
     } catch (erro) {
-      select.innerHTML = '<option value="">Não foi possível carregar as hierarquizações</option>';
+      select.innerHTML = '<option value="">Não foi possível carregar as rodadas de análise</option>';
       recarregar.classList.remove('hidden');
       mensagemAtributos(erro.message, true);
     } finally {
@@ -519,7 +519,7 @@
       if (revisaoAtributos !== versao) return;
       if (demandaAtual) salvo.dados_hierarquizacao.objetos = salvo.dados_hierarquizacao.objetos.filter(objeto => objeto.cabecalho_objeto.codigo === demandaAtual);
       await render(salvo);
-      mensagemAtributos("Atributos salvos e status verificado automaticamente. Demandas com valores vazios continuam aguardando complementação; as completas retornam à hierarquização, salvo pendência em outra rodada. Nenhuma solicitação ou envio de e-mail é exigido.");
+      mensagemAtributos("Atributos salvos e status verificado automaticamente. Demandas com valores vazios continuam aguardando complementação; as completas retornam à análise multicritério, salvo pendência em outra rodada. Nenhuma solicitação ou envio de e-mail é exigido.");
       try {
         itens = await api('/api/complementacao/objetos');
         pedidosAtributos();

@@ -332,6 +332,13 @@ def pagina_documentacao_priorizacao(request: Request) -> Response:
     return render_page(request, "paginas/documentacao/priorizacao-atributos.html", **montar_contexto())
 
 
+@app.get("/restrict/encaminhamentos/", include_in_schema=False)
+def pagina_encaminhamentos(request: Request) -> Response:
+    user = request.state.access_user
+    return render_page(request, "paginas/hierarquizacao/encaminhamentos.html",
+                       pode_encaminhar=authz.permite(user, "mad.operar"))
+
+
 @app.get("/public/transparencia/", include_in_schema=False)
 def pagina_transparencia_publica(request: Request) -> Response:
     return render_page(request, "paginas/transparencia/index.html")

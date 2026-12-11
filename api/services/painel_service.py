@@ -29,7 +29,7 @@ def _geometria_from_row(row: dict[str, Any]) -> GeometriaSchema | None:
     return GeometriaSchema(tipo=raw.get("type"), coordinates=raw.get("coordinates"))
 
 
-def _resultado_individual(row: dict[str, Any]) -> PainelHierarquizacaoSchema:
+def _resultado_individual(row: dict[str, Any], *, publico: bool = False) -> PainelHierarquizacaoSchema:
     h = (row.get("objeto") or {}).get("hierarquizacao") or {}
     f1, f2, f3, sintese = (h.get(chave) or {} for chave in ("fase_1", "fase_2", "fase_3", "sintese"))
     relatorios = row.get("relatorios") or {}
@@ -76,14 +76,14 @@ def _resultado_individual(row: dict[str, Any]) -> PainelHierarquizacaoSchema:
         indice_rede=f2.get("indice_favorabilidade_rede", dimensoes.get("rede")),
         indice_territorial=f2.get("indice_favorabilidade_grade", dimensoes.get("grade")),
         indice_prioridade=f3.get("score_fase3") if not f3.get("desatualizado") else None,
-        indice_final=sintese.get("score_final") if not desatualizada else None,
-        posicao=sintese.get("posicao_final") if not desatualizada else None,
+        indice_final=sintese.get("score_final") if not publico and not desatualizada else None,
+        posicao=sintese.get("posicao_final") if not publico and not desatualizada else None,
         operador=config.get("operador"), pesos_sintese=pesos,
         pesos_prioridade=f3.get("pesos_fase3") or {},
     )
 
 
-def _row_to_item(row: dict[str, Any]) -> PainelDemandaSchema:
+def _row_to_item(row: dict[str, Any], *, publico: bool = False) -> PainelDemandaSchema:
     lat = row.get("latitude")
     lng = row.get("longitude")
     rep = None
@@ -131,7 +131,7 @@ def _row_to_item(row: dict[str, Any]) -> PainelDemandaSchema:
         publico_alvo=row.get("publico_alvo"),
         orgao_responsavel=row.get("orgao_responsavel"),
         justificativa=row.get("justificativa"),
-        hierarquizacoes=[_resultado_individual(h) for h in row.get("hierarquizacoes", [])],
+        hierarquizacoes=[_resultado_individual(h, publico=publico) for h in row.get("hierarquizacoes", [])],
     )
 
 
@@ -163,7 +163,7 @@ def listar_demandas_painel(*, public_only: bool = False, incluir_geometria: bool
             }
             for row in rows
         ]
-    return [_row_to_item(row) for row in rows]
+    return [_row_to_item(row, publico=public_only) for row in rows]
 
 
 def estatisticas_operador(usuario_id: str) -> dict[str, int]:

@@ -1,7 +1,7 @@
 """Rotas HTTP — universo de demandas elegíveis ao AHP (por tipo).
 
 Um endpoint por tipo de demanda (plano/programa/projeto), consumido pelo wizard
-de Hierarquização de Demandas e pelo configurador AHP (universo amostral).
+de Análise multicritério das demandas e pelo configurador AHP (universo amostral).
 """
 from __future__ import annotations
 

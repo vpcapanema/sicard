@@ -1,0 +1,75 @@
+{% extends "bases/base_conteudo.html" %}
+{% set subtitulo = "Resultados e encaminhamento" %}
+{% set navegacao = "restrita" %}
+{% set bloco_modulo = "resultados" %}
+{% set requer_autenticacao = true %}
+
+{% block titulo %}Encaminhamentos para implementação — SICARD{% endblock %}
+{% block classes_body %}ahp-module-page ami-page ami-espaco-page sicard-standard-page{% endblock %}
+
+{% block estilos_pagina %}
+  <link rel="stylesheet" href="/assets/css/ahp-module.css">
+  <link rel="stylesheet" href="/assets/css/table-standard.css">
+  <link rel="stylesheet" href="/assets/css/admin-table-controls.css">
+  <link rel="stylesheet" href="/assets/css/paginas/ami-report-tables.css">
+  <link rel="stylesheet" href="/assets/css/paginas/sicard-standard-pages.css">
+{% endblock %}
+
+{% block conteudo %}
+<main class="conteudo-principal app-main ahp-main ami-main">
+  <section class="card standard-page-hero">
+    <h1 class="ahp-page-title standard-page-hero__title">Encaminhamentos para implementação</h1>
+    <p class="standard-page-hero__description">Consulte as demandas encaminhadas e a referência do aval para implementação.</p>
+  </section>
+
+  {% if pode_encaminhar %}
+  <section class="card ahp-step-section" aria-labelledby="encaminhamento-cadastro-titulo">
+    <h2 id="encaminhamento-cadastro-titulo" class="ahp-section-label">Novo encaminhamento</h2>
+    <div class="ahp-section-body">
+      <form id="encaminhamento-form">
+        <div class="fase-grid-2">
+          <label>Rodada de análise
+            <select id="encaminhamento-rodada" required disabled><option value="">Selecione a rodada homologada</option></select>
+          </label>
+          <label>Demanda
+            <select id="encaminhamento-demanda" required disabled><option value="">Selecione a demanda</option></select>
+          </label>
+          <label>Responsável pela implementação
+            <select id="encaminhamento-responsavel" required disabled><option value="">Selecione o responsável</option></select>
+          </label>
+          <label>Referência do aval para implementação
+            <input type="text" id="encaminhamento-aval" required maxlength="300" placeholder="Ex.: número do processo SEI e do despacho">
+          </label>
+        </div>
+        <div class="fase-actions">
+          <button type="submit" class="btn btn--primary" id="encaminhamento-enviar" disabled>Encaminhar para implementação</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="card ahp-step-section" aria-labelledby="encaminhamentos-titulo">
+    <h2 id="encaminhamentos-titulo" class="ahp-section-label">{{ "Encaminhamentos registrados" if pode_encaminhar else "Encaminhamentos recebidos" }}</h2>
+    <div class="ahp-section-body">
+      <p id="encaminhamento-status" role="status">Carregando encaminhamentos…</p>
+      <div class="hier-table-shell">
+        <table id="encaminhamentos-tabela" class="admin-table" aria-labelledby="encaminhamentos-titulo" hidden>
+          <thead><tr>
+            <th>Demanda</th><th>Rodada de análise</th><th>Situação</th>
+            <th>Responsável</th><th>Referência do aval</th><th>Enviado por</th><th>Data do envio</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts_pagina %}
+  <script src="/assets/js/table-standard.js"></script>
+  <script src="/assets/js/analysis-table-controls.js"></script>
+  <script src="/assets/js/api-erro.js"></script>
+  <script src="/assets/js/encaminhamentos.js?v=20261211"></script>
+{% endblock %}

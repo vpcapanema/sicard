@@ -35,7 +35,7 @@ STATUS_INICIAL_DEMANDA = "analise_em_avaliacao"
 STATUS_POS_APROVACAO = "analise_aprovada"
 STATUS_REPROVACAO = "analise_reprovada"
 # Confirmação do universo da análise (módulo de configuração) move a demanda
-# de "aprovada" para "em hierarquização" — todo o Bloco 2 vive neste status.
+# de "aprovada" para "em análise multicritério" — todo o Bloco 2 vive neste status.
 STATUS_EM_HIERARQUIZACAO = "hierarq_em_andamento"
 STATUS_HIERARQUIZACAO_COMPLEMENTACAO = "hierarq_aguardando_complementacao"
 
@@ -43,7 +43,7 @@ STATUS_HIERARQUIZACAO_COMPLEMENTACAO = "hierarq_aguardando_complementacao"
 STATUS_PRE_APROVACAO = frozenset({"analise_em_avaliacao"})
 STATUS_PRE_REPROVACAO = frozenset({"analise_em_avaliacao"})
 
-# Universo AHP comparável (aprovada, em hierarquização ou já hierarquizada/salva)
+# Universo AHP comparável (aprovada, em análise multicritério ou já hierarquizada/salva)
 STATUS_UNIVERSO_AHP = frozenset(
     {"analise_aprovada", "hierarq_em_andamento", "hierarq_aguardando_complementacao", "hierarq_finalizada",
      "hierarq_homologada", "hierarq_publicada"}
@@ -59,24 +59,24 @@ def _rotulos_tipo(*, plano: str, programa: str, projeto: str) -> dict[str, str]:
 
 STATUS_ROTULOS_POR_TIPO: dict[str, dict[str, str]] = {
     "hierarq_aguardando_complementacao": _rotulos_tipo(
-        plano="Plano em hierarquização: aguardando complementação de atributos",
-        programa="Programa em hierarquização: aguardando complementação de atributos",
-        projeto="Projeto em hierarquização: aguardando complementação de atributos",
+        plano="Plano em análise multicritério: aguardando complementação de atributos",
+        programa="Programa em análise multicritério: aguardando complementação de atributos",
+        projeto="Projeto em análise multicritério: aguardando complementação de atributos",
     ),
     "hierarq_em_andamento": _rotulos_tipo(
-        plano="Plano em hierarquização",
-        programa="Programa em hierarquização",
-        projeto="Projeto em hierarquização",
+        plano="Plano em análise multicritério",
+        programa="Programa em análise multicritério",
+        projeto="Projeto em análise multicritério",
     ),
     "hierarq_finalizada": _rotulos_tipo(
-        plano="Plano hierarquizado (não publicado)",
-        programa="Programa hierarquizado (não publicado)",
-        projeto="Projeto hierarquizado (não publicado)",
+        plano="Plano com análise multicritério concluída",
+        programa="Programa com análise multicritério concluída",
+        projeto="Projeto com análise multicritério concluída",
     ),
     "hierarq_ranqueada": _rotulos_tipo(
-        plano="Plano ranqueado",
-        programa="Programa ranqueado",
-        projeto="Projeto ranqueado",
+        plano="Plano com resultados publicados",
+        programa="Programa com resultados publicados",
+        projeto="Projeto com resultados publicados",
     ),
     "hierarq_homologada": _rotulos_tipo(
         plano="Plano homologado", programa="Programa homologado", projeto="Projeto homologado",
@@ -85,9 +85,9 @@ STATUS_ROTULOS_POR_TIPO: dict[str, dict[str, str]] = {
         plano="Plano publicado", programa="Programa publicado", projeto="Projeto publicado",
     ),
     "hierarq_suspensa": _rotulos_tipo(
-        plano="Plano suspenso na hierarquização",
-        programa="Programa suspenso na hierarquização",
-        projeto="Projeto suspenso na hierarquização",
+        plano="Plano suspenso na análise multicritério",
+        programa="Programa suspenso na análise multicritério",
+        projeto="Projeto suspenso na análise multicritério",
     ),
     "hierarq_retirada": _rotulos_tipo(
         plano="Plano retirado do ranking",
@@ -116,6 +116,17 @@ STATUS_ROTULOS_POR_TIPO: dict[str, dict[str, str]] = {
     ),
 }
 
+STATUS_ROTULOS = {
+    "hierarq_em_andamento": "Em análise multicritério",
+    "hierarq_aguardando_complementacao": "Em análise multicritério — aguardando complementação",
+    "hierarq_finalizada": "Análise multicritério concluída",
+    "hierarq_homologada": "Resultados homologados",
+    "hierarq_publicada": "Resultados publicados",
+    "hierarq_ranqueada": "Resultados publicados",
+    "hierarq_suspensa": "Análise multicritério suspensa",
+    "hierarq_retirada": "Retirada da análise multicritério",
+}
+
 
 def rotulo_status_demanda(
     *,
@@ -128,4 +139,4 @@ def rotulo_status_demanda(
         tipado = STATUS_ROTULOS_POR_TIPO.get(codigo, {}).get(tipo)
         if tipado:
             return tipado
-    return nome
+    return STATUS_ROTULOS.get(codigo, nome)

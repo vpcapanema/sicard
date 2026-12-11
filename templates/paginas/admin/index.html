@@ -83,18 +83,18 @@
             <div class="stats-theme-values">
               <div>
                 <strong id="stat-aptas">—</strong
-                ><span>Aptas à hierarquização</span>
+                ><span>Disponíveis para análise multicritério</span>
               </div>
               <div>
                 <strong id="stat-hierarquizacao">—</strong
-                ><span>Em hierarquização</span>
+                ><span>Em análise multicritério</span>
               </div>
             </div>
           </article>
           <article class="card-resultados-e-transparencia stats-theme">
             <h3>
               <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-              Resultados e Transparência
+              Resultados e encaminhamento
             </h3>
             <div class="stats-theme-values">
               <div>
@@ -125,7 +125,7 @@
         </section>
 
         <section class="platform-group secao-platform-mad" aria-labelledby="group-mad">
-          {{ group_heading('group-mad', 'MAD — Apoio à decisão', 'Apoio à decisão e hierarquização', 'Processos, critérios e prioridades.') }}
+          {{ group_heading('group-mad', 'MAD — Apoio à decisão', 'Apoio à decisão', 'Rodadas, critérios e índices.') }}
           <div class="platform-subgroups">
             <div class="platform-subgroup subgroup-analise-multicriterio-ahp-e-obtencao-de-pesos">
               <h3 class="platform-subgroup__title">Central de Julgamentos AHP</h3>
@@ -136,13 +136,13 @@
               </div>
             </div>
             <div class="platform-subgroup subgroup-ranqueamento">
-              <h3 class="platform-subgroup__title">Hierarquização de Demandas</h3>
+              <h3 class="platform-subgroup__title">Análise multicritério das demandas</h3>
               <div class="platform-grid">
                 {{ link_card('/restrict/agrupamento-demandas/', 'fa-solid fa-object-group', 'Agrupamento de demandas', 'green', 'Preparação') }}
-                {{ link_card('/restrict/hierarquizacao/processos/', 'fa-solid fa-diagram-project', 'Cadastrar Hierarquização', 'green', 'Preparação') }}
+                {{ link_card('/restrict/hierarquizacao/processos/', 'fa-solid fa-diagram-project', 'Criar rodada de análise', 'green', 'Preparação') }}
                 {{ link_card('/restrict/hierarquizacao/fase-1/', 'fa-solid fa-filter-circle-xmark', 'Elegibilidade Territorial', 'green', 'Fase 1') }}
                 {{ link_card('/restrict/hierarquizacao/fase-2/', 'fa-solid fa-mountain-sun', 'Favorabilidade territorial e de rede', 'green', 'Fase 2') }}
-                {{ link_card('/restrict/hierarquizacao/fase-3/', 'fa-solid fa-sliders', 'Priorização por atributos', 'green', 'Fase 3') }}
+                {{ link_card('/restrict/hierarquizacao/fase-3/', 'fa-solid fa-sliders', 'Análise multicritério por atributos', 'green', 'Fase 3') }}
               </div>
             </div>
           </div>
@@ -151,10 +151,11 @@
         </div>
         <div class="restrict-platform-row restrict-platform-row--governanca">
         <section class="platform-group secao-platform-resultados" aria-labelledby="group-resultados">
-          {{ group_heading('group-resultados', 'RESULTADOS', 'Resultados e transparência', 'Rankings e publicações.') }}
+          {{ group_heading('group-resultados', 'RESULTADOS', 'Resultados e encaminhamento', 'Homologação, publicação e encaminhamento de demandas.') }}
           <div class="platform-grid">
-            {{ link_card('/restrict/hierarquizacao/homologacao-ranking-publicacao/', 'fa-solid fa-ranking-star', 'Homologação, Ranking e Publicação', 'violet') }}
-            {{ link_card('/public/transparencia/', 'fa-solid fa-eye', 'Transparência e acompanhamento', 'violet') }}
+            {{ link_card('/restrict/hierarquizacao/homologacao-ranking-publicacao/', 'fa-solid fa-ranking-star', 'Homologação e publicação dos resultados', 'violet') }}
+            {{ link_card('/restrict/encaminhamentos/', 'fa-solid fa-paper-plane', 'Encaminhamentos para implementação', 'violet') }}
+            {{ link_card('/public/transparencia/', 'fa-solid fa-eye', 'Resultados da análise multicritério', 'violet') }}
           </div>
         </section>
 
@@ -212,7 +213,7 @@
                   {{ link_card('/public/documentacao_favorabilidade_v2/', 'fa-solid fa-book-atlas', 'Fundamentos da favorabilidade territorial e da rede rodoviária', 'navy') }}
                   {{ link_card('/public/documentacao/limite-maritimo/', 'fa-solid fa-water', 'Fundamentos do limite marítimo de referência de São Paulo', 'navy') }}
                   {{ link_card('/public/documentacao/glossario/', 'fa-solid fa-spell-check', 'Glossário técnico-conceitual', 'navy') }}
-                  {{ link_card('/public/documentacao/priorizacao-atributos/', 'fa-solid fa-sliders', 'Fundamentos da priorização de implementação por atributos', 'navy') }}
+                  {{ link_card('/public/documentacao/priorizacao-atributos/', 'fa-solid fa-sliders', 'Fundamentos da análise multicritério por atributos', 'navy') }}
                 </div>
               </div>
             </div>
@@ -231,7 +232,7 @@
                   {{ link_card('/restrict/admin/?menu=demandas', 'fa-solid fa-inbox', 'Demandas', 'navy') }}
                   {{ link_card('/restrict/admin/?menu=geo', 'fa-solid fa-earth-americas', 'Geografia', 'navy') }}
                   {{ link_card('/restrict/admin/?menu=geoprocessamento', 'fa-solid fa-layer-group', 'Geoprocessamento', 'navy') }}
-                  {{ link_card('/restrict/admin/?menu=hierarquizacao_demandas', 'fa-solid fa-ranking-star', 'Hierarquização de Demandas', 'navy') }}
+                  {{ link_card('/restrict/admin/?menu=hierarquizacao_demandas', 'fa-solid fa-ranking-star', 'Análise multicritério das demandas', 'navy') }}
                 </div>
               </div>
               <div class="platform-subgroup subgroup-storage-de-dados-geoespaciais">

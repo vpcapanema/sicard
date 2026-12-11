@@ -55,7 +55,7 @@ pode já ter sido invalidada. Não são alteradas as regras de recorte AHP.
 As rotas públicas `/api/planos/vinculaveis` e `/api/programas/vinculaveis`
 retornam exclusivamente `codigo` e `nome`. Sem contatos, valores, parecer,
 descrição interna, geometrias ou dados de auditoria.
-A política compartilhada admite registros aprovados, em hierarquização
+A política compartilhada admite registros aprovados, em análise multicritério
 sem pendência de complementação, homologados/publicados ou em execução/concluídos;
 exclui estados de avaliação, reprovação, suspensão e retirada.
 Criação e alteração de vínculo revalidam a elegibilidade no servidor.

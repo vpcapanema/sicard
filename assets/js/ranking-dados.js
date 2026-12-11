@@ -26,7 +26,7 @@
   }
 
   function dadosRanking(item) {
-    return [...(item.ranking || [])].sort((a, b) => a.posicao - b.posicao).map(ranking => {
+    return [...(item.ranking || [])].sort((a, b) => String(a.nome || a.codigo || "").localeCompare(String(b.nome || b.codigo || ""), "pt-BR")).map(ranking => {
       const objeto = objetoPorRanking(item, ranking);
       const cab = objeto?.cabecalho_objeto || {};
       const h = objeto?.hierarquizacao || {};

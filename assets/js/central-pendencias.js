@@ -196,7 +196,7 @@
         ['Código', row.demanda_codigo], ['Demanda', row.demanda_nome],
         ['Situação atual', row.demanda_status_nome || 'Não informada'],
         ...(attributes ? [['Hierarquização', row.hierarquizacao_nome || 'Nome não informado'],
-          ['Código da hierarquização', row.hierarquizacao_codigo]] : []),
+          ['Código da rodada de análise', row.hierarquizacao_codigo]] : []),
         ['Representante', row.demanda_solicitante || row.representante_nome], ['E-mail do representante', row.representante_email],
         ['Cadastro solicitado em', row.demanda_solicitado_em ? date(row.demanda_solicitado_em) : ''],
       ]);

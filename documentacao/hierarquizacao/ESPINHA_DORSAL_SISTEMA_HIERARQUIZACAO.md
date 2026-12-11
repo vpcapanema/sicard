@@ -3,7 +3,7 @@
 ## Objetivo do documento
 
 Este documento define a arquitetura conceitual do motor de hierarquização do
-SICARD — Sistema Inteligente de Cadastro e Ranking de Demandas, no domínio de
+SICARD — Sistema de Apoio Técnico ao Planejamento Estratégico, no domínio de
 logística e transportes e no contexto de origem do PLI-SP.
 
 Objeto de demanda é o termo geral para plano, programa ou projeto. Os exemplos
@@ -27,7 +27,7 @@ O sistema deve ser articulado em tres fases metodologicas:
 
 1. Fase 1: Elegibilidade territorial.
 2. Fase 2: Favorabilidade territorial — município e rede rodoviária.
-3. Fase 3: Priorização de demandas por atributos, incluindo riscos identificados na Fase 1.
+3. Fase 3: Análise multicritério por atributos, incluindo riscos identificados na Fase 1.
 
 O nome da Fase 2 não altera a representação dos insumos: município, grade e
 rede são identificados conforme a unidade espacial efetivamente utilizada.
@@ -71,7 +71,7 @@ recálculo dos pesos. Os resultados derivados devem ser recalculados após a tro
 mantendo-se os julgamentos originais associados à matriz que avaliaram.
 Metadados de arquivo e aba não caracterizam alteração metodológica.
 O julgamento AHP destina-se exclusivamente aos critérios da Fase 3
-(Priorização de demandas por atributos). Critérios espaciais destinam-se à
+(Análise multicritério por atributos). Critérios espaciais destinam-se à
 Fase 2 e não participam da comparação pareada. A coluna Etapa identifica o
 enquadramento; sua ausência ou inconsistência com a coluna Fase exige correção.
 A matriz integral permanece imutável, enquanto o julgamento conserva somente
@@ -192,7 +192,7 @@ Saidas minimas da Fase 2:
 A Fase 2 pode ser usada sozinha para produzir um ranking tecnico-territorial, desde
 que os projetos tenham localizacao suficiente para extracao espacial.
 
-### Fase 3 — Priorização de demandas por atributos
+### Fase 3 — Análise multicritério por atributos
 
 A Fase 3 e opcional e deve ser executada somente quando os projetos possuirem
 atributos suficientes para sua aplicacao.
@@ -266,7 +266,7 @@ Uma demanda pode participar de várias hierarquizações; os resultados de uma
 rodada não substituem os de outra. O painel restrito organiza a
 consulta por tipo de demanda, hierarquização e demanda desde a criação da rodada,
 com uma única geometria cadastral por demanda e apresentação da situação da rodada.
-Demandas sem hierarquização continuam disponíveis na raiz de seu tipo.
+Demandas sem análise multicritério continuam disponíveis na raiz de seu tipo.
 
 A homologação explícita conclui o status técnico das demandas ainda em
 hierarquização na mesma transação da homologação. Situações de execução, suspensão,
@@ -350,13 +350,13 @@ a publicação registra o segundo. A ação **Despublicar**, restrita a gestores
 administradores, revoga a divulgação e retorna a demanda a Homologada, sem
 alterar a homologação, os índices ou o ranking. O estado Publicada é mantido
 quando outra rodada da demanda conserva publicação vigente. A reversão da
-homologação retorna a demanda a Em hierarquização somente quando nenhuma outra
+homologação retorna a demanda a Em análise multicritério somente quando nenhuma outra
 rodada homologada ou publicada sustenta um estado posterior. Situações de
 execução, suspensão e retirada são preservadas. As operações são transacionais,
 auditáveis e conferem as transições permitidas no domínio.
 
 A divulgação exige ação explícita **Publicar**, na barra de controles de
-**Homologação, Ranking e Publicação**, com uma única hierarquização homologada
+**Homologação e publicação dos resultados**, com uma única resultados da análise homologados
 selecionada. Gestores e administradores podem publicar; analistas têm somente
 leitura no MAD e operadores não têm acesso. A API aplica as mesmas restrições.
 Ranking ausente, fases ou síntese desatualizadas, complementação pendente,
@@ -587,7 +587,7 @@ A arquitetura adotada separa tres naturezas distintas de avaliacao:
 
 - Fase 1: Elegibilidade territorial, para avaliar restrições e riscos.
 - Fase 2: Favorabilidade territorial — município e rede rodoviária, para avaliar o mérito técnico-territorial.
-- Fase 3: Priorização de demandas por atributos, para incorporar atributos próprios e avaliar riscos.
+- Fase 3: Análise multicritério por atributos, para incorporar atributos próprios e avaliar riscos.
 
 Essa separacao evita redundancia metodologica e permite que o sistema funcione com
 diferentes niveis de maturidade dos dados.

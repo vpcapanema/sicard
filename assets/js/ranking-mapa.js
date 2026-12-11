@@ -151,7 +151,7 @@
           grupo.append(sumario, checkbox(`Grupo ${h.nome}`, `grupo:${h.codigo}`));
           D.dadosRanking(h).forEach(item => {
             const key = chave(h, item);
-            const linha = checkbox(`${item.posicao}º — ${item.nome}`, key, "ranking-layer-record");
+            const linha = checkbox(item.nome, key, "ranking-layer-record");
             if (!entradas.has(key)) {
               linha.querySelector("input").disabled = true;
               linha.title = "Demanda não exibida; consulte o aviso no mapa.";
@@ -194,21 +194,17 @@
             });
             if (!ancora) throw new Error("geometria sem ponto de ancoragem");
             const marker = L.marker(ancora, {
-              icon: L.divIcon({ className: "ranking-marker-wrap",
-                html: SLTStatusColors.rankingPinHtml(status, item.posicao),
-                iconSize: [42, 56], iconAnchor: [21, 52] }),
-              zIndexOffset: 10000 - item.posicao,
-              title: `${item.nome} — ${item.posicao}º`,
+              icon: SLTStatusColors.leafletPinIcon(status, "demanda", L),
+              title: item.nome,
             });
             const rotulo = L.marker(ancora, {
               pane: "ranking-labels",
               icon: L.divIcon({ className: "ranking-label-wrap",
-                html: `<span class="ranking-position-label" data-posicao="${D.esc(item.posicao)}">${D.esc(item.posicao)}º</span>`,
+                html: `<span class="ranking-position-label">${D.esc(item.codigo || item.nome)}</span>`,
                 iconSize: [0, 0], iconAnchor: [0, 0] }),
-              title: `${item.posicao}º — ${item.nome}`,
-              zIndexOffset: 10000 - item.posicao,
+              title: item.nome,
             });
-            const popup = `<strong>${D.esc(item.nome)}</strong><br>${D.esc(h.nome)}<br>Situação: ${D.esc(SLTStatusColors.getStatusDemanda(status).nome)}<br>Posição: ${D.esc(item.posicao)}º · Índice: ${D.indice(item.score)}`;
+            const popup = `<strong>${D.esc(item.nome)}</strong><br>${D.esc(h.nome)}<br>Situação: ${D.esc(SLTStatusColors.getStatusDemanda(status).nome)}<br>Índice consolidado: ${D.indice(item.score)}`;
             geometria.bindPopup(popup); marker.bindPopup(popup); rotulo.bindPopup(popup);
             const key = chave(h, item);
             entradas.set(key, { chave: key, tipo: item.tipo, grupo: h.codigo, demanda: item.codigo || item.demanda_id,

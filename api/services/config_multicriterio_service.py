@@ -298,7 +298,7 @@ def criar_config(payload: ConfigCreateSchema, *, criado_por: str | None = None) 
                 extensao = arquivo_nome.rsplit(".", 1)[-1].lower()
                 if extensao in {"xlsx", "csv"}:
                     data["arquivo_tipo"] = extensao
-        # Mesma transação do insert: apta → em hierarquização.
+        # Mesma transação do insert: apta → em análise multicritério.
         # A configuração AHP não altera o status das demandas. A ocupação do
         # universo é responsabilidade do cadastro da hierarquização.
         status_transicao = None

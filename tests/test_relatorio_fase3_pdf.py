@@ -39,7 +39,9 @@ def test_padrao_institucional_resultados_e_pendencias_sem_recalcular(registro):
     texto = ' '.join(' '.join(p.extract_text() for p in leitor.pages).split())
     assert pdf.TITULO in texto
     assert 'Subsecretaria de Logística e Transporte (SLT)' in texto
-    assert texto.index('Sistema Inteligente') < texto.index('Relatório de Priorização')
+    assert texto.index('Sistema de Apoio Técnico ao Planejamento Estratégico') < texto.index('Relatório de análise multicritério por atributos')
+    assert 'Índice de avaliação multiatributo' in texto
+    assert 'Posição' not in texto
     assert texto.index('2 — Resultados por demanda') < texto.index('4 — Critérios')
     assert '0,0000' in texto and 'Sem índice' in texto and '100,00%' in texto
     assert 'Atributo obrigatório ausente ou inválido' in texto and 'beneficio' in texto

@@ -373,7 +373,7 @@
           ${d.status === 'analise_em_avaliacao' ? '<option value="dados_cadastrais">Dados cadastrais</option><option value="geometria">Geometria</option><option value="dados_cadastrais,geometria">Dados cadastrais e geometria</option>' : ''}
           <option value="atributos_objeto">Atributos de objeto de demanda</option>
         </select>
-        <label for="solicitacao-hierarquizacao">Código da hierarquização (para atributos de objeto)</label>
+        <label for="solicitacao-hierarquizacao">Código da rodada de análise (para atributos de objeto)</label>
         <input id="solicitacao-hierarquizacao" type="text" maxlength="100">
         <label for="solicitacao-motivo">O que precisa ser complementado?</label>
         <textarea id="solicitacao-motivo" rows="3" maxlength="5000"></textarea>
@@ -877,7 +877,7 @@
         hierarquizacao_codigo: $('#solicitacao-tipo')?.value === 'atributos_objeto'
           ? $('#solicitacao-hierarquizacao')?.value.trim() || null : null};
       if (!pedido.descricao || (pedido.categorias.includes('atributos_objeto') && !pedido.hierarquizacao_codigo)) {
-        reportarErroAnalise('Informe o motivo e, para atributos de objeto, o código da hierarquização.'); return;
+        reportarErroAnalise('Informe o motivo e, para atributos de objeto, o código da rodada de análise.'); return;
       }
     }
     const somenteAtributos = pedido.categorias?.includes('atributos_objeto');

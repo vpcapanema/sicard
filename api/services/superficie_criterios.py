@@ -156,7 +156,7 @@ def salvar(payload, user):
     with get_connection() as conn:
         if not conn.execute('SELECT 1 FROM hierarquizacao_demandas.hierarquizacao_portfolio WHERE id=%s',
                             (hierarchy,)).fetchone():
-            raise ValueError('Selecione uma hierarquização cadastrada.')
+            raise ValueError('Selecione uma rodada de análise.')
     configs = payload['criterios']
     ids = [c['atributo_id'] for c in configs]
     if len(ids) != len(set(ids)):

@@ -619,10 +619,10 @@ def _conflito_exclusao_agrupamentos(vinculos: list[dict[str, Any]]) -> JSONRespo
         homologadas = [alvo for alvo, row in zip(alvos, hierarquizacoes) if row["hierarquizacao_status"] == "homologada"]
         passos = []
         if homologadas:
-            passos.append("Em Homologação, Ranking e Publicação, um gestor diferente de quem homologou deve reverter a homologação dos registros abaixo.\n• "
+            passos.append("Em Homologação e publicação dos resultados, um gestor diferente de quem homologou deve reverter a homologação dos registros abaixo.\n• "
                           + "\n• ".join(homologadas))
         destino = f"a hierarquização {alvos[0]}." if len(alvos) == 1 else "as hierarquizações abaixo.\n• " + "\n• ".join(alvos)
-        passos.append("Na Gestão das Hierarquizações, exclua " + destino)
+        passos.append("Na Rodadas de análise, exclua " + destino)
         passos.append(f"Volte à página Agrupamento de Demandas, recarregue a lista e exclua o agrupamento {grupo}.")
         instrucoes.append(f"Para excluir o agrupamento {grupo}, siga esta ordem.\n" +
                           "\n".join(f"{indice}. {passo}" for indice, passo in enumerate(passos, start=1)))

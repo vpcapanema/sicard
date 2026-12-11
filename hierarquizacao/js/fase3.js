@@ -67,7 +67,7 @@
       const indices = indicesObjeto(objeto, incluirPrioridade);
       return `<tr><td>${esc(cabecalho.nome || "Nome não informado")}</td><td>${formatar(indices.rede)}</td><td>${formatar(indices.grade)}</td><td>${formatar(indices.prioridade)}</td></tr>`;
     }).join("");
-    $("fase3-tabela-sintese").innerHTML = `<table class="fase-table fase3-sintese-table" aria-labelledby="fase3-sintese-titulo"><thead><tr><th>Objeto de demanda</th><th>Índice de favorabilidade de rede</th><th>Índice de favorabilidade territorial</th><th>Índice de prioridade</th></tr></thead><tbody>${linhas || '<tr><td colspan="4">A rodada não possui objetos.</td></tr>'}</tbody></table>`;
+    $("fase3-tabela-sintese").innerHTML = `<table class="fase-table fase3-sintese-table" aria-labelledby="fase3-sintese-titulo"><thead><tr><th>Objeto de demanda</th><th>Índice de favorabilidade de rede</th><th>Índice de favorabilidade territorial</th><th>Índice de avaliação multiatributo</th></tr></thead><tbody>${linhas || '<tr><td colspan="4">A rodada não possui objetos.</td></tr>'}</tbody></table>`;
   }
 
   function restaurarConfiguracaoSintese(hierarquizacao) {
@@ -89,8 +89,6 @@
   }
 
   const formatarIndice = valor => Number.isFinite(valor) ? valor.toFixed(4) : "—";
-  const posicaoFinal = sintese => Number.isInteger(sintese?.posicao_final) && sintese.posicao_final > 0
-    ? sintese.posicao_final : null;
 
   function renderRankingFinal(hierarquizacao, resultadoAtual) {
     const objetos = hierarquizacao.dados_hierarquizacao?.objetos || [];
@@ -98,20 +96,21 @@
     $("fase3-ranking-final").hidden = !resultadoAtual || !gerada;
     $("fase3-ranking-final-tabela").innerHTML = "";
     if (!resultadoAtual || !gerada) return;
-    const linhas = objetos.map((objeto, indice) => {
+    const ordenados = objetos.map((objeto, indice) => ({ objeto, indice }))
+      .sort((a, b) => (a.objeto.cabecalho_objeto?.nome || "").localeCompare(b.objeto.cabecalho_objeto?.nome || "", "pt-BR"));
+    const linhas = ordenados.map(({ objeto, indice }) => {
       const sintese = objeto.hierarquizacao?.sintese || {};
-      const posicao = posicaoFinal(sintese);
-      const valido = sintese.executada === true && Number.isFinite(sintese.score_final) && posicao != null;
+      const valido = sintese.executada === true && Number.isFinite(sintese.score_final);
       const nome = objeto.cabecalho_objeto?.nome || "Nome não informado";
       const situacao = sintese.barrado_por_risco ? "Barrada por risco"
         : sintese.restrito_segregado ? "Restrita — segregada"
-        : valido ? "Ranqueada" : "Sem índice combinado — confira os índices de entrada";
+        : valido ? "Calculado" : "Sem índice combinado — confira os índices de entrada";
       const valor = valido
         ? `<button type="button" class="ami-cell-link" data-memoria-sintese="${indice}" aria-label="Ver memória de cálculo de ${esc(nome)}">${formatarIndice(sintese.score_final)}</button>`
         : "—";
-      return `<tr data-ranking-posicao="${valido ? posicao : ''}"><td><span class="ranking-posicao">${valido ? posicao : '—'}</span></td><td>${esc(nome)}</td><td class="ranking-indice">${valor}</td><td>${situacao}</td></tr>`;
+      return `<tr><td>${esc(nome)}</td><td class="ranking-indice">${valor}</td><td>${situacao}</td></tr>`;
     }).join("");
-    $("fase3-ranking-final-tabela").innerHTML = `<table class="fase-table" data-ranking-order="true" data-table-sort="off" aria-labelledby="fase3-ranking-final-titulo"><thead><tr><th scope="col" aria-sort="ascending">Posição final</th><th>Demanda</th><th>Índice geral de hierarquização</th><th>Situação</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    $("fase3-ranking-final-tabela").innerHTML = `<table class="fase-table" data-table-sort="off" aria-labelledby="fase3-ranking-final-titulo"><thead><tr><th>Demanda</th><th>Índice consolidado da análise multicritério</th><th>Situação</th></tr></thead><tbody>${linhas}</tbody></table>`;
     window.Fase3TableStandard?.($("fase3-ranking-final-tabela").querySelector("table"));
   }
 
@@ -148,16 +147,16 @@
       && Math.abs(valores.reduce((soma, valor, i) => soma + valor * pesos[i], 0) - sintese.score_final) < 1e-10;
     const modal = $("fase3-memoria-sintese");
     const corpo = $("fase3-memoria-sintese-conteudo");
-    const pesosTexto = rastreavel ? simples ? "Rede = Territorial = Prioridade = 1/3"
-      : `Rede = ${pesos[0]}; Territorial = ${pesos[1]}; Prioridade = ${pesos[2]}` : "Não reconstituídos";
+    const pesosTexto = rastreavel ? simples ? "Rede = Territorial = Multiatributo = 1/3"
+      : `Rede = ${pesos[0]}; Territorial = ${pesos[1]}; Multiatributo = ${pesos[2]}` : "Não reconstituídos";
     const equacao = simples ? "IGH = (IFR + IFT + IP) / 3" : "IGH = pR × IFR + pT × IFT + pP × IP";
-    corpo.innerHTML = `<p class="ahp-help-text">Hierarquização ${esc(hierarquizacao.codigo)} · ${pendente?.sintese ? "Prévia ainda não salva." : "Valores da síntese salva."} A exibição dos índices é arredondada a quatro casas decimais; o cálculo utiliza a precisão integral.</p>
-      <div class="fase-table-wrap"><table class="fase-table" aria-label="Índices e pesos da síntese final"><thead><tr><th>Demanda</th><th>Índice de favorabilidade de rede</th><th>Índice de favorabilidade territorial</th><th>Índice de prioridade</th><th>Pesos</th><th>Índice geral de hierarquização</th></tr></thead><tbody><tr><td>${esc(objeto.cabecalho_objeto?.nome || "Nome não informado")}</td>${valores.map(valor => `<td>${formatarIndice(valor)}</td>`).join("")}<td>${esc(pesosTexto)}</td><td>${formatarIndice(sintese.score_final)}</td></tr></tbody></table></div>
+    corpo.innerHTML = `<p class="ahp-help-text">Rodada ${esc(hierarquizacao.codigo)} · ${pendente?.sintese ? "Prévia ainda não salva." : "Valores da síntese salva."} A exibição dos índices é arredondada a quatro casas decimais; o cálculo utiliza a precisão integral.</p>
+      <div class="fase-table-wrap"><table class="fase-table" aria-label="Índices e pesos da síntese final"><thead><tr><th>Demanda</th><th>Índice de favorabilidade de rede</th><th>Índice de favorabilidade territorial</th><th>Índice de avaliação multiatributo</th><th>Pesos</th><th>Índice consolidado da análise multicritério</th></tr></thead><tbody><tr><td>${esc(objeto.cabecalho_objeto?.nome || "Nome não informado")}</td>${valores.map(valor => `<td>${formatarIndice(valor)}</td>`).join("")}<td>${esc(pesosTexto)}</td><td>${formatarIndice(sintese.score_final)}</td></tr></tbody></table></div>
       <section class="fase3-equacao-sintese"><h3 class="fase3-titulo-tabela-simples">Equação de cálculo</h3>${rastreavel
         ? `<p>${simples ? "Média simples" : "Média ponderada"}: <strong>${equacao}</strong></p><p>${simples
           ? `(${valores.join(" + ")}) / 3`
           : valores.map((valor, i) => `${pesos[i]} × ${valor}`).join(" + ")} = ${sintese.score_final}</p>
-          <dl class="fase3-execucao-resumo"><div><dt>IGH</dt><dd>Índice geral de hierarquização: índice combinado do ranking final da demanda.</dd></div><div><dt>IFR</dt><dd>Índice de favorabilidade de rede.</dd></div><div><dt>IFT</dt><dd>Índice de favorabilidade territorial.</dd></div><div><dt>IP</dt><dd>Índice de prioridade.</dd></div><div><dt>pR, pT e pP</dt><dd>Pesos da rede, do território e da prioridade, respectivamente. Sua soma é 1. Na média simples, cada índice tem peso 1/3.</dd></div></dl>`
+          <dl class="fase3-execucao-resumo"><div><dt>IC</dt><dd>Índice consolidado da análise multicritério: combinação dos índices das dimensões por demanda.</dd></div><div><dt>IFR</dt><dd>Índice de favorabilidade de rede.</dd></div><div><dt>IFT</dt><dd>Índice de favorabilidade territorial.</dd></div><div><dt>IAM</dt><dd>Índice de avaliação multiatributo.</dd></div><div><dt>pR, pT e pA</dt><dd>Pesos da rede, do território e da avaliação multiatributo, respectivamente. Sua soma é 1. Na média simples, cada índice tem peso 1/3.</dd></div></dl>`
         : '<p role="alert">Esta síntese histórica não possui dados compatíveis para reconstituir a equação dos três índices. O valor final salvo foi preservado; gere novamente a síntese para obter a memória completa.</p>'}</section>`;
     modal.classList.remove("hidden");
     window.Fase3TableStandard?.(corpo.querySelector("table"));
@@ -219,7 +218,7 @@
     const divergencia = hierarquizacao?.dados_hierarquizacao?.cabecalho_grupo?.composicao_divergente;
     if (!divergencia || hierarquizacao.status === "homologada") return;
     const aviso = $("fase3-resultados-aviso");
-    aviso.textContent = "O grupo de demandas foi alterado depois da criação desta hierarquização. ";
+    aviso.textContent = "O grupo de demandas foi alterado depois da criação desta rodada de análise. ";
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = "btn btn-secondary";
@@ -242,7 +241,7 @@
     if (hierarquizacao?.status !== "homologada") return;
     ["executar-fase3", "salvar-resultado-fase3", "salvar-pesos-fase3", "sintetizar", "salvar-sintese"].forEach(id => { $(id).disabled = true; });
     const aviso = $("fase3-resultados-aviso");
-    aviso.textContent = "Esta hierarquização está homologada: os resultados das três fases estão travados e não podem ser recalculados. Para recalcular, outro gestor ou um administrador deve reverter a homologação na página de ranking.";
+    aviso.textContent = "Esta rodada está homologada: os resultados das três fases estão travados e não podem ser recalculados. Para recalcular, outro gestor ou um administrador deve reverter a homologação na página de homologação e publicação.";
     aviso.classList.remove("hidden");
   }
 
@@ -285,10 +284,10 @@
     $("salvar-resultado-fase3").disabled = !pendente.fase3;
     $("salvar-sintese").disabled = !pendente.sintese;
     if (pendente.sintese) {
-      aviso.textContent = "Prévia do índice geral calculada, mas ainda não salva. Use “Salvar resultado” para gravá-la na hierarquização.";
+      aviso.textContent = "Prévia do índice consolidado calculada, mas ainda não salva. Use “Salvar resultado” para gravá-la na rodada.";
       aviso.classList.remove("hidden");
     } else if (pendente.fase3) {
-      aviso.textContent = "Prévia do índice de prioridade calculada, mas ainda não salva. Salve este resultado antes de calcular o índice geral.";
+      aviso.textContent = "Prévia do índice de avaliação multiatributo calculada, mas ainda não salva. Salve este resultado antes de calcular o índice consolidado.";
       aviso.classList.remove("hidden");
     }
     renderAtributosAusentes(hierarquizacao);
@@ -299,14 +298,13 @@
     window.SLTResumoFase?.secao1($("fase-resumo"), hierarquizacao);
     const pontuados = resultadoAtual ? docs.filter((objeto) => Number.isFinite(objeto.hierarquizacao?.fase_3?.score_fase3)) : [];
     const completos = resultadoAtual ? docs.filter((objeto) => (objeto.hierarquizacao?.fase_3?.grau_completude_fase3 ?? 0) >= Number($("fase3-completude").value) / 100) : [];
-    $("fase3-indicadores").innerHTML = metric("Demandas da rodada", docs.length) + metric("Com índice de prioridade", pontuados.length) + metric("Pendentes na tabela 2", pendencias.filter(objeto => objeto.atributos.length || objeto.invalidos.length).length) + metric("Completude atual", completos.length);
+    $("fase3-indicadores").innerHTML = metric("Demandas da rodada", docs.length) + metric("Com índice de avaliação multiatributo", pontuados.length) + metric("Pendentes na tabela 2", pendencias.filter(objeto => objeto.atributos.length || objeto.invalidos.length).length) + metric("Completude atual", completos.length);
     const rows = docs.map((objeto) => {
       const fase = objeto.hierarquizacao?.fase_3 || {};
       const ausencias = [...(fase.atributos_ausentes || []), ...(fase.atributos_invalidos || [])];
       const valid = resultadoAtual && Number.isFinite(fase.score_fase3);
       const calculoAtual = resultadoAtual && fase.executada === true;
-      const posicao = valid && Number.isInteger(Number(fase.ranking_fase3)) && Number(fase.ranking_fase3) > 0 ? Number(fase.ranking_fase3) : null;
-      return `<tr data-ranking-posicao="${posicao ?? ''}"><td class="fase3-indice-valor"><span class="ranking-posicao">${posicao ?? '—'}</span></td><td>${esc(objeto.cabecalho_objeto.nome || "Nome não informado")}</td><td class="ranking-indice">${valid ? Number(fase.score_fase3).toFixed(4) : "—"}</td><td>${calculoAtual && fase.grau_completude_fase3 != null ? `${(Number(fase.grau_completude_fase3) * 100).toFixed(0)}%` : "—"}</td><td class="ranking-situacao"><span class="fase-status ${valid ? "fase-status--ok" : "fase-status--warn"}">${calculoAtual ? valid ? "Calculado" : "Sem índice" : "Não calculado"}</span></td><td>${ausencias.length ? esc(ausencias.join(", ")) : "—"}</td></tr>`;
+      return `<tr><td>${esc(objeto.cabecalho_objeto.nome || "Nome não informado")}</td><td class="ranking-indice">${valid ? Number(fase.score_fase3).toFixed(4) : "—"}</td><td>${calculoAtual && fase.grau_completude_fase3 != null ? `${(Number(fase.grau_completude_fase3) * 100).toFixed(0)}%` : "—"}</td><td class="ranking-situacao"><span class="fase-status ${valid ? "fase-status--ok" : "fase-status--warn"}">${calculoAtual ? valid ? "Calculado" : "Sem índice" : "Não calculado"}</span></td><td>${ausencias.length ? esc(ausencias.join(", ")) : "—"}</td></tr>`;
     }).join("");
     $("fase3-resultados").innerHTML = rows || '<tr><td colspan="6" class="fase-empty">A rodada não possui demandas.</td></tr>';
     ["fase3-atributos-ausentes", "fase3-tabela-sintese"].forEach(id => window.Fase3TableStandard?.($(id).querySelector("table")));
@@ -438,7 +436,7 @@
       });
       /** Campo obrigatório: aviso do Notify e foco no seletor. */
       function exigirHierarquizacao() {
-        window.Notify.warning("Hierarquização", "Selecione a hierarquização.");
+        window.Notify.warning("Rodada de análise", "Selecione a rodada de análise.");
         $("fase-hierarquizacao").focus();
       }
       /**
@@ -461,8 +459,8 @@
           proc.concluirTarefa(tarefa, "Servidor respondeu");
           const [titulo1, ...resto] = [].concat(sucesso || "Operação concluída.");
           const subprocesses = irRanking ? [{
-            name: "Ranking final", status: "success", detail: "Abra o ranking desta hierarquização.",
-            action_label: "Ver ranking",
+            name: "Resultados da análise", status: "success", detail: "Abra os resultados desta rodada.",
+            action_label: "Ver resultados",
             action_url: `/restrict/hierarquizacao/homologacao-ranking-publicacao/?codigo=${encodeURIComponent(resultado.codigo)}`,
           }] : [];
           proc.sucesso({ title: titulo1, message: resto.join("\n"), subprocesses });
@@ -487,17 +485,17 @@
         try { payload = payloadFase3(); } catch (falha) { erro(falha); return; }
         const resposta = await executarAcao({
           confirmacao: {
-            title: "Calcular índice de prioridade (Fase 3)",
-            message: `Será calculada uma prévia para a hierarquização ${hierarquizacao.codigo}, com pesos por “${$("fase3-modo-pesos").value}” e completude mínima de ${$("fase3-completude").value}%.`,
+            title: "Calcular índice de avaliação multiatributo (Fase 3)",
+            message: `Será calculada uma prévia para a rodada ${hierarquizacao.codigo}, com pesos por “${$("fase3-modo-pesos").value}” e completude mínima de ${$("fase3-completude").value}%.`,
             warning: "Este cálculo não grava dados. Para substituir o resultado atual, use “Salvar resultado” após conferir a prévia.",
             confirmLabel: "Calcular Fase 3",
           },
           acompanhamento: true,
-          titulo: "Calcular índice de prioridade (Fase 3)",
+          titulo: "Calcular índice de avaliação multiatributo (Fase 3)",
           mensagemInicial: `Enviando os critérios da rodada ${hierarquizacao.codigo}…`,
           duracaoMinimaMs: 2000,
           executar: () => HierApi.calcularFase3(hierarquizacao.codigo, payload),
-          sucesso: ["Prévia do índice de prioridade calculada.", "O resultado ainda não foi salvo. Confira a tabela e use “Salvar resultado” para registrá-lo."],
+          sucesso: ["Prévia do índice de avaliação multiatributo calculada.", "O resultado ainda não foi salvo. Confira a tabela e use “Salvar resultado” para registrá-lo."],
         });
         if (!resposta.ok) { if (resposta.erro) erro(resposta.erro); return; }
         const pendente = estadoPrevisualizacao(hierarquizacao.codigo);
@@ -512,15 +510,15 @@
         if (!hierarquizacao || !pendente) return;
         const resposta = await executarAcao({
           confirmacao: {
-            title: "Salvar índice de prioridade",
-            message: `O índice de prioridade calculado será gravado na hierarquização ${hierarquizacao.codigo}, substituindo o resultado anterior, se houver.`,
+            title: "Salvar índice de avaliação multiatributo",
+            message: `O índice de avaliação multiatributo calculado será gravado na rodada ${hierarquizacao.codigo}, substituindo o resultado anterior, se houver.`,
             confirmLabel: "Salvar resultado",
           },
-          titulo: "Salvar índice de prioridade",
+          titulo: "Salvar índice de avaliação multiatributo",
           mensagemInicial: "Gravando o resultado da Fase 3…",
           duracaoMinimaMs: 2000,
           executar: () => HierApi.executarFase3(hierarquizacao.codigo, pendente.payload, pendente.versao),
-          sucesso: "Índice de prioridade salvo na hierarquização.",
+          sucesso: "Índice de avaliação multiatributo salvo na rodada.",
         });
         if (!resposta.ok) { if (resposta.erro) erro(resposta.erro); return; }
         previsualizacoes.delete(hierarquizacao.codigo);
@@ -533,7 +531,7 @@
         const resposta = await executarAcao({
           confirmacao: {
             title: "Salvar pesos dos atributos",
-            message: `Os pesos exibidos serão gravados na hierarquização ${hierarquizacao.codigo}, substituindo os anteriores.`,
+            message: `Os pesos exibidos serão gravados na rodada ${hierarquizacao.codigo}, substituindo os anteriores.`,
             confirmLabel: "Salvar pesos",
           },
           titulo: "Salvar pesos dos atributos",
@@ -563,24 +561,24 @@
         const hierarquizacao = atual();
         if (!hierarquizacao) { exigirHierarquizacao(); return; }
         if (estadoPrevisualizacao(hierarquizacao.codigo).fase3) {
-          erro(new Error("Salve o índice de prioridade antes de calcular o índice geral."));
+          erro(new Error("Salve o índice de avaliação multiatributo antes de calcular o índice consolidado."));
           return;
         }
         const operador = operadorSintese();
         const payload = payloadSintese();
         const resposta = await executarAcao({
           confirmacao: {
-            title: "Calcular índice geral de hierarquização",
-            message: `Será calculada uma prévia da síntese da hierarquização ${hierarquizacao.codigo} com o operador “${operador}”.`,
+            title: "Calcular índice consolidado da análise multicritério",
+            message: `Será calculada uma prévia da síntese da rodada ${hierarquizacao.codigo} com o operador “${operador}”.`,
             warning: "Este cálculo não grava dados. A síntese combina os resultados salvos das Fases 1, 2 e 3; confira-os antes de salvar a prévia.",
             confirmLabel: "Calcular síntese",
           },
           acompanhamento: true,
-          titulo: "Calcular índice geral de hierarquização",
+          titulo: "Calcular índice consolidado da análise multicritério",
           mensagemInicial: "Sintetizando as três fases no servidor…",
           duracaoMinimaMs: 2000,
           executar: () => HierApi.calcularSintese(hierarquizacao.codigo, payload),
-          sucesso: ["Prévia do índice geral calculada.", "O resultado ainda não foi salvo. Confira o ranking e use “Salvar resultado” para registrá-lo. Após salvar, homologue a hierarquização antes de publicar os resultados."],
+          sucesso: ["Prévia do índice consolidado calculada.", "O resultado ainda não foi salvo. Confira os índices por demanda e use “Salvar resultado” para registrá-lo. Após salvar, homologue os resultados da rodada antes de publicar os resultados."],
         });
         if (!resposta.ok) { if (resposta.erro) erro(resposta.erro); return; }
         const pendente = estadoPrevisualizacao(hierarquizacao.codigo);
@@ -594,15 +592,15 @@
         if (!hierarquizacao || !pendente) return;
         const resposta = await executarAcao({
           confirmacao: {
-            title: "Salvar índice geral de hierarquização",
-            message: `O índice geral e o ranking calculados serão gravados na hierarquização ${hierarquizacao.codigo}, substituindo a síntese anterior, se houver.`,
+            title: "Salvar índice consolidado da análise multicritério",
+            message: `O índice consolidado e os resultados calculados serão gravados na rodada ${hierarquizacao.codigo}, substituindo a síntese anterior, se houver.`,
             confirmLabel: "Salvar resultado",
           },
-          titulo: "Salvar índice geral de hierarquização",
-          mensagemInicial: "Gravando a síntese e o ranking…",
+          titulo: "Salvar índice consolidado da análise multicritério",
+          mensagemInicial: "Gravando a síntese dos índices…",
           duracaoMinimaMs: 2000,
           executar: () => HierApi.sintetizar(hierarquizacao.codigo, pendente.payload, pendente.versao),
-          sucesso: ["Índice geral e ranking salvos na hierarquização.", "Agora, acesse o ranking e homologue a hierarquização. A homologação é obrigatória antes de publicar os resultados."],
+          sucesso: ["Índice consolidado salvo na rodada de análise.", "Agora, acesse a página de homologação para homologar os resultados. A homologação é obrigatória antes de publicar os resultados."],
           irRanking: true,
         });
         if (!resposta.ok) { if (resposta.erro) erro(resposta.erro); return; }

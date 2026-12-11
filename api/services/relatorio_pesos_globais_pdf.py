@@ -452,15 +452,15 @@ def _tabela_ranking_por_dimensao(e, dados):
 def _secao_resultados(e, dados, cores):
     unicos = [g['dimensao'] for g in dados['grupos'] if len(g['criterios']) == 1]
     nota_unico = (' Em dimensão com critério único (' + ', '.join(unicos) + '), o peso local é 100% e o peso global '
-                  'é igual ao peso da dimensão; a posição desse critério no ranking global decorre da estrutura '
+                  'é igual ao peso da dimensão; o peso global desse critério decorre da estrutura '
                   'da matriz, sem comparação com outros critérios.') if unicos else ''
     return [
-        *_secao(e, '4', 'Resultados', 'Ranking das dimensões, dos critérios em cada dimensão e dos pesos globais'),
-        KeepTogether([estilo._p(e, '4.1 Ranking das dimensões', 'h2'), _tabela_ranking_dimensoes(e, dados), Spacer(1, 3),
+        *_secao(e, '4', 'Resultados', 'Pesos das dimensões, dos critérios em cada dimensão e dos pesos globais'),
+        KeepTogether([estilo._p(e, '4.1 Pesos das dimensões', 'h2'), _tabela_ranking_dimensoes(e, dados), Spacer(1, 3),
                       estilo._p(e, 'Pesos obtidos na primeira etapa, pela comparação pareada das dimensões. '
                                     'A soma dos pesos das dimensões é 100%.', 'nota')]),
         Spacer(1, 8),
-        KeepTogether([estilo._p(e, '4.2 Ranking dos critérios em cada dimensão', 'h2'), _tabela_ranking_por_dimensao(e, dados),
+        KeepTogether([estilo._p(e, '4.2 Pesos dos critérios em cada dimensão', 'h2'), _tabela_ranking_por_dimensao(e, dados),
                       Spacer(1, 3),
                       estilo._p(e, 'Peso local: peso do critério dentro da própria dimensão (soma 100% em cada dimensão).'
                                 + nota_unico, 'nota')]),

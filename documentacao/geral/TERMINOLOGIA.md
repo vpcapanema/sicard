@@ -4,14 +4,14 @@ Vocabulário aprovado em 22/10/2026 para telas e documentação.
 
 | Conceito | Denominação oficial |
 | --- | --- |
-| Sistema | SICARD — Sistema Inteligente de Cadastro e Ranking de Demandas |
+| Sistema | SICARD — Sistema de Apoio Técnico ao Planejamento Estratégico |
 | MOCAD | Módulo de Cadastro e Análise de Demandas |
 | MAD | Módulo de Apoio à Decisão |
 | Geoprocessamento | Abordagem transversal de apoio às análises espacialmente explícitas |
 | Termo geral para plano, programa e projeto | Objeto de demanda |
 | Fase 1 | Elegibilidade territorial |
 | Fase 2 | Favorabilidade territorial — município e rede rodoviária |
-| Fase 3 | Priorização de demandas por atributos |
+| Fase 3 | Análise multicritério por atributos |
 | Página de apresentação do sistema inteiro | Visão geral do SICARD |
 
 ## Aplicação

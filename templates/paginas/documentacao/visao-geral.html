@@ -3,7 +3,7 @@
 {% set navegacao = "publica" %}
 {% set requer_autenticacao = false %}
 {% block titulo %}Visão geral do SICARD — conceitos e funcionamento{% endblock %}
-{% block descricao %}Origem, módulos, participantes e fluxos do SICARD: do cadastro de objetos de demanda à análise, hierarquização e acompanhamento.{% endblock %}
+{% block descricao %}Origem, módulos, participantes e fluxos do SICARD: do cadastro de objetos de demanda à análise, análise multicritério e encaminhamento.{% endblock %}
 {% block classes_body %}module-index-page documentation-home visao-geral-page{% endblock %}
 {% block estilos_pagina %}
 <link rel="stylesheet" href="/public/cadastro/index.css?v=20261022-cards-hover-pressionado">
@@ -20,7 +20,7 @@
   ("modulos", "Organização do sistema"),
   ("participantes", "Participantes e responsabilidades"),
   ("trajetoria", "Trajetória do objeto de demanda"),
-  ("hierarquizacao", "Como funciona a hierarquização"),
+  ("hierarquizacao", "Como funciona a análise multicritério"),
   ("dados", "Dados e geoprocessamento"),
   ("resultados", "Leitura dos resultados"),
   ("integracoes", "Integrações e rastreabilidade"),
@@ -33,7 +33,7 @@
     <a href="/public/documentacao/">← Documentação do sistema</a>
     <p class="module-eyebrow">Conceitos e funcionamento</p>
     <h1>Visão geral do SICARD</h1>
-    <p>Um percurso pelo Sistema Inteligente de Cadastro e Ranking de Demandas: por que existe, como organiza a informação e como conecta cadastro, análise, hierarquização e acompanhamento.</p>
+    <p>Um percurso pelo Sistema de Apoio Técnico ao Planejamento Estratégico: por que existe, como organiza a informação e como conecta cadastro, análise, análise multicritério e encaminhamento.</p>
     <p class="visao-revisao">Versão 1.2 · Revisão em <time datetime="2026-11-16">16/11/2026</time></p>
   </header>
 
@@ -54,10 +54,10 @@
       <section class="secao-apresentacao visao-section" id="apresentacao" aria-labelledby="apresentacao-titulo">
         <p class="module-eyebrow">Finalidade</p>
         <h2 id="apresentacao-titulo">O SICARD em poucas palavras</h2>
-        <p>O SICARD integra o cadastro, a análise, a hierarquização e o acompanhamento de planos, programas e projetos, denominados objetos de demanda. Sua finalidade é organizar informações que subsidiem a alocação de recursos e esforços públicos, tendo como referência a melhoria das condições de vida da população.</p>
+        <p>O SICARD integra o cadastro, a análise multicritério e o acompanhamento de planos, programas e projetos, denominados objetos de demanda. Sua finalidade é organizar informações que subsidiem a alocação de recursos e esforços públicos, tendo como referência a melhoria das condições de vida da população.</p>
         <p>Na aplicação voltada à Subsecretaria de Logística e Transporte (SLT), o sistema relaciona as propostas às informações necessárias à avaliação e mantém a continuidade de seus registros. Operadores, analistas e gestores compartilham esse acervo conforme suas atribuições, enquanto a consulta pública apresenta as informações selecionadas para divulgação. Essa articulação entre participantes, dados e avaliações constitui a base de funcionamento do SICARD.</p>
         <figure class="visao-diagrama" aria-labelledby="contexto-legenda">
-          <div class="visao-centro"><strong>SICARD</strong><span>Cadastro, análise, hierarquização e acompanhamento</span></div>
+          <div class="visao-centro"><strong>SICARD</strong><span>Cadastro, análise, análise multicritério e encaminhamento</span></div>
           <ul class="visao-mapa">
             <li><strong>Pessoas e instituições</strong><span>Apresentam e complementam os objetos de demanda.</span></li>
             <li><strong>Equipe de análise e gestão</strong><span>Analisa informações, configura avaliações e registra decisões.</span></li>
@@ -74,7 +74,7 @@
         <p>A concepção do SICARD está vinculada ao Plano de Logística e Investimentos do Estado de São Paulo (PLI-SP 2050). Seu ponto de partida é um problema de planejamento: organizar propostas heterogêneas e compará-las de maneira explícita, considerando condições territoriais, características próprias e diferentes estágios de maturidade.</p>
         <p>Uma lista de propostas, isoladamente, não explica quais informações sustentam cada avaliação. O desenho do sistema conecta o registro do objeto de demanda, a qualificação de seus dados e a construção dos critérios utilizados para estabelecer prioridades.</p>
         <p>A evolução conceitual se expressa na organização atual: o cadastro dá identidade e continuidade ao registro; a análise qualifica a informação; o apoio à decisão articula critérios, julgamentos e dados espaciais; a transparência permite acompanhar o conteúdo publicado. O objeto de demanda é o elo entre essas atividades.</p>
-        <p>A metodologia também separa perguntas diferentes: onde existem restrições ou riscos, quais condições territoriais favorecem a avaliação e quais atributos próprios distinguem os objetos de demanda. Essa separação fundamenta as três fases, independentes e combináveis, do motor de hierarquização.</p>
+        <p>A metodologia também separa perguntas diferentes: onde existem restrições ou riscos, quais condições territoriais favorecem a avaliação e quais atributos próprios distinguem os objetos de demanda. Essa separação fundamenta as três fases, independentes e combináveis, do motor de análise multicritério.</p>
       </section>
 
       <section class="secao-objetos visao-section" id="objetos" aria-labelledby="objetos-titulo">
@@ -96,8 +96,8 @@
         <figure class="visao-diagrama" aria-labelledby="modulos-legenda">
           <ul class="visao-mapa visao-mapa--modulos">
             <li><strong>MOCAD</strong><span>Módulo de Cadastro e Análise de Demandas: registro, consulta, complementação e análise dos objetos de demanda.</span></li>
-            <li><strong>MAD</strong><span>Módulo de Apoio à Decisão: critérios, AHP, julgamentos colaborativos, hierarquizações e resultados.</span></li>
-            <li><strong>Transparência e acompanhamento</strong><span>Consulta das informações publicadas e leitura de sua distribuição e situação.</span></li>
+            <li><strong>MAD</strong><span>Módulo de Apoio à Decisão: critérios, AHP, julgamentos colaborativos e rodadas de análise.</span></li>
+            <li><strong>RESULTADOS</strong><span>Consulta dos resultados publicados e registro dos encaminhamentos para implementação.</span></li>
           </ul>
           <figcaption id="modulos-legenda">2. Mapa funcional. O MOCAD organiza os objetos de demanda; o MAD os avalia com critérios e insumos espaciais; a transparência apresenta o conteúdo publicado. O geoprocessamento atravessa esses blocos, apoiando suas atividades conforme a finalidade de cada etapa.</figcaption>
         </figure>
@@ -124,43 +124,43 @@
 
       <section class="secao-trajetoria visao-section" id="trajetoria" aria-labelledby="trajetoria-titulo">
         <h2 id="trajetoria-titulo">Trajetória do objeto de demanda</h2>
-        <p>O ciclo de vida organiza a continuidade do objeto de demanda desde seu registro até o acompanhamento de sua implementação. Cadastro e análise qualificam as informações; a hierarquização avalia a prioridade relativa; e a execução constitui uma etapa posterior de realização da proposta. Essas etapas do ciclo de vida são distintas das fases metodológicas aplicadas dentro de uma hierarquização.</p>
+        <p>O ciclo de vida organiza a continuidade do objeto de demanda desde seu registro até o acompanhamento de sua implementação. Cadastro e análise qualificam as informações; a análise multicritério produz evidências por dimensão. Após o aval individual, o Gestor registra o encaminhamento ao responsável pela implementação. Essas etapas do ciclo de vida são distintas das fases metodológicas aplicadas dentro de uma rodada de análise.</p>
         <figure class="visao-diagrama" aria-labelledby="trajetoria-legenda">
           <ol class="visao-fluxo">
             <li><strong>Registrar</strong><span>O operador identifica o objeto de demanda e informa seus dados e vínculos.</span></li>
             <li><strong>Analisar e complementar</strong><span>A equipe confere as informações; quando necessário, solicita complementação e retoma a análise.</span></li>
-            <li><strong>Avaliar e hierarquizar</strong><span>Os objetos aptos ao universo selecionado são avaliados segundo a configuração da rodada.</span></li>
+            <li><strong>Avaliar por critérios</strong><span>Os objetos aptos ao universo selecionado são avaliados segundo a configuração da rodada.</span></li>
             <li><strong>Acompanhar</strong><span>As situações e decisões registradas dão continuidade ao acompanhamento do objeto de demanda.</span></li>
           </ol>
           <figcaption id="trajetoria-legenda">3. Percurso de referência. A análise pode retornar à complementação. A composição do universo, as transições de situação e a publicação são decisões próprias de seus fluxos, não consequências automáticas da sequência ilustrada.</figcaption>
         </figure>
         <h3>Um exemplo de leitura</h3>
-        <p>Considere um projeto fictício de intervenção rodoviária. O operador registra a proposta e sua localização. Durante a análise, a equipe solicita uma informação de prazo; o operador a complementa e a análise prossegue. Quando selecionado para uma hierarquização, o projeto é avaliado com os demais objetos daquele universo, usando os critérios e dados da rodada. Seu resultado permanece associado a esse contexto, enquanto seu cadastro continua disponível para acompanhamento.</p>
+        <p>Considere um projeto fictício de intervenção rodoviária. O operador registra a proposta e sua localização. Durante a análise, a equipe solicita uma informação de prazo; o operador a complementa e a análise prossegue. Quando selecionado para uma rodada de análise, o projeto é avaliado com os demais objetos daquele universo, usando os critérios e dados da rodada. Seu resultado permanece associado a esse contexto, enquanto seu cadastro continua disponível para acompanhamento.</p>
         <p>A publicação é uma decisão expressa de gestão: aprovação cadastral e homologação de resultados não publicam automaticamente o objeto de demanda. O painel público apresenta os registros selecionados para divulgação e omite dados pessoais.</p>
       </section>
 
       <section class="secao-hierarquizacao visao-section" id="hierarquizacao" aria-labelledby="hierarquizacao-titulo">
-        <h2 id="hierarquizacao-titulo">Como funciona a hierarquização</h2>
-        <p>Hierarquizar é avaliar e ordenar um conjunto definido de objetos de demanda. A <strong>rodada de hierarquização</strong> relaciona o universo, as configurações, as fases selecionadas e os resultados. Assim, uma posição pode ser interpretada junto das condições que a produziram.</p>
-        <p>A <a href="/public/documentacao/processo-hierarquizacao/">documentação conceitual do processo de hierarquização</a> aprofunda a elegibilidade, a favorabilidade, a prioridade e a síntese do ranking, complementando esta visão geral do sistema.</p>
+        <h2 id="hierarquizacao-titulo">Como funciona a análise multicritério</h2>
+        <p>Hierarquizar é avaliar e ordenar um conjunto definido de objetos de demanda. A <strong>rodada de análise multicritério</strong> relaciona o universo, as configurações, as fases selecionadas e os resultados. Assim, uma posição pode ser interpretada junto das condições que a produziram.</p>
+        <p>A <a href="/public/documentacao/processo-hierarquizacao/">documentação conceitual do processo de análise multicritério</a> aprofunda a elegibilidade, a favorabilidade, o índice de avaliação multiatributo e a síntese dos resultados, complementando esta visão geral do sistema.</p>
         <h3>Critérios e julgamentos AHP</h3>
         <p>O critério explicita o aspecto avaliado; a premissa fundamenta seu sentido; a variável e a métrica permitem observá-lo. No AHP — Método de Análise Hierárquica — comparações pareadas expressam a importância relativa entre critérios. As matrizes produzem pesos e indicadores de consistência.</p>
         <p>Nos julgamentos colaborativos, participantes convidados registram suas comparações. A consolidação reúne os julgamentos para análise; a homologação formaliza a configuração que poderá ser utilizada na avaliação. Os pesos representam importância, enquanto os atributos e indicadores descrevem o desempenho de cada objeto de demanda.</p>
         <h3>Organização da avaliação em três fases</h3>
-        <p>A avaliação distingue as condições de elegibilidade, a favorabilidade do contexto e a prioridade de implementação. Cada componente possui critérios e resultados próprios, cuja integração permite interpretar a contribuição das características territoriais e dos atributos de cada objeto para a ordenação final.</p>
+        <p>A avaliação distingue as condições de elegibilidade, a favorabilidade do contexto e o índice de avaliação multiatributo. Cada componente possui critérios e resultados próprios, cuja integração permite interpretar a contribuição das características territoriais e dos atributos de cada objeto para a síntese da rodada.</p>
         <dl class="visao-definicoes">
           <div><dt>Fase 1 — Elegibilidade territorial</dt><dd>Identifica as restrições eliminatórias e qualifica a elegibilidade dos objetos não eliminados segundo sua exposição espacial aos riscos ambientais e territoriais considerados.</dd></div>
           <div><dt>Fase 2 — Favorabilidade territorial — município e rede rodoviária</dt><dd>Relaciona as demandas aos índices de contexto calculados por município e por trecho rodoviário. A medida de agregação escolhida pelo usuário determina como os valores interceptados são representados no resultado de cada demanda.</dd></div>
-          <div><dt>Fase 3 — Priorização de demandas por atributos</dt><dd>Avalia indicadores e atributos próprios, incorpora a elegibilidade territorial e sintetiza esse resultado com as favorabilidades territorial e de rede. O Índice Geral de Priorização fundamenta o ranking de demandas.</dd></div>
+          <div><dt>Fase 3 — Análise multicritério por atributos</dt><dd>Avalia indicadores e atributos próprios, incorpora a elegibilidade territorial e sintetiza esse resultado com as favorabilidades territorial e de rede. O Índice consolidado da análise multicritério fundamenta o resultados da análise multicritério.</dd></div>
         </dl>
         <figure class="visao-diagrama" aria-labelledby="rodada-legenda">
           <ol class="visao-fluxo">
             <li><strong>Delimitar o universo</strong><span>Selecionar os objetos de demanda e o escopo da avaliação.</span></li>
             <li><strong>Configurar a rodada</strong><span>Definir critérios, pesos, insumos e fases aplicáveis.</span></li>
             <li><strong>Executar as fases selecionadas</strong><span>Examinar os produtos territoriais e os atributos, preservando os resultados de cada fase.</span></li>
-            <li><strong>Conferir e formalizar</strong><span>Analisar a síntese e o ranking e registrar a decisão de homologação.</span></li>
+            <li><strong>Conferir e formalizar</strong><span>Analisar a síntese dos resultados e registrar a decisão de homologação.</span></li>
           </ol>
-          <figcaption id="rodada-legenda">4. Fluxo de uma hierarquização. As fases são independentes e combináveis: não é obrigatório executar a Fase 1, depois a 2 e depois a 3. A síntese considera as fases e regras selecionadas na rodada.</figcaption>
+          <figcaption id="rodada-legenda">4. Fluxo de uma rodada de análise. As fases são independentes e combináveis: não é obrigatório executar a Fase 1, depois a 2 e depois a 3. A síntese considera as fases e regras selecionadas na rodada.</figcaption>
         </figure>
         <p>Nas duas primeiras fases, as relações espaciais associam os objetos de demanda às condições representadas nas camadas. A Fase 2 preserva os índices e as classes de origem e registra a medida de agregação selecionada. A síntese integra os resultados calculados; a homologação e a publicação formalizam e divulgam a versão correspondente.</p>
       </section>
@@ -168,7 +168,7 @@
       <section class="secao-dados visao-section" id="dados" aria-labelledby="dados-titulo">
         <h2 id="dados-titulo">Dados e geoprocessamento</h2>
         <p>O SICARD trabalha com dados e análises espacialmente explícitas: a localização, a distribuição e as relações territoriais integram a interpretação dos objetos de demanda. O geoprocessamento viabiliza essa abordagem ao conectar as informações cadastradas aos fenômenos representados nas camadas.</p>
-        <p>Suas ferramentas apoiam a localização e a qualificação dos dados no cadastro, a verificação e a integração das informações na análise, as operações espaciais e a leitura dos indicadores na hierarquização e a visualização territorial no acompanhamento. A bancada reúne recursos de importação, consulta, operações vetoriais e raster, cálculo de campos e preparação de produtos utilizados nessas atividades.</p>
+        <p>Suas ferramentas apoiam a localização e a qualificação dos dados no cadastro, a verificação e a integração das informações na análise, as operações espaciais e a leitura dos indicadores na análise multicritério e a visualização territorial no acompanhamento. A bancada reúne recursos de importação, consulta, operações vetoriais e raster, cálculo de campos e preparação de produtos utilizados nessas atividades.</p>
         <dl class="visao-definicoes">
           <div><dt>Município</dt><dd>Unidade administrativa utilizada quando o indicador ou o recorte é municipal.</dd></div>
           <div><dt>Grade</dt><dd>Representação territorial em células. Seu tamanho e sua cobertura são propriedades do produto utilizado.</dd></div>
@@ -191,31 +191,31 @@
               <tr><th scope="row">Favorabilidade</th><td>Quais condições territoriais estão associadas à localização e à rede.</td></tr>
               <tr><th scope="row">Peso</th><td>Qual importância relativa é atribuída ao critério.</td></tr>
               <tr><th scope="row">Escore</th><td>Qual desempenho numérico resulta de uma regra de avaliação.</td></tr>
-              <tr><th scope="row">Posição no ranking</th><td>Onde o objeto se situa na ordenação daquele universo.</td></tr>
+              <tr><th scope="row">Índices por dimensão</th><td>Como a demanda foi avaliada em cada dimensão calculada na rodada.</td></tr>
               <tr><th scope="row">Homologação</th><td>Qual configuração, produto ou resultado foi formalmente validado no fluxo correspondente.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Alterar o universo, os dados ou os pesos pode alterar a ordenação. O ranking subsidia a decisão de prioridade; a decisão administrativa e o acompanhamento da execução permanecem registrados em seus fluxos próprios.</p>
+        <p>Alterar o universo, os dados ou os pesos pode modificar os índices. Os resultados dão suporte à avaliação técnica. O aval para implementação é registrado individualmente.</p>
       </section>
 
       <section class="secao-integracoes visao-section" id="integracoes" aria-labelledby="integracoes-titulo">
         <h2 id="integracoes-titulo">Integrações e rastreabilidade</h2>
         <p>O SIGMA-PLI é a referência externa para autenticação, pessoas e instituições. O SICARD consulta essas referências em modo de leitura e mantém seus próprios registros de objetos de demanda, avaliações e resultados.</p>
         <p>A aplicação utiliza uma API em Python/FastAPI, páginas HTML, CSS e JavaScript e persistência PostgreSQL com PostGIS para os dados espaciais. Os arquivos e produtos geoespaciais complementam esse acervo. A documentação de contratos da API está disponível em <a href="/docs">Referência da API</a>.</p>
-        <p>A rastreabilidade relaciona as operações registradas, as configurações e as versões dos dados ao contexto de avaliação. Nas hierarquizações, o universo, as fases e seus resultados permitem reconstruir a leitura da rodada. As decisões de homologação e de publicação são identificadas separadamente.</p>
+        <p>A rastreabilidade relaciona as operações registradas, as configurações e as versões dos dados ao contexto de avaliação. Nas rodadas de análise, o universo, as fases e seus resultados permitem reconstruir a leitura da rodada. As decisões de homologação e de publicação são identificadas separadamente.</p>
       </section>
 
       <section class="secao-referencias visao-section" id="referencias" aria-labelledby="referencias-titulo">
         <h2 id="referencias-titulo">Aprofundar e aprender</h2>
-        <p>Esta visão geral apresenta a organização do SICARD e a relação entre seus principais fluxos. A documentação conceitual da hierarquização aprofunda as fases, os índices e suas interpretações; o glossário reúne as definições; e os tutoriais tratam da operação das ferramentas.</p>
+        <p>Esta visão geral apresenta a organização do SICARD e a relação entre seus principais fluxos. A documentação conceitual da rodada de análise aprofunda as fases, os índices e suas interpretações; o glossário reúne as definições; e os tutoriais tratam da operação das ferramentas.</p>
         <div class="module-link-list">
           <a href="/public/documentacao/glossario/"><span>Glossário técnico-conceitual</span><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
           <a href="/public/documentacao/tutoriais/"><span>Tutoriais do SICARD</span><i class="fa-solid fa-circle-play" aria-hidden="true"></i></a>
-          <a href="/public/documentacao/processo-hierarquizacao/"><span>Fundamentos da Hierarquização e Ranking</span><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
+          <a href="/public/documentacao/processo-hierarquizacao/"><span>Fundamentos da análise multicritério</span><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
           <a href="/public/documentacao/risco-restricao/"><span>Risco e restrição — fundamentos para classificação</span><i class="fa-solid fa-map" aria-hidden="true"></i></a>
           <a href="/public/documentacao_favorabilidade_v2/"><span>Fundamentos da favorabilidade territorial e da rede rodoviária</span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></a>
-          <a href="/public/documentacao/priorizacao-atributos/"><span>Fundamentos da priorização de implementação por atributos</span><i class="fa-solid fa-sliders" aria-hidden="true"></i></a>
+          <a href="/public/documentacao/priorizacao-atributos/"><span>Fundamentos da análise multicritério por atributos</span><i class="fa-solid fa-sliders" aria-hidden="true"></i></a>
           <a href="/public/documentacao/limite-maritimo/"><span>Fundamentos do limite marítimo de referência de São Paulo</span><i class="fa-solid fa-water" aria-hidden="true"></i></a>
         </div>
         <a class="visao-topo" href="#visao-geral">Voltar ao início da página ↑</a>

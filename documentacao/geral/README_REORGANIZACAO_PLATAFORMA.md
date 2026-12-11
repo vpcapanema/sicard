@@ -11,7 +11,7 @@ acessos, sessões e páginas da aplicação.
 
 O nome oficial da plataforma será:
 
-**SICARD — Sistema Inteligente de Cadastro e Ranking de Demandas**
+**SICARD — Sistema de Apoio Técnico ao Planejamento Estratégico**
 
 A sigla combina os elementos centrais da plataforma:
 
@@ -43,7 +43,7 @@ O nome do bloco deve ser intuitivo para o usuário externo. As atividades de
 gestão, análise e aprovação aparecem dentro da área interna deste bloco, sem
 transformar "Gestão de Demandas" em uma entrada principal para o público.
 
-### 2. Hierarquização de Demandas
+### 2. Análise multicritério das demandas
 
 Reúne o processo de hierarquização e as ferramentas utilizadas para construir,
 preparar e avaliar os insumos consumidos por esse processo, incluindo análise
@@ -51,7 +51,7 @@ multicritério e recursos geoespaciais.
 
 ### 3. Transparência e Acompanhamento
 
-Reúne a publicação de demandas aprovadas e ranqueadas, resultados, mapas,
+Reúne a publicação de demandas aprovadas e publicadas, resultados, mapas,
 indicadores, páginas informativas e o acompanhamento da execução pela população.
 
 A aprovação de uma demanda não provoca publicação automática. O gestor decide
@@ -149,7 +149,7 @@ A página inicial geral será a porta de entrada da plataforma e terá três car
 principais. Cada card levará diretamente à página `index` do respectivo bloco:
 
 1. **Cadastro de Demandas** — acesso ao índice do bloco de cadastro.
-2. **Hierarquização de Demandas** — acesso ao índice do bloco de hierarquização.
+2. **Análise multicritério das demandas** — acesso ao índice do bloco de hierarquização.
 3. **Transparência e Acompanhamento** — acesso ao índice do bloco público de
    resultados e acompanhamento.
 
@@ -175,7 +175,7 @@ das páginas e funcionalidades daquele bloco.
 Rotas dos índices:
 
 - `/public/cadastro/` — Cadastro de Demandas;
-- `/restrict/hierarquizacao/` — Hierarquização de Demandas;
+- `/restrict/hierarquizacao/` — Análise multicritério das demandas;
 - `/public/transparencia/` — Transparência e Acompanhamento.
 
 As três páginas devem compartilhar a mesma estrutura visual, a mesma quantidade
@@ -226,14 +226,14 @@ A plataforma possui somente duas versões de navbar.
 4. Documentação.
 5. Botão discreto “Área restrita”, no extremo direito.
 
-A Hierarquização de Demandas não aparece na navbar pública. Catálogos e o
+A Análise multicritério das demandas não aparece na navbar pública. Catálogos e o
 formulário ficam organizados dentro do índice de Cadastro de Demandas.
 
 ### Navbar restrita
 
 1. Início, levando ao índice do bloco atual.
 2. Cadastro de Demandas, com painel administrativo e análise de demandas.
-3. Hierarquização de Demandas, cujo índice reúne AHP e ferramentas geoespaciais.
+3. Análise multicritério das demandas, cujo índice reúne AHP e ferramentas geoespaciais.
 4. Transparência e Acompanhamento.
 5. Documentação.
 
@@ -275,7 +275,7 @@ Os links para as páginas restritas podem ser apresentados no índice, mas devem
 ser identificados como restritos e continuar protegidos por autenticação e
 autorização no backend.
 
-## Árvore do bloco Hierarquização e Ranking
+## Árvore do bloco Análise multicritério
 
 O índice restrito `/restrict/hierarquizacao/` utiliza uma árvore hierárquica
 invertida. O nó superior é o ranking final; abaixo dele aparecem as três fases

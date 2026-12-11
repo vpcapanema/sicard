@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from api.constants import STATUS_ROTULOS_POR_TIPO
+from api.constants import STATUS_ROTULOS_POR_TIPO, rotulo_status_demanda
 from api.deps.auth import require_authenticated
 from api.exceptions import DatabaseUnavailableError
 from api.repositories import dominio_repository
@@ -60,7 +60,7 @@ def _map_status(rows: list[dict]) -> list[StatusDominioSchema]:
     return [
         StatusDominioSchema(
             codigo=row["codigo"],
-            nome=row["nome"],
+            nome=rotulo_status_demanda(codigo=row["codigo"], nome=row["nome"]),
             descricao=row.get("descricao"),
             ordem=int(row["ordem"]),
             fase=row.get("fase"),

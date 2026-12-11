@@ -40,7 +40,7 @@ def fase_criterio(row: dict) -> int:
     raise DemandaValidationError(
         f"Informe uma Etapa válida no critério “{campos.get('criterio', campos.get('nome', 'sem nome'))}”. "
         "Use Elegibilidade territorial, Favorabilidade territorial — município e rede rodoviária "
-        "ou Priorização de demandas por atributos.",
+        "ou Análise multicritério por atributos.",
         field="matriz.fase",
     )
 

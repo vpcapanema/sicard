@@ -161,7 +161,7 @@ def test_slogan_institucional_nos_dois_relatorios(fontes, monkeypatch, analise):
             'Subsecretaria de Logística e Transporte (SLT)') in texto
     assert texto.index('Transporte (SLT)') < texto.index('1 — Identificação')
     assert 'Emitido em' in texto
-    assert texto.index('Sistema Inteligente') < texto.index('Relatório de')
+    assert texto.index('Sistema de Apoio Técnico ao Planejamento Estratégico') < texto.index('Relatório de')
     assert 'à Implantação/Execução de Demandas de Logística e Transportes' in texto
 
 

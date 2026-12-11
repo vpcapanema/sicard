@@ -529,7 +529,7 @@ def _criterios(
                     "   • Elegibilidade territorial — critérios da Fase 1"
                     " (avaliados pelo motor geoespacial).\n"
                     "   • Favorabilidade territorial — município e rede rodoviária — critérios da Fase 2.\n"
-                    "   • Priorização de demandas por atributos — critérios da Fase 3.\n"
+                    "   • Análise multicritério por atributos — critérios da Fase 3.\n"
                     "3) Salve o arquivo e reenvie a matriz.\n\n"
                     "Dica: você pode baixar novamente o modelo oficial em"
                     " “Baixar modelo” — a coluna Etapa já vem com validação por"
@@ -558,7 +558,7 @@ def _criterios(
                 "Como corrigir:\n"
                 "1) Abra a matriz e verifique a coluna Etapa.\n"
                 "2) Marque como “Favorabilidade territorial — município e rede rodoviária” (Fase 2) e/ou "
-                "“Priorização de demandas por atributos” (Fase 3) os critérios utilizados"
+                "“Análise multicritério por atributos” (Fase 3) os critérios utilizados"
                 " em cada fase. Somente os critérios da Fase 3 participam do julgamento AHP.\n"
                 "3) Salve e reenvie a matriz."
             ),
@@ -581,11 +581,11 @@ def _criterios(
         raise DemandaValidationError(
             (
                 "Você selecionou a Fase 3, mas a matriz não tem nenhum critério"
-                " marcado como “Priorização de demandas por atributos”.\n"
+                " marcado como “Análise multicritério por atributos”.\n"
                 f"• Arquivo: {localizacao}\n\n"
                 "Como corrigir:\n"
                 "• Na planilha, marque na coluna Etapa o valor "
-                "“Priorização de demandas por atributos” para os critérios de Fase 3, ou"
+                "“Análise multicritério por atributos” para os critérios de Fase 3, ou"
                 " desmarque a Fase 3 no cadastro desta rodada."
             ),
             field="matriz.fase",
@@ -880,7 +880,7 @@ def obter_hierarquizacao(codigo: str) -> HierarquizacaoResponseSchema:
 
 def _transicao_liberacao_universo(row: dict[str, Any]) -> dict[str, Any] | None:
     """Transição inversa da confirmação do universo: devolve as demandas da
-    hierarquização excluída de "em hierarquização" para "aprovada".
+    hierarquização excluída de "em análise multicritério" para "aprovada".
 
     Como a trava só ocorre a partir de ``analise_aprovada``, cada demanda
     pertence a no máximo um universo ativo — a reversão é segura.
@@ -2261,7 +2261,7 @@ def homologar_hierarquizacao(
     row = _carregar(codigo)
     if row.get("status") != "calculada":
         raise DemandaValidationError(
-            "Só é possível homologar uma hierarquização com ranking calculado.", field="status"
+            "Só é possível homologar uma rodada com resultados calculados.", field="status"
         )
     if not row.get("ranking"):
         raise DemandaValidationError("Gere a síntese antes de homologar.", field="status")
@@ -2293,7 +2293,7 @@ def publicar_hierarquizacao(codigo: str, *, publicado_por: str) -> Hierarquizaca
         if not row:
             raise HierarquizacaoNotFoundError(codigo)
         if row.get("status") != "homologada" or not row.get("ranking"):
-            raise DemandaValidationError("Somente uma hierarquização homologada com ranking pode ser publicada.", field="status")
+            raise DemandaValidationError("A rodada precisa estar homologada para publicar os resultados.", field="status")
         if resultados_desatualizados(row):
             raise DemandaValidationError("Resultados desatualizados. Reverta a homologação e recalcule antes de publicar.", field="status")
         if publicacao_vigente(row):
@@ -2328,7 +2328,7 @@ def despublicar_hierarquizacao(codigo: str, *, despublicado_por: str) -> Hierarq
         dados = deepcopy(row.get("dados_hierarquizacao") or {})
         publicacao = dados.get("cabecalho_grupo", {}).get("publicacao") or {}
         if row.get("status") != "homologada" or not publicacao.get("ativa"):
-            raise DemandaValidationError("Somente uma hierarquização publicada pode ser despublicada.", field="status")
+            raise DemandaValidationError("A rodada precisa estar publicada para retirar os resultados do painel.", field="status")
         publicacao.update({
             "ativa": False, "despublicado_por": despublicado_por,
             "despublicado_em": datetime.now(timezone.utc).isoformat(),
@@ -2393,7 +2393,7 @@ def pode_reverter_homologacao(row: dict[str, Any], user: Any) -> bool:
 def reverter_homologacao(codigo: str, user: Any) -> HierarquizacaoResponseSchema:
     row = _carregar(codigo)
     if row.get("status") != "homologada":
-        raise DemandaValidationError("Só é possível reverter uma hierarquização homologada.", field="status")
+        raise DemandaValidationError("Só é possível reverter uma resultados da análise homologados.", field="status")
     if not pode_reverter_homologacao(row, user):
         raise PermissionError("A homologação exige permissão de operação do MAD e um responsável diferente de quem homologou.")
     return _response(repo.reverter_homologacao(codigo, _uuid(user.id)) or row)

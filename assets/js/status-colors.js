@@ -55,21 +55,21 @@
       "halo": "rgba(69, 90, 100, 0.35)"
     },
     "hierarq_em_andamento": {
-      "nome": "Em hierarquização",
+      "nome": "Em análise multicritério",
       "bg": "#fff3e0",
       "text": "#e65100",
       "row": "#ffe0b2",
       "halo": "rgba(230, 81, 0, 0.4)"
     },
     "hierarq_aguardando_complementacao": {
-      "nome": "Em hierarquização: aguardando complementação de atributos",
+      "nome": "Em análise multicritério: aguardando complementação de atributos",
       "bg": "#f3e8fd",
       "text": "#4a148c",
       "row": "#e1bee7",
       "halo": "rgba(74, 20, 140, 0.4)"
     },
     "hierarq_finalizada": {
-      "nome": "Hierarquização concluída",
+      "nome": "Análise multicritério concluída",
       "bg": "#e0f2f1",
       "text": "#00695c",
       "row": "#b2dfdb",
@@ -90,7 +90,7 @@
       "halo": "rgba(0, 131, 143, 0.4)"
     },
     "hierarq_ranqueada": {
-      "nome": "Ranqueada (publicada)",
+      "nome": "Resultados publicados",
       "bg": "#e0f7fa",
       "text": "#00838f",
       "row": "#b2ebf2",
@@ -163,8 +163,8 @@
         "hierarq_aguardando_complementacao",
         "hierarq_finalizada",
         "hierarq_homologada",
-        "hierarq_publicada",
         "hierarq_ranqueada",
+        "hierarq_publicada",
         "hierarq_suspensa",
         "hierarq_retirada",
       ],
@@ -188,8 +188,8 @@
       "hierarq_aguardando_complementacao",
       "hierarq_finalizada",
       "hierarq_homologada",
-      "hierarq_publicada",
       "hierarq_ranqueada",
+      "hierarq_publicada",
       "hierarq_suspensa",
       "hierarq_retirada",
     ].map((c) => [c, STATUS_DEMANDA[c]])

@@ -1,4 +1,4 @@
-# SICARD — Sistema Inteligente de Cadastro e Ranking de Demandas
+# SICARD — Sistema de Apoio Técnico ao Planejamento Estratégico
 
 Aplicação web de apoio à decisão para cadastrar, analisar, hierarquizar e
 acompanhar planos, programas e projetos. O sistema combina análise multicritério

@@ -92,7 +92,7 @@
         </label>
       </div>
       {% if not pesquisa_ahp and not hierarquizacoes %}
-      <p class="escala-ajuda" role="status">{{ "A lista de hierarquizações está indisponível. Recarregue a página para tentar novamente." if hierarquizacoes_indisponiveis else "Nenhuma hierarquização cadastrada está disponível para seleção." }}</p>
+      <p class="escala-ajuda" role="status">{{ "A lista de hierarquizações está indisponível. Recarregue a página para tentar novamente." if hierarquizacoes_indisponiveis else "Nenhuma rodada de análise está disponível para seleção." }}</p>
       {% endif %}
       <label>{{ "Qual recurso do formulário você mais utilizou?" if pesquisa_ahp else "Qual funcionalidade você mais utiliza?" }} <span class="opcional">Opcional</span>
         <input type="text" name="funcionalidade_mais_utilizada" maxlength="200">

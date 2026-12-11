@@ -3,7 +3,7 @@
 |      |      |      |
 |      |      |      |
 
-# NOTA TÉCNICA — METODOLOGIA DO SISTEMA DE HIERARQUIZAÇÃO DE DEMANDAS
+# NOTA TÉCNICA — METODOLOGIA DO SISTEMA DE ANÁLISE MULTICRITÉRIO DAS DEMANDAS
 
 > **Documento vivo.** Esta nota técnica é atualizada continuamente à medida que a
 > metodologia do sistema evolui. Consulte sempre o *Histórico de Revisões* para a
@@ -16,12 +16,12 @@
 
 | Campo                             | Conteúdo                                                                                                                                                                |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Título**                 | Metodologia do Sistema de Hierarquização de Demandas — SICARD                                                                                                         |
+| **Título**                 | Metodologia do Sistema de Análise multicritério das demandas — SICARD                                                                                                         |
 | **Número**                 | NT-SICARD-001/2026                                                                                                                                                       |
 | **Versão**                 | 1.86                                                                                                                                                                      |
 | **Data de emissão**        | 02/12/2026                                                                                                                                                               |
 | **Classificação**         | Documento técnico-metodológico de entrega ao cliente                                                                                                                   |
-| **Sistema**                 | SICARD — Sistema Inteligente de Cadastro e Ranking de Demandas                                                                                                        |
+| **Sistema**                 | SICARD — Sistema de Apoio Técnico ao Planejamento Estratégico                                                                                                        |
 | **Domínio de aplicação** | Logística e transportes. Concebido no âmbito do Plano de Logística Integrada do Estado de São Paulo (PLI-SP), aplica-se a qualquer objeto de demanda desse domínio. |
 | **Unidade responsável**    | `[preencher]`                                                                                                                                                          |
 | **Autoria técnica**        | `[preencher]`                                                                                                                                                          |
@@ -152,7 +152,7 @@ ponderada depende dos pesos definidos e de sua validação; produtos não ponder
 de referência não os substituem. A disponibilidade operacional deve ser conferida
 nas ferramentas implementadas e na procedência de cada execução.
 
-O Sistema de Hierarquização de Demandas do SICARD é o motor de apoio à decisão que
+O Sistema de Análise multicritério das demandas do SICARD é o motor de apoio à decisão que
 cadastra, analisa, hierarquiza e acompanha **objetos de demanda — planos, programas e
 projetos — no contexto de logística e transportes**. Concebido inicialmente no âmbito
 do Plano de Logística Integrada do Estado de São Paulo (PLI-SP), o sistema aplica-se a
@@ -166,7 +166,7 @@ A avaliação é organizada em **três fases metodológicas independentes e comb
   preliminar de cada objeto de demanda (apto, apto com ressalva ou restrito).
 - **Fase 2 — Favorabilidade territorial — município e rede rodoviária:** produz o ranking
   técnico-territorial a partir de superfícies contínuas de favorabilidade.
-- **Fase 3 — Priorização de demandas por atributos:** incorpora informações de
+- **Fase 3 — Análise multicritério por atributos:** incorpora informações de
   maturidade, custo, governança e viabilidade, além dos riscos herdados da Fase 1.
 
 As denominações seguem a [terminologia oficial do SICARD](../geral/TERMINOLOGIA.md).
@@ -381,7 +381,7 @@ legais brasileiros e estaduais aplicáveis:
 
 | Termo / sigla                                     | Definição                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **SICARD**                                  | Sistema Inteligente de Cadastro e Ranking de Demandas. |
+| **SICARD**                                  | Sistema de Apoio Técnico ao Planejamento Estratégico. |
 | **PLI-SP**                                  | Plano de Logística Integrada do Estado de São Paulo.                                                                                                                                                                                                                                                                                                   |
 | **Objeto de demanda** (ou **objeto**) | Item submetido à hierarquização. Suas categorias são**plano**, **programa** e **projeto**. Ao longo deste documento, "objeto de demanda" designa qualquer uma dessas categorias; a palavra "projeto" isolada só denota a categoria específica quando contrastada com plano e programa.                                           |
 | **Espinha dorsal**                          | Motor que consome produtos preparados pelos módulos de apoio e aplica as regras de triagem, hierarquização, ajuste e síntese. Não cria camadas nem indicadores.                                                                                                                                                                                     |
@@ -1122,7 +1122,7 @@ do índice, classe e estado da classe, além de estatísticas descritivas dos í
 só é preenchido quando há um único valor válido; na ausência de regra metodológica de
 agregação, o sistema não agrega valores de várias feições, e a síntese permanece sem
 resultado para o objeto até que o índice seja definido.
-### 8.3 Fase 3 — Priorização de demandas por atributos
+### 8.3 Fase 3 — Análise multicritério por atributos
 
 **Função.** **Opcional.** Incorpora informações que pertencem ao **próprio objeto de
 demanda, à carteira, à governança ou à viabilidade de execução**, sem duplicar critérios
@@ -1743,7 +1743,7 @@ ENTRADA: Objeto de demanda (geometria + atributos)
 │   processo: extração espacial (ponto, média zonal, corredor, ...)
 │   saída: score_fase2, ranking_fase2, decomposição por dimensão
 │
-├─ FASE 3 — Priorização de demandas por atributos
+├─ FASE 3 — Análise multicritério por atributos
 │   entrada: tabela de atributos do objeto de demanda
 │   processo: normalização e ponderação de atributos
 │   saída: score_fase3, ranking_fase3, contribuição por critério
@@ -1781,7 +1781,7 @@ o índice final e a posição são consultados por demanda e hierarquização, s
 substituir os resultados de outras rodadas. O painel restrito organiza a navegação
 por tipo de demanda, hierarquização e demanda desde a criação da rodada,
 preservando uma única geometria cadastral por demanda. A homologação explícita
-atualiza o status técnico das demandas ainda em hierarquização na mesma
+atualiza o status técnico das demandas ainda em análise multicritério na mesma
 transação, sem sobrescrever situações posteriores ou suspensas. A conclusão do
 cálculo não implica homologação nem publicação.
 
@@ -1840,7 +1840,7 @@ risco; mapa de pré-visualização; amostra de atributos; aprovador e data.
 ## 14. Considerações finais
 
 A metodologia descrita provê um arcabouço **transparente, reprodutível e auditável**
-para a hierarquização de demandas de infraestrutura, conciliando análise geoespacial e
+para a análise multicritério das demandas de infraestrutura, conciliando análise geoespacial e
 análise multicritério. A modularidade em fases permite adequar a profundidade da
 análise à disponibilidade de dados, e o versionamento garante a reprodutibilidade de
 rankings mesmo diante da atualização das fontes.

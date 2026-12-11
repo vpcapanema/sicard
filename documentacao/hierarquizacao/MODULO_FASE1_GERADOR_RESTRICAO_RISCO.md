@@ -203,7 +203,7 @@ a restrição e risco, com o resumo da elegibilidade apresentado sem alterar
 classificação ou cálculo original.
 
 O cabeçalho institucional em faixa azul contém a marca SICARD, o nome
-Sistema Inteligente de Cadastro e Ranking de Demandas e o slogan
+Sistema de Apoio Técnico ao Planejamento Estratégico e o slogan
 “Inteligência territorial para apoiar as decisões da Subsecretaria de Logística
 e Transporte (SLT)”. O título “Relatório de Elegibilidade Territorial à
 Implantação/Execução de Demandas de Logística e Transportes” aparece abaixo da faixa. A identificação

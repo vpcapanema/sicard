@@ -39,7 +39,7 @@ def pasta_analise(ferramenta: str, nome: str, referencia: str, *,
             raise ValueError('Informe a fase da hierarquização para salvar a análise.')
         pai = pasta_exportacao(f'{RAIZ}/hierarquizacoes/{nome_valido(hierarquizacao)}/{fase}')
     elif fase:
-        raise ValueError('Uma fase exige o código da hierarquização.')
+        raise ValueError('Uma fase exige o código da rodada de análise.')
     elif exportacao:
         pai = f'{RAIZ}/exportacoes'
     else:

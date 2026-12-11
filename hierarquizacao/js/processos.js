@@ -36,7 +36,7 @@
   let operando = false;
   const selecionadasHier = new Set();
   const HIER_FILTER_COLUMNS = [
-    ["status", "Situação"], ["codigo", "Código da hierarquização"], ["julgamento_id", "ID Julgamento"],
+    ["status", "Situação"], ["codigo", "Código da rodada de análise"], ["julgamento_id", "ID Julgamento"],
     ["nome", "Nome"], ["descricao", "Descrição"], ["tipo_demanda", "Tipo de demanda"], ["grupo_id", "Grupo comparável"],
     ["homologadoPorNome", "Responsável pela homologação"], ["criadoPorNome", "Responsável pelo cadastro"],
     ["criadoEm", "Data de cadastro"], ["atualizadoEm", "Última atualização"]
@@ -47,7 +47,7 @@
     objetos: { modal: "modal-objetos", titulo: "Demandas do grupo" },
     julgamento_projetos: { modal: "modal-julgamentos", titulo: "Julgamentos dos projetos" },
     pesos_projetos: { modal: "modal-pesos", titulo: "Pesos dos projetos" },
-    ranking: { modal: "modal-ranking", titulo: "Classificação resultante" },
+    ranking: { modal: "modal-ranking", titulo: "Resultados por demanda" },
     dados_hierarquizacao: { modal: "modal-completo", titulo: "Dados completos da hierarquização" },
     ...Object.fromEntries(Object.entries(RELATORIOS).map(([key, titulo]) => [key, {modal:"modal-relatorios", titulo}])),
   };
@@ -80,7 +80,7 @@
       $("hier-loading").classList.add("hidden");
       $("hier-error").textContent = e.message;
       $("hier-error").classList.remove("hidden");
-      Notify.error("Gestão das hierarquizações", e.message);
+      Notify.error("Rodadas de análise", e.message);
       return false;
     }
   }
@@ -562,7 +562,7 @@
     if (cadastroMatrixPicker.pending() || !cadastroMatrixPicker.selected()) return erro("Selecione uma matriz cadastrada ou conclua o cadastro do arquivo.");
     operando = true;
     atualizarBotoesLote();
-    const proc = ProcessFeedback.iniciarCadastro({title: "Cadastrar hierarquização", tasks: ["Gravar hierarquização"]});
+    const proc = ProcessFeedback.iniciarCadastro({title: "Criar rodada de análise", tasks: ["Gravar hierarquização"]});
     proc.tarefaAtual("Gravar hierarquização");
     let gravada = false;
     try {
@@ -593,7 +593,7 @@
       proc.concluirTarefa("Gravar hierarquização");
       $("hier-create-section").classList.add("hidden");
       const atualizada = await carregarLista();
-      proc.sucesso({title: "Hierarquização cadastrada", message: atualizada
+      proc.sucesso({title: "Rodada de análise", message: atualizada
         ? "O cadastro foi registrado e a lista foi atualizada. Na página, escolha solicitar a complementação agora ou depois, na Fase 3."
         : "O cadastro foi registrado, mas a lista não foi atualizada. Recarregue-a antes de continuar.",
         _status: atualizada ? undefined : "partial"});

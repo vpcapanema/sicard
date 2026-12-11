@@ -5,7 +5,7 @@
 {% set bloco_modulo = "mad" %}
 {% set requer_autenticacao = true %}
 
-{% block titulo %}Gestão das hierarquizações — SICARD{% endblock %}
+{% block titulo %}Rodadas de análise — SICARD{% endblock %}
 {% block classes_body %}ahp-module-page hier-processos-page feedback-proprio ami-page ami-espaco-page sicard-standard-page{% endblock %}
 {% block base_url %}<base href="/restrict/hierarquizacao/" />{% endblock %}
 
@@ -34,7 +34,7 @@
       {% include "componentes/navegacao_fases_hierarquizacao.html" %}
       <section class="card-gestao-das-hierarquizacoes secao-gestao-das-hierarquizacoes card standard-page-hero">
         <h1 class="ahp-page-title standard-page-hero__title">
-          <i class="fas fa-list-check" aria-hidden="true"></i><span>Gestão das hierarquizações</span>
+          <i class="fas fa-list-check" aria-hidden="true"></i><span>Rodadas de análise</span>
         </h1>
         <p class="standard-page-hero__eyebrow">Análise Multicritério Interativa</p>
         <p class="standard-page-hero__description">
@@ -43,11 +43,11 @@
       </section>
 
       <div class="standard-section-action-row">
-        <button type="button" class="btn btn-primary" id="hier-new"><i class="fas fa-plus" aria-hidden="true"></i> Nova hierarquização</button>
+        <button type="button" class="btn btn-primary" id="hier-new"><i class="fas fa-plus" aria-hidden="true"></i> Criar rodada de análise</button>
       </div>
       <section class="standard-table-section card-hier-loading secao-hier-loading card ahp-step-section">
         <div class="ahp-section-label">
-          <i class="fas fa-table" aria-hidden="true"></i><span>Hierarquizações realizadas</span>
+          <i class="fas fa-table" aria-hidden="true"></i><span>Rodadas de análise realizadas</span>
         </div>
         <div class="ahp-section-body">
           {% set filtro_prefixo = "hier-filter" %}{% set filtro_rotulo = "Filtrar hierarquizações" %}{% include "componentes/filtro_tabela.html" %}
@@ -62,7 +62,7 @@
                 <tr>
                   <th class="col-select" scope="col"><input type="checkbox" id="hier-select-all" aria-label="Selecionar todas as hierarquizações filtradas"></th>
                   <th>Situação</th>
-                  <th>Código da hierarquização</th>
+                  <th>Código da rodada de análise</th>
                   <th>ID Julgamento</th>
                   <th>Nome</th>
                   <th>Descrição</th>
@@ -70,7 +70,7 @@
                   <th>Demandas do grupo</th>
                   <th>Julgamentos dos projetos</th>
                   <th>Pesos dos projetos</th>
-                  <th>Classificação resultante</th>
+                  <th>Resultados por demanda</th>
                   <th>Relatório da Fase 1</th>
                   <th>Relatório da Fase 2</th>
                   <th>Relatório da Fase 3</th>
@@ -130,7 +130,7 @@
       <section class="card-informacoes-cadastrais secao-informacoes-cadastrais card ahp-step-section hidden" id="hier-create-section">
         <div class="ahp-section-label">
           <i class="fas fa-folder-plus"></i
-          ><span>Cadastrar hierarquização</span>
+          ><span>Criar rodada de análise</span>
         </div>
         <div class="ahp-section-body">
           <form id="nova-hierarquizacao">
@@ -202,7 +202,7 @@
             ></div>
             <div class="process-actions">
               <button class="btn btn--primary" type="submit">
-                <i class="fas fa-floppy-disk"></i> Cadastrar hierarquização
+                <i class="fas fa-floppy-disk"></i> Criar rodada de análise
               </button>
             </div>
           </form>

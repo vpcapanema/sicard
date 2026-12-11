@@ -184,12 +184,14 @@ def test_publico_expoe_somente_rodadas_publicadas_mantem_interno_e_cadastro(arma
     service.publicar_hierarquizacao("H1", publicado_por="gestor")
     [publico] = painel_service.listar_demandas_painel(public_only=True)
     [h] = publico.hierarquizacoes
-    assert h.codigo == "H1" and h.grupo_nome == "Grupo comparável" and h.posicao == 7
+    assert h.codigo == "H1" and h.grupo_nome == "Grupo comparável" and h.posicao is None
     assert h.indice_risco == 0 and h.indice_territorial == 0
-    assert h.indice_rede == 0.987654321 and h.indice_prioridade == 0.876543219 and h.indice_final == 0.123456789
+    assert h.indice_rede == 0.987654321 and h.indice_prioridade == 0.876543219 and h.indice_final is None
     assert "publicado_por" not in publico.model_dump_json() and "pessoal@example" not in publico.model_dump_json()
     [interno] = painel_service.listar_demandas_painel()
     assert len(interno.hierarquizacoes) == 2 and interno.representante.nome == "Privado"
+    assert interno.hierarquizacoes[0].posicao == 7
+    assert interno.hierarquizacoes[0].indice_final == 0.123456789
     assert not publicacao_vigente(privada)
     assert len(TestClient(app).get("/api/painel/demandas").json()[0]["hierarquizacoes"]) == 1
     privada["dados_hierarquizacao"]["cabecalho_grupo"]["publicacao"] = {
@@ -198,7 +200,7 @@ def test_publico_expoe_somente_rodadas_publicadas_mantem_interno_e_cadastro(arma
     privada["grupo_nome"] = "Outro grupo"
     [publico] = painel_service.listar_demandas_painel(public_only=True)
     assert [(h.codigo, h.grupo_nome, h.posicao) for h in publico.hierarquizacoes] == [
-        ("H1", "Grupo comparável", 7), ("H2", "Outro grupo", 7),
+        ("H1", "Grupo comparável", None), ("H2", "Outro grupo", None),
     ]
 
 

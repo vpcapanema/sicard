@@ -70,7 +70,7 @@
           { id: "fase2-homologar", nome: "Homologar", icon: "✅" },
         ],
       },
-      "Priorização de demandas por atributos": {
+      "Análise multicritério por atributos": {
         icon: "3️⃣",
         itens: [
           { id: "fase3-importar-tabela", nome: "Importar Tabela", icon: "📂" },

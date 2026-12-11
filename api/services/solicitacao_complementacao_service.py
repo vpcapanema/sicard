@@ -42,7 +42,7 @@ def solicitar(codigo, *, categorias, descricao, user, hierarquizacao_codigo=None
         if geometria_extraordinaria:
             if categorias != ['geometria'] or row['status'] not in STATUS_GEOMETRIA_EXTRAORDINARIA:
                 raise DemandaValidationError(
-                    'A alteração extraordinária exige uma demanda em hierarquização e uma solicitação somente de geometria.',
+                    'A alteração extraordinária exige uma demanda em análise multicritério e uma solicitação somente de geometria.',
                     field='status',
                 )
             return repo.criar(tipo, codigo, categorias, descricao.strip(), user, origem=ORIGEM_GEOMETRIA_EXTRAORDINARIA)
@@ -54,7 +54,7 @@ def solicitar(codigo, *, categorias, descricao, user, hierarquizacao_codigo=None
                        o.get('cabecalho_objeto',{}).get('tipo_demanda') == tipo for o in objetos):
                 raise DemandaValidationError('A demanda não pertence à hierarquização informada.', field='hierarquizacao_codigo')
             if row['status'] not in {STATUS_EM_HIERARQUIZACAO, STATUS_HIERARQUIZACAO_COMPLEMENTACAO}:
-                raise DemandaValidationError('A demanda deve estar em hierarquização para complementar atributos.', field='status')
+                raise DemandaValidationError('A demanda deve estar em análise multicritério para complementar atributos.', field='status')
         else:
             if row['status'] not in {'analise_em_avaliacao', 'analise_aguardando_complementacao'}:
                 raise DemandaValidationError('A demanda deve estar em avaliação para solicitar cadastro ou geometria.', field='status')

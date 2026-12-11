@@ -34,7 +34,7 @@ def _hero(e, titulo_documento=None):
     nome = ParagraphStyle('nomeSistema', parent=e['subtitulo'], fontSize=10.5, leading=14)
     slogan = ParagraphStyle('slogan', parent=e['subtitulo'], fontSize=8.5, leading=12)
     texto = [Paragraph('SICARD', titulo),
-             Paragraph('Sistema Inteligente de Cadastro e Ranking de Demandas', nome),
+             Paragraph('Sistema de Apoio Técnico ao Planejamento Estratégico', nome),
              Spacer(1, 5), Paragraph(escape(SLOGAN), slogan)]
     if titulo_documento:
         texto += [Spacer(1, 8), Paragraph(escape(titulo_documento), nome)]
@@ -316,7 +316,7 @@ def documento(modelo):
         historia.append(estilo._p(e, 'RELATÓRIO PARCIAL. Entradas não concluídas não recebem resultado.', 'h2'))
     for entrada in modelo['entradas']:
         historia += [Spacer(1, 5), _campos(e, [
-            ('Hierarquização / análise', entrada.get('hierarquizacao') or 'Análise avulsa'),
+            ('Rodada de análise', entrada.get('hierarquizacao') or 'Análise avulsa'),
             ('Conjunto de demandas', entrada['nome']), ('Execução', entrada['id']),
             ('Conclusão', estilo.hora(entrada.get('concluido_em'))),
             ('Demandas', entrada['feicoes'])])]
@@ -346,7 +346,7 @@ def documento(modelo):
             historia.append(estilo._p(e, 'Comparação dos índices por demanda', 'h2'))
             for inicio in range(0, len(linhas), 16):
                 historia.append(ComparacaoIndices(linhas[inicio:inicio + 16]))
-            historia.append(estilo._p(e, 'Escala fixa de 0 a 1. As barras usam a numeração da tabela, sem ordenar ou criar ranking. '
+            historia.append(estilo._p(e, 'Escala fixa de 0 a 1. As barras usam a numeração da tabela, na ordem apresentada na tabela. '
                                      'Ausências não recebem barra; zero válido aparece como ponto no início do eixo. '
                                      'Medidas fora da escala de índice, como coeficiente de variação, ficam somente na tabela.', 'nota'))
     historia += [estilo._p(e, '3 — Como ler os resultados', 'h1'),
@@ -389,12 +389,12 @@ def documento(modelo):
     historia += [estilo._p(e, 'Metodologia da extração', 'h2'), estilo._p(e, modelo['metodologia']),
                  estilo._p(e, '6 — Limites, rastreabilidade e próximos passos', 'h1'),
                  estilo._p(e, 'Os índices e situações se limitam às fontes efetivamente utilizadas. '
-                           'Não constituem benefício previsto, viabilidade comprovada, ranking ou homologação. '
+                           'Não constituem benefício previsto, viabilidade comprovada, aval para implementação ou homologação. '
                            'A emissão não altera o cadastro: o registro dos resultados da fase exige confirmação explícita. '
                            'O índice de risco ambiental e territorial da Fase 1 não constitui critério multicritério.'
                            if fase == 1 else
                            'Os índices se limitam aos critérios e fontes efetivamente utilizados. Não constituem benefício '
-                           'previsto, viabilidade comprovada, ranking ou homologação. A emissão não altera o cadastro; '
+                           'previsto, viabilidade comprovada, aval para implementação ou homologação. A emissão não altera o cadastro; '
                            'o registro dos resultados da fase exige confirmação explícita.'),
                  estilo._p(e, 'Os mapas das bases representam as fontes consultadas na emissão, recortadas a São Paulo, '
                            'e não somente os fragmentos internos às demandas. A revisão física é conferida quando '

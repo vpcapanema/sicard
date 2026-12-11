@@ -102,3 +102,36 @@
   border-color: var(--public-theme-border);
   border-left-color: var(--public-theme-mid);
 }
+
+.resultados-publicos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: .75rem 0;
+}
+.resultados-publicos-filtros label {
+  display: grid;
+  gap: .3rem;
+  flex: 1 1 15rem;
+}
+.resultados-publicos-filtros select {
+  width: 100%;
+}
+#resultados-publicos-lista details {
+  margin: .5rem 0;
+  padding: .65rem .85rem;
+  border: 1px solid var(--pli-line, #c5d6df);
+  border-radius: .5rem;
+}
+#resultados-publicos-lista summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#resultados-publicos-lista dl {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(5rem, 1fr);
+  gap: .25rem 1rem;
+}
+#resultados-publicos-lista dd {
+  margin: 0;
+}

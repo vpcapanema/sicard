@@ -152,6 +152,12 @@ ok "rota ativa em $PUBLIC_URL/"
 step "Build/atualização do container (nativo ARM64 na própria VM)"
 docker compose -f "$COMPOSE_FILE" build --pull
 docker compose -f "$COMPOSE_FILE" run --rm --no-deps app python3 -B scripts/validar_documentacao_favorabilidade.py </dev/null
+step "Aplicando a migração de encaminhamentos"
+docker compose -f "$COMPOSE_FILE" run --rm --no-deps app python3 -B -c 'from pathlib import Path
+from api.db.connection import get_connection
+with get_connection() as conn:
+    conn.execute(Path("database/205_encaminhamento_implementacao.sql").read_text(encoding="utf-8-sig"))
+' </dev/null
 docker compose -f "$COMPOSE_FILE" up -d --force-recreate
 ok "container sicard_app em execução"
 

@@ -196,7 +196,7 @@
     pop.querySelector(".painel-detail-kicker").textContent = `${tipoLabel(d.tipo)} · ${st.nome}`;
     pop.querySelector(".painel-detail-title").textContent = d.nome;
     pop.querySelector(".painel-detail-body").innerHTML = detailBodyHtml(d)
-      + SLTGroupedSidebar.resultadosHierarquizacaoHtml(d.hierarquizacoes);
+      + SLTGroupedSidebar.resultadosHierarquizacaoHtml(d.hierarquizacoes, { publico: true });
 
     pop.classList.remove("hidden");
     openItem = d;
@@ -458,8 +458,6 @@
     if (entry.layers.length) {
       const style = geomStyle(d.status, d.tipo);
       entry.labelLayers = SLTPainelLayerLabels.buildEntryLabels(entry, d, d.tipo, style.color, L);
-      entry.rankingLabelLayers = SLTPainelLayerLabels.buildRankingLabels(entry, d, L);
-      entry.rankingLabelLayers.forEach(layer => { entry.layers.push(layer); group.addLayer(layer); });
       layersByKey.set(key, entry);
     }
   }

@@ -281,7 +281,7 @@ def listar_hierarquizacoes_portfolio(
 ) -> list[HierarquizacaoResponseSchema]:
     """Lista exclusivamente ``hierarquizacao_demandas.hierarquizacao_portfolio``.
 
-    Esta rota é a fonte do seletor “Carregar de uma hierarquização cadastrada”
+    Esta rota é a fonte do seletor “Carregar de uma rodada de análise”
     na configuração AHP de portfólio.
     """
     try:

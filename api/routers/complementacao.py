@@ -257,7 +257,7 @@ def _contexto_geometria_extraordinaria(tipo, codigo, user, *, cadastro=None):
     if not cadastro:
         raise HTTPException(404, "Demanda não encontrada.")
     if cadastro.get("status") not in STATUS_GEOMETRIA_EXTRAORDINARIA:
-        raise HTTPException(409, "A demanda precisa estar em hierarquização para solicitar a alteração extraordinária.")
+        raise HTTPException(409, "A demanda precisa estar em análise multicritério para solicitar a alteração extraordinária.")
     for pedido in solicitacoes.listar(tipo=tipo, codigo=codigo, interno=True):
         if pedido.get("hierarquizacao_codigo"):
             continue
@@ -938,7 +938,7 @@ def concluir_atributos(codigo: str, demanda_codigo: str,
     return {
         "demanda_codigo": demanda_codigo, "status": destino,
         "mensagem": (
-            "Complementação concluída. A demanda retornou a Em hierarquização."
+            "Complementação concluída. A demanda retornou a Em análise multicritério."
             if destino == STATUS_EM_HIERARQUIZACAO else
             "Complementação concluída nesta hierarquização. Ainda há pendências em outra rodada."
         ),

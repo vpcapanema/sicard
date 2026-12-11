@@ -1,6 +1,6 @@
 # Fluxos operacionais do SICARD
 
-Referência para documentação, apresentações e vídeos do Sistema Inteligente de Cadastro e Ranking de Demandas. Levantamento feito em **10 de dezembro de 2026**, na [área restrita do SICARD](https://56.125.163.194/sicard/restrict/), e conferido com o código da revisão `14649bb7`.
+Referência para documentação, apresentações e vídeos do Sistema de Apoio Técnico ao Planejamento Estratégico. Levantamento feito em **10 de dezembro de 2026**, na [área restrita do SICARD](https://56.125.163.194/sicard/restrict/), e conferido com o código da revisão `14649bb7`.
 
 A navegação autenticada abrangeu os **16 atalhos do painel, com os perfis Analista e Gestor**. A consulta abriu o detalhe de um projeto, selecionou julgamentos e configurações de lembrete e carregou rodadas nas três fases do MAD. Na página de homologação a consulta respondeu, mas o quadro estava vazio. O percurso de homologação e publicação foi conferido no código. As transições de estados, permissões e ações de gravação descritas abaixo vêm da política, do código e dos controles da interface. A sessão de observação realizou apenas consultas a dados de negócio.
 
@@ -8,11 +8,11 @@ A navegação autenticada abrangeu os **16 atalhos do painel, com os perfis Anal
 
 1. **Registrar.** Um Operador cadastra uma demanda própria ou vinculada a ele. Um Analista também pode cadastrar uma demanda e preparar cadastros a partir de PDFs do SEI.
 2. **Analisar.** O Analista examina o cadastro e a geometria, emite parecer, solicita informações quando necessário e registra a decisão. O Operador vinculado atende os pedidos de complementação. A aprovação disponibiliza a demanda ao universo do MAD conforme a categoria e a situação.
-3. **Definir o que será comparado.** O Gestor seleciona demandas do mesmo tipo para um agrupamento. Na gestão da hierarquização, cria uma rodada a partir do grupo e da matriz de critérios e premissas. Esse cadastro fornece a referência para as fases e a síntese.
-4. **Produzir evidências e calcular.** O Gestor executa as análises territoriais e a avaliação por atributos previstas na rodada. Quando usa pesos de um julgamento AHP, organiza a participação dos especialistas e valida a consolidação das comparações. A síntese salva produz um ranking para aquele grupo e aquela rodada.
-5. **Homologar e divulgar.** O Gestor homologa o ranking conferido. Uma ação própria de publicação habilita sua divulgação no painel público. A execução administrativa dos planos, programas e projetos segue os fluxos das instituições responsáveis.
+3. **Definir o que será comparado.** O Gestor seleciona demandas do mesmo tipo para um agrupamento. Na gestão da rodada de análise, cria uma rodada a partir do grupo e da matriz de critérios e premissas. Esse cadastro fornece a referência para as fases e a síntese.
+4. **Produzir evidências e calcular.** O Gestor executa as análises territoriais e a avaliação por atributos previstas na rodada. Quando usa pesos de um julgamento AHP, organiza a participação dos especialistas e valida a consolidação das comparações. A síntese salva reúne os índices de cada demanda avaliada na rodada.
+5. **Homologar e divulgar.** O Gestor homologa os resultados conferidos. Uma ação própria de publicação habilita sua divulgação no painel público. A execução administrativa dos planos, programas e projetos segue os fluxos das instituições responsáveis.
 
-O ciclo administrativo da demanda tem três etapas, **Cadastro e análise**, **Hierarquização** e **Pós-ranking**. Dentro da etapa de hierarquização, há três fases de cálculo, **Elegibilidade territorial**, **Favorabilidade territorial e de rede** e **Priorização de demandas por atributos**. A configuração da rodada determina as fases aplicáveis e as dependências entre seus resultados. O exemplo de rodada com as três fases é um percurso de demonstração. [Terminologia](TERMINOLOGIA.md) · [Visão geral da metodologia](https://56.125.163.194/sicard/public/documentacao/processo-hierarquizacao/) · [Estados do ciclo de vida](https://56.125.163.194/sicard/restrict/revisao-status/).
+O sistema apresenta três módulos, **MOCAD — Cadastro e análise de demandas**, **MAD — Apoio à decisão** e **RESULTADOS — Resultados e encaminhamento**. Dentro da etapa de análise multicritério, há três fases de cálculo, **Elegibilidade territorial**, **Favorabilidade territorial** e **Análise multicritério por atributos**. A configuração da rodada determina as fases aplicáveis e as dependências entre seus resultados. O exemplo de rodada com as três fases é um percurso de demonstração. [Terminologia](TERMINOLOGIA.md) · [Visão geral da metodologia](https://56.125.163.194/sicard/public/documentacao/processo-hierarquizacao/) · [Estados do ciclo de vida](https://56.125.163.194/sicard/restrict/revisao-status/).
 
 ## Perfis e responsabilidades
 
@@ -20,7 +20,7 @@ O ciclo administrativo da demanda tem três etapas, **Cadastro e análise**, **H
 | --- | --- | --- |
 | **Operador** | Cadastra demandas no próprio escopo. Acessa as ações do Operador e cumpre solicitações associadas à sua conta ou pessoa no SIGMA. | Agente público ou representante da instituição interessada que apresenta a demanda. Em demanda privada, a pessoa física solicitante ou o representante da pessoa jurídica pode ocupar esse papel conforme o vínculo e o acesso concedido. |
 | **Analista** | Opera cadastro regular e em lote, análise técnica, parecer e complementações do MOCAD. Pode consultar o MAD. | Integrante da equipe que recebe, confere e instrui tecnicamente as demandas. |
-| **Gestor** | Opera o MAD, define a rodada, conduz a avaliação e formaliza os resultados. Consulta o MOCAD e pode executar a reversão de status na tabela quando a regra e a justificativa a permitem. | Responsável pela condução da hierarquização ou pela formalização dos resultados com a permissão correspondente. |
+| **Gestor** | Opera o MAD, define a rodada, conduz a avaliação e formaliza os resultados. Consulta o MOCAD e pode executar a reversão de status na tabela quando a regra e a justificativa a permitem. | Responsável pela condução da rodada de análise ou pela formalização dos resultados com a permissão correspondente. |
 | **Visualizador** | Consulta as páginas restritas com o acesso previsto no perfil. | Pessoa encarregada de acompanhar o processo e consultar os registros. |
 | **Administrador** | Configura e mantém a plataforma e exerce as permissões técnicas atribuídas à conta. As decisões de negócio exigem as permissões próprias do MOCAD ou do MAD. | Equipe responsável pela administração técnica do sistema. |
 | **Especialista convidado ou inscrito** | Responde às comparações pareadas no formulário associado ao julgamento. A Central registra o progresso e a conclusão. | Especialista no tema ou representante técnico que possa avaliar os critérios. É um papel de participação no julgamento. |
@@ -55,9 +55,9 @@ O SIGMA autentica a pessoa. O SICARD aplica as permissões e os escopos conforme
 
 ### 5. Central de pendências
 
-**Entrada.** A Central distingue **Pendências Cadastrais e de Geometria** de **Pendências da Fase 3 da Hierarquização — Atributos de Demanda**. Uma linha pode indicar uma pendência detectada ou uma solicitação já registrada. Confira o contexto e a categoria antes de encaminhar.
+**Entrada.** A Central distingue **Pendências Cadastrais e de Geometria** de **Pendências da Fase 3 — Atributos da demanda**. Uma linha pode indicar uma pendência detectada ou uma solicitação já registrada. Confira o contexto e a categoria antes de encaminhar.
 
-**Operação e saída.** O Analista trata as solicitações cadastrais e de geometria do MOCAD. O Gestor trata atributos vinculados à hierarquização e, nas situações permitidas, a alteração extraordinária de geometria durante a hierarquização. Na solicitação regular, revise o parecer e o destinatário, prepare e envie a notificação quando habilitada e acompanhe separadamente a aceitação do e-mail, a entrega, a leitura e o cumprimento. O Operador vinculado utiliza a página de Complementação para atender o pedido. O responsável volta à análise ou à rodada para conferir o que chegou. A conclusão de uma solicitação pode deixar outras pendências da rodada abertas. [Central de pendências](https://56.125.163.194/sicard/restrict/central-pendencias/) · [Complementação do Operador](https://56.125.163.194/sicard/restrict/complementacao/) · [Regras de complementação](../../api/routers/complementacao.py).
+**Operação e saída.** O Analista trata as solicitações cadastrais e de geometria do MOCAD. O Gestor trata atributos vinculados à rodada e, nas situações permitidas, a alteração extraordinária de geometria durante a análise multicritério. Na solicitação regular, revise o parecer e o destinatário, prepare e envie a notificação quando habilitada e acompanhe separadamente a aceitação do e-mail, a entrega, a leitura e o cumprimento. O Operador vinculado utiliza a página de Complementação para atender o pedido. O responsável volta à análise ou à rodada para conferir o que chegou. A conclusão de uma solicitação pode deixar outras pendências da rodada abertas. [Central de pendências](https://56.125.163.194/sicard/restrict/central-pendencias/) · [Complementação do Operador](https://56.125.163.194/sicard/restrict/complementacao/) · [Regras de complementação](../../api/routers/complementacao.py).
 
 ### 6. Análise de demanda
 
@@ -65,7 +65,7 @@ O SIGMA autentica a pessoa. O SICARD aplica as permissões e os escopos conforme
 
 **Operação e saída.** Confirme a adequação da geometria e registre a avaliação do conjunto. Conforme o estado, o Analista pode tramitar, suspender ou solicitar complementação. No fluxo de decisão, aprova, aprova com ressalvas ou reprova. Ressalvas e reprovação exigem texto na complementação do parecer. O PDF documenta o parecer e a decisão atualiza a situação. Uma demanda aprovada passa a integrar o universo de seleção do MAD quando atende às condições do agrupamento. [Análise de demanda](https://56.125.163.194/sicard/restrict/demanda/) · [Controles e decisões do detalhe](../../admin/demanda.js).
 
-## MAD — Apoio à decisão e hierarquização
+## MAD — Apoio à decisão
 
 ### 7. Gestão de julgamentos AHP
 
@@ -77,7 +77,7 @@ O SIGMA autentica a pessoa. O SICARD aplica as permissões e os escopos conforme
 
 **Entrada.** Selecione um julgamento para acompanhar convidados ou inscritos, respostas em preenchimento, respostas finalizadas, consistência e prazo. Abra as respostas colaborativas para examinar as comparações recebidas.
 
-**Operação e saída.** O Gestor define as respostas a considerar, examina a consistência individual e coletiva, calcula e confere a consolidação. A matriz consolidada e os pesos resultantes ficam disponíveis para a finalidade do julgamento após as ações aplicáveis de salvamento e homologação da análise. A razão de consistência (RC) é um indicador da coerência das comparações. A Mesa de consolidação permite examinar a participação de cada resposta, pares destoantes e o efeito das regras. A homologação de pesos pertence ao julgamento. A homologação do ranking de demandas pertence ao grupo Resultados. [Central de respostas](https://56.125.163.194/sicard/restrict/analise-multicriterio/central-respostas) · [Layout v2](https://56.125.163.194/sicard/restrict/analise-multicriterio/central-respostas-v2) · [Mesa de consolidação](https://56.125.163.194/sicard/restrict/analise-multicriterio/mesa-consolidacao).
+**Operação e saída.** O Gestor define as respostas a considerar, examina a consistência individual e coletiva, calcula e confere a consolidação. A matriz consolidada e os pesos resultantes ficam disponíveis para a finalidade do julgamento após as ações aplicáveis de salvamento e homologação da análise. A razão de consistência (RC) é um indicador da coerência das comparações. A Mesa de consolidação permite examinar a participação de cada resposta, pares destoantes e o efeito das regras. A homologação de pesos pertence ao julgamento. A homologação do resultados da análise multicritério pertence ao grupo Resultados. [Central de respostas](https://56.125.163.194/sicard/restrict/analise-multicriterio/central-respostas) · [Layout v2](https://56.125.163.194/sicard/restrict/analise-multicriterio/central-respostas-v2) · [Mesa de consolidação](https://56.125.163.194/sicard/restrict/analise-multicriterio/mesa-consolidacao).
 
 ### 9. Central de lembretes
 
@@ -91,11 +91,11 @@ O SIGMA autentica a pessoa. O SICARD aplica as permissões e os escopos conforme
 
 **Operação e saída.** Confira a composição, exclua da seleção o que está fora do recorte pretendido e salve o agrupamento reutilizável. A composição documenta quais demandas serão comparadas. Quando o grupo muda, uma rodada associada pode exigir sincronização da composição e recálculo antes de homologar. [Agrupamento de demandas](https://56.125.163.194/sicard/restrict/agrupamento-demandas/) · [Regras de composição](../../api/services/agrupamento_demanda_service.py).
 
-### 11. Cadastrar Hierarquização — Gestão das hierarquizações
+### 11. Criar rodada de análise — Rodadas de análise
 
-**Entrada.** Em **Nova hierarquização**, o Gestor informa o nome e, se necessário, a descrição. Escolhe o agrupamento e associa ou cadastra a matriz de critérios e premissas. Confere as demandas que compõem a rodada. O formulário atual envia ao sistema esses dados de cadastro, com a configuração padrão de fases da aplicação.
+**Entrada.** Em **Criar rodada de análise**, o Gestor informa o nome e, se necessário, a descrição. Escolhe o agrupamento e associa ou cadastra a matriz de critérios e premissas. Confere as demandas que compõem a rodada. O formulário atual envia ao sistema esses dados de cadastro, com a configuração padrão de fases da aplicação.
 
-**Operação e saída.** Salve a rodada e anote seu código para selecioná-la nas fases. O cadastro oferece encaminhar a complementação de atributos naquele momento ou fazê-lo depois, na Fase 3. A tabela permite abrir a matriz, conferir as demandas, os pesos, a classificação e acessar os relatórios disponíveis. A mesma composição pode servir a rodadas distintas, cada uma com seu contexto e conjunto de resultados. [Gestão das hierarquizações](https://56.125.163.194/sicard/restrict/hierarquizacao/processos/) · [Cadastro e consulta da rodada](../../hierarquizacao/js/processos.js).
+**Operação e saída.** Salve a rodada e anote seu código para selecioná-la nas fases. O cadastro oferece encaminhar a complementação de atributos naquele momento ou fazê-lo depois, na Fase 3. A tabela permite abrir a matriz, conferir as demandas, os pesos, a classificação e acessar os relatórios disponíveis. A mesma composição pode servir a rodadas distintas, cada uma com seu contexto e conjunto de resultados. [Rodadas de análise](https://56.125.163.194/sicard/restrict/hierarquizacao/processos/) · [Cadastro e consulta da rodada](../../hierarquizacao/js/processos.js).
 
 ### 12. Fase 1 — Elegibilidade territorial
 
@@ -109,25 +109,25 @@ O SIGMA autentica a pessoa. O SICARD aplica as permissões e os escopos conforme
 
 **Operação e saída.** Execute o cruzamento e confira separadamente os índices e as classes de cada dimensão, com as interseções e a cobertura válida. Para superfícies vetoriais, selecione e salve a medida de agregação por demanda. No raster, o processamento usa a média ponderada pela área válida de célula dentro da demanda. Zero válido e ausência de índice têm tratamentos distintos. **Registrar resultados da fase** grava os índices na rodada. A exportação fornece evidências e resultados por feição ou recorte. A escolha e o registro conservam a distinção entre favorabilidade de grade e de rede. [Favorabilidade territorial](https://56.125.163.194/sicard/restrict/hierarquizacao/fase-2/) · [Regras e controles da tela](../../templates/paginas/hierarquizacao/fase2-favorabilidade-v2.html).
 
-### 14. Fase 3 — Priorização de demandas por atributos
+### 14. Fase 3 — Análise multicritério por atributos
 
-**Entrada.** Selecione a hierarquização cadastrada. Confira a tabela de atributos cadastrais e dinâmicos, os critérios e pesos, os resultados territoriais aplicáveis e as pendências por objeto. Quando necessário, o Gestor solicita ao Operador os atributos faltantes da rodada e confere o retorno pela Central de pendências.
+**Entrada.** Selecione a rodada de análise. Confira a tabela de atributos cadastrais e dinâmicos, os critérios e pesos, os resultados territoriais aplicáveis e as pendências por objeto. Quando necessário, o Gestor solicita ao Operador os atributos faltantes da rodada e confere o retorno pela Central de pendências.
 
-**Operação e saída.** Revise o tratamento dos riscos, a polaridade e os pesos dos critérios, a completude mínima e a regra de valores ausentes. O cálculo normaliza os atributos e produz o índice de prioridade. **Calcular índice de prioridade** apresenta o cálculo para conferência e **Salvar resultado** registra a fase. No bloco de síntese, escolha média simples ou ponderada para as dimensões aplicáveis, calcule o índice geral, confira a ordenação e salve a síntese. A síntese registrada leva o ranking à página de homologação. A rodada admite recálculo até a homologação. [Priorização de demandas por atributos](https://56.125.163.194/sicard/restrict/hierarquizacao/fase-3/) · [Cálculo da fase e síntese](../../templates/paginas/hierarquizacao/fase3-ajuste-fino.html).
+**Operação e saída.** Revise o tratamento dos riscos, a polaridade e os pesos dos critérios, a completude mínima e a regra de valores ausentes. O cálculo normaliza os atributos e produz o índice de avaliação multiatributo. **Calcular índice de avaliação multiatributo** apresenta o cálculo para conferência e **Salvar resultado** registra a fase. No bloco de síntese, escolha média simples ou ponderada para as dimensões aplicáveis, calcule o Índice consolidado da análise multicritério, confira os resultados por demanda e salve a síntese para a homologação. A rodada admite recálculo até a homologação. [Análise multicritério por atributos](https://56.125.163.194/sicard/restrict/hierarquizacao/fase-3/) · [Cálculo da fase e síntese](../../templates/paginas/hierarquizacao/fase3-ajuste-fino.html).
 
 ## Resultados — Transparência e acompanhamento
 
-### 15. Homologação, Ranking e Publicação
+### 15. Homologação e publicação dos resultados
 
-**Entrada.** A tela lista rodadas com ranking calculado ou homologado. Selecione a rodada e confira a classificação, os componentes do índice, os detalhes da composição e o mapa. A posição está associada à composição daquela rodada.
+**Entrada.** A tela lista rodadas com resultados calculados ou homologado. Selecione a rodada e confira a classificação, os componentes do índice, os detalhes da composição e o mapa. A posição está associada à composição daquela rodada.
 
-**Operação e saída.** O Gestor usa **Homologar** para concluir as demandas da rodada e bloquear recálculos. O serviço exige ranking salvo e atual, composição coerente e ausência de pendência que invalide a síntese. **Publicar** divulga índices e posições da rodada homologada no painel público. **Despublicar** retira a divulgação e preserva a homologação. **Reverter homologação** reabre o cálculo, retorna as demandas à hierarquização e revoga a publicação. A reversão exige permissão para operar o MAD e uma pessoa diferente de quem homologou, conforme a regra do servidor. [Tela de homologação e publicação](https://56.125.163.194/sicard/restrict/hierarquizacao/homologacao-ranking-publicacao/) · [Regras do serviço](../../api/services/hierarquizacao_service.py).
+**Operação e saída.** O Gestor usa **Homologar resultados da análise** para concluir as demandas da rodada e bloquear recálculos. O serviço exige síntese salva e atual, composição coerente e ausência de pendência que invalide a síntese. **Publicar resultados da análise** divulga os índices por dimensão da rodada homologada. **Despublicar** retira a divulgação e preserva a homologação. **Reverter homologação** reabre o cálculo, retorna as demandas à análise multicritério e revoga a publicação. A reversão exige permissão para operar o MAD e uma pessoa diferente de quem homologou, conforme a regra do servidor. [Tela de homologação e publicação](https://56.125.163.194/sicard/restrict/hierarquizacao/homologacao-ranking-publicacao/) · [Regras do serviço](../../api/services/hierarquizacao_service.py).
 
 ### 16. Transparência e acompanhamento
 
 **Entrada.** A página pública orienta a consulta por localização, filtros e situação da demanda e leva ao Painel público. O cidadão consulta os registros disponibilizados e a legenda de situações.
 
-**Operação e saída.** Quando há resultado publicado, consulte posição e índices pelo grupo e pela rodada. O painel tem regras próprias para exibição das demandas e para divulgação dos rankings. A situação pública da demanda e a posição da rodada respondem a perguntas distintas. Para acompanhar o pós-ranking, confira o estado administrativo aplicável, como em execução, finalizada, suspensa ou cancelada. A ordenação subsidia decisões de implementação e a tramitação executiva segue sob responsabilidade institucional. [Transparência e acompanhamento](https://56.125.163.194/sicard/public/transparencia/) · [Painel público](https://56.125.163.194/sicard/public/painel/) · [Revisão dos estados](https://56.125.163.194/sicard/restrict/revisao-status/).
+**Operação e saída.** Consulte os resultados públicos por nome da demanda, filtre por tema ou território e abra os índices por dimensão. Para encaminhar uma demanda, o Gestor deve selecionar uma rodada homologada com resultados vigentes, escolher a demanda e o responsável e informar a referência do aval individual. O registro aparece na caixa do responsável com a data de envio e a situação **Encaminhada para implementação**. [Transparência e acompanhamento](https://56.125.163.194/sicard/public/transparencia/) · [Painel público](https://56.125.163.194/sicard/public/painel/) · [Revisão dos estados](https://56.125.163.194/sicard/restrict/revisao-status/).
 
 ## Evidências para apresentações e vídeos
 
@@ -137,7 +137,13 @@ O SIGMA autentica a pessoa. O SICARD aplica as permissões e os escopos conforme
 | **Análise → complementação → decisão** | O evento que gera a pendência, o pedido do Analista, a resposta na área do Operador vinculado, a conferência do parecer e a decisão registrada. SEI é um caminho alternativo de entrada que merece demonstração própria. |
 | **Aprovação → grupo → rodada** | A passagem do registro aprovado ao universo do MAD, o recorte feito pelo Gestor, a matriz associada e o código da rodada usado nas fases. |
 | **Julgamento → pesos** | A criação do julgamento pelo Gestor, a comparação pelo especialista, o acompanhamento de respostas, a leitura da consistência e o aproveitamento dos pesos na finalidade correspondente. |
-| **Fases → síntese → ranking** | O que cada fase recebe, sua saída visível, a diferença entre prévia, execução e registro e o uso dos índices registrados na síntese. Mostre ao menos uma situação que requer conferência humana. |
-| **Ranking → homologação → publicação** | Use uma rodada demonstrativa com ranking salvo. Mostre os estados antes e depois da homologação e da publicação e consulte o resultado no painel público. |
+| **Fases e síntese por demanda** | O que cada fase recebe, sua saída visível, a diferença entre prévia, execução e registro e o uso dos índices registrados na síntese. Mostre ao menos uma situação que requer conferência humana. |
+| **Síntese, homologação e publicação** | Use uma rodada demonstrativa com a síntese salva. Mostre os estados antes e depois da homologação e da publicação e consulte o resultado no painel público. |
 
 Para continuidade visual, use o mesmo código de demanda e a mesma rodada de demonstração ao atravessar módulos. Identifique em tela o perfil que pode executar a etapa, a decisão que a pessoa toma e qual evidência segue adiante. Capture o retorno de cada operação em ambiente demonstrativo, com dados adequados à divulgação.
+
+## Resultados e encaminhamento para implementação
+
+A tela **Homologação e publicação dos resultados** permite conferir os índices por demanda e formalizar a rodada. O público consulta os indicadores por dimensão em **Resultados da análise multicritério**, com listagem alfabética e filtros por tema e território.
+
+Na tela **Encaminhamentos para implementação**, o Gestor escolhe a rodada homologada, a demanda com índice consolidado, o responsável cadastrado no SICARD e a referência do aval. A confirmação registra o encaminhamento na caixa do responsável, com o remetente e a data. O registro fica com a situação **Encaminhada para implementação**.

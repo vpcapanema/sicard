@@ -2,8 +2,8 @@
 {% set subtitulo = "Documentação do sistema" %}
 {% set navegacao = "publica" %}
 {% set requer_autenticacao = false %}
-{% block titulo %}Fundamentos da Hierarquização e Ranking — SICARD{% endblock %}
-{% block descricao %}Fundamentos conceituais da hierarquização no SICARD: elegibilidade territorial, favorabilidade, prioridade, índices, ranking, homologação e publicação.{% endblock %}
+{% block titulo %}Fundamentos da análise multicritério — SICARD{% endblock %}
+{% block descricao %}Fundamentos conceituais da rodada de análise no SICARD: elegibilidade territorial, favorabilidade, prioridade, índices, ranking, homologação e publicação.{% endblock %}
 {% block classes_body %}pagina-glossario hierarquizacao-conceitual-page{% endblock %}
 {% block estilos_pagina %}
 <link rel="stylesheet" href="/assets/css/glossario.css?v=20261116-responsivo">
@@ -34,11 +34,11 @@
   ],
   [
     "fase-3",
-    "6. Fase 3 — Priorização por Atributos"
+    "6. Fase 3 — Análise multicritério por atributos"
   ],
   [
     "homologacao",
-    "7. Homologação, Ranking e Publicação"
+    "7. Homologação e publicação dos resultados"
   ],
   [
     "interpretacao",
@@ -95,15 +95,15 @@
     ["fase-3-topico-3", "6.3. Interpretação", "fase-3-topico-3"],
     ["fase-3-topico-4", "6.4. Método de cálculo", "fase-3-topico-4"],
     ["fase-3-topico-5", "6.5. Formulação matemática", "fase-3-topico-5"],
-    ["fase-3-topico-6", "6.6. Integração com o ranking", "fase-3-topico-6"]
+    ["fase-3-topico-6", "6.6. Integração com a síntese dos índices", "fase-3-topico-6"]
   ],
   "homologacao": [
     ["homologacao-topico-1", "7.1. Índice de referência", "homologacao-topico-1"],
     ["homologacao-topico-2", "7.2. Significado e alcance", "homologacao-topico-2"],
     ["homologacao-topico-3", "7.3. Interpretação dos resultados", "homologacao-topico-3"],
-    ["homologacao-definicao-1", "7.3.1. Ranking calculado", "homologacao-topico-3"],
-    ["homologacao-definicao-2", "7.3.2. Ranking homologado", "homologacao-topico-3"],
-    ["homologacao-definicao-3", "7.3.3. Ranking publicado", "homologacao-topico-3"],
+    ["homologacao-definicao-1", "7.3.1. Resultados calculados", "homologacao-topico-3"],
+    ["homologacao-definicao-2", "7.3.2. Resultados homologados", "homologacao-topico-3"],
+    ["homologacao-definicao-3", "7.3.3. Resultados publicados", "homologacao-topico-3"],
     ["homologacao-topico-4", "7.4. Formalização e divulgação", "homologacao-topico-4"],
     ["homologacao-topico-5", "7.5. Regra de ordenamento", "homologacao-topico-5"],
     ["homologacao-topico-6", "7.6. Relação com os índices da avaliação", "homologacao-topico-6"]
@@ -124,12 +124,12 @@
 <main class="conteudo-principal glossario" id="processo-hierarquizacao">
   <a class="glossario-voltar" href="/public/documentacao/">← Documentação do sistema</a>
   <header class="cabecalho-glossario standard-page-hero">
-    <h1 class="standard-page-hero__title"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Fundamentos da Hierarquização e Ranking</span></h1>
+    <h1 class="standard-page-hero__title"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Fundamentos da análise multicritério</span></h1>
     <p class="standard-page-hero__eyebrow">Documentação conceitual · Apoio à decisão</p>
-    <p class="standard-page-hero__description">Da elegibilidade à prioridade de implementação: o significado das três fases, dos índices e das escolhas que fundamentam o ranking dos objetos de demanda.</p>
+    <p>A análise multicritério reúne a elegibilidade, a favorabilidade e a avaliação multiatributo. Os resultados de cada fase podem ser consultados por demanda.</p>
   </header>
   <div class="glossario-layout">
-    <aside class="barra-lateral-glossario" aria-label="Consulta aos fundamentos da hierarquização">
+    <aside class="barra-lateral-glossario" aria-label="Consulta aos fundamentos da rodada de análise">
       <form class="glossario-busca" role="search" id="glossario-busca" data-unidade="tópicos" hidden>
         <label for="glossario-termo">Buscar nesta página</label>
         <input type="search" id="glossario-termo" placeholder="Ex.: elegibilidade, risco, índice…" autocomplete="off" aria-controls="hierarquizacao-conteudo">
@@ -158,10 +158,10 @@
       <section class="secao-introducao glossario-grupo hier-secao" id="introducao" aria-labelledby="introducao-titulo">
         <h2 id="introducao-titulo">1. Introdução e contextualização</h2>
 <div class="glossario-entrada hier-texto" id="introducao-topico-0" tabindex="-1">
-<p>A hierarquização de demandas no Sistema Inteligente de Cadastro e Ranking de Demandas (SICARD) é o processo de avaliar e ordenar planos, programas e projetos para apoiar a escolha de quais implementar e em que sequência. Essa escolha envolve a destinação de recursos e esforços públicos a propostas que buscam atender às necessidades da população. Para contribuir com essa decisão, a ordenação precisa mostrar quais características foram avaliadas, como foram comparadas e por que influenciaram a prioridade de cada proposta.</p>
-        <p>Planos, programas e projetos diferem quanto à abrangência, ao estágio de maturidade, às condições de implementação e à relação com o território. Essas diferenças exigem critérios de comparação definidos em função do objetivo da avaliação. Uma proposta pode encontrar condições territoriais favoráveis e apresentar, ao mesmo tempo, um impedimento à sua realização. Distinguir essas situações permite reconhecer tanto as possibilidades de implementação quanto os fatores que precisam ser examinados antes de estabelecer uma prioridade.</p>
-        <p>O SICARD organiza essa avaliação em três fases: a Elegibilidade Territorial identifica restrições e avalia a exposição aos riscos; a Favorabilidade Territorial examina as condições do território e da rede; e a Priorização por Atributos considera as características dos objetos de demanda e integra os resultados da avaliação. Cada fase responde a uma pergunta específica e contribui para explicar a posição atribuída à proposta no conjunto comparado.</p>
-        <p>Os índices sintetizam essas avaliações, e o ranking apresenta a ordenação relativa das demandas. A interpretação de ambos depende dos critérios, das fontes de informação e das regras de cálculo adotadas. Esta página desenvolve esses fundamentos, explica a contribuição de cada fase e apresenta as condições necessárias para compreender o alcance dos resultados. O propósito é permitir que a sequência sugerida para implementação seja examinada à luz das razões que a sustentam e de sua contribuição esperada para a melhoria das condições de vida da população.</p>
+<p>O SICARD avalia planos, programas e projetos segundo critérios territoriais, de rede e de atributos. Os índices subsidiam a tomada de decisão no planejamento estratégico.</p>
+        <p>Planos, programas e projetos diferem quanto à abrangência, ao estágio de maturidade, às condições de implementação e à relação com o território. Essas diferenças exigem critérios de comparação definidos em função do objetivo da avaliação. Uma proposta pode encontrar condições territoriais favoráveis e apresentar, ao mesmo tempo, um impedimento à sua realização. Distinguir essas situações permite reconhecer tanto as possibilidades de implementação quanto os fatores que precisam ser examinados antes de estabelecer umo índice de avaliação multiatributo.</p>
+        <p>O SICARD organiza essa avaliação em três fases: a Elegibilidade Territorial identifica restrições e avalia a exposição aos riscos; a Favorabilidade Territorial examina as condições do território e da rede; e a Análise multicritério por atributos considera as características dos objetos de demanda e integra os resultados da avaliação. Cada fase responde a uma pergunta específica e contribui para explicar a posição atribuída à proposta no conjunto comparado.</p>
+        <p>Os índices sintetizam as avaliações. A leitura de cada resultado depende dos critérios, das fontes de informação e das regras de cálculo da rodada.</p>
 </div>
       </section>
 
@@ -169,19 +169,19 @@
         <h2 id="apresentacao-titulo">2. Finalidade e objeto de estudo</h2>
 <div class="glossario-entrada hier-texto" id="apresentacao-topico-0" tabindex="-1">
 <p>O SICARD é um <strong>sistema de apoio à decisão</strong> que hierarquiza objetos de demanda — planos, programas e projetos — por meio de índices, subsidiando a escolha de quais implementar e em que ordem. Sua finalidade é orientar a alocação de recursos e esforços públicos para contribuir com a melhoria das condições de vida da população.</p>
-        <p>Seu <strong>objeto de estudo</strong> são as demandas, suas características e suas relações com o território, a sociedade e a economia. O <strong>fenômeno de estudo</strong> compreende a elegibilidade, a favorabilidade e a prioridade desses objetos quanto à sua implementação. A natureza das propostas e os objetivos da avaliação delimitam os critérios pertinentes; o processo pode ser aplicado a demandas de diferentes origens e setores.</p>
-        <p>Cada componente desse fenômeno é trabalhado individualmente em uma fase específica. A <strong>Fase 1 — Elegibilidade Territorial</strong> identifica restrições eliminatórias e avalia os riscos classificatórios. A <strong>Fase 2 — Favorabilidade Territorial</strong> caracteriza o contexto territorial, social, econômico e da rede associado à implementação. A <strong>Fase 3 — Priorização por Atributos</strong> avalia indicadores e atributos dos objetos de demanda, incorpora a elegibilidade e integra os resultados de favorabilidade na síntese final.</p>
-        <p>Essas avaliações integram o <strong>processo de hierarquização</strong>, entendido como o fluxo de tarefas de filtragem, avaliação e ordenação dos objetos de demanda. Os índices expressam os resultados em escala adimensional de zero a um, com valores maiores indicando maior expressão da característica avaliada. A síntese realizada na Fase 3 produz o <strong>Índice Geral de Priorização</strong>, que fundamenta o <strong>ranking de demandas</strong>: o ordenamento sistematizado que apresenta a sequência sugerida para implementação.</p>
+        <p>Seu <strong>objeto de estudo</strong> são as demandas, suas características e suas relações com o território, a sociedade e a economia. O <strong>fenômeno de estudo</strong> compreende a elegibilidade, a favorabilidade e o índice de avaliação multiatributo desses objetos quanto à sua implementação. A natureza das propostas e os objetivos da avaliação delimitam os critérios pertinentes; o processo pode ser aplicado a demandas de diferentes origens e setores.</p>
+        <p>Cada componente desse fenômeno é trabalhado individualmente em uma fase específica. A <strong>Fase 1 — Elegibilidade Territorial</strong> identifica restrições eliminatórias e avalia os riscos classificatórios. A <strong>Fase 2 — Favorabilidade Territorial</strong> caracteriza o contexto territorial, social, econômico e da rede associado à implementação. A <strong>Fase 3 — Análise multicritério por atributos</strong> avalia indicadores e atributos dos objetos de demanda, incorpora a elegibilidade e integra os resultados de favorabilidade na síntese final.</p>
+        <p>A análise multicritério reúne as avaliações das três fases. Cada índice expressa o resultado da sua dimensão, em escala de zero a um. A síntese combina os índices por demanda.</p>
         <figure class="hier-exemplo" aria-labelledby="fluxo-legenda">
           <ol class="hier-fluxo">
             <li><strong>Elegibilidade territorial</strong><span>Identifica impedimentos e gradua a exposição espacial aos riscos.</span></li>
             <li><strong>Favorabilidade territorial</strong><span>Relaciona as demandas às condições municipais e da rede.</span></li>
-            <li><strong>Prioridade e síntese</strong><span>Avalia atributos, integra os resultados e define o ranking.</span></li>
+            <li><strong>Análise multiatributo e síntese</strong><span>Avalia os atributos e apresenta os índices por demanda.</span></li>
             <li><strong>Homologação e publicação</strong><span>Formaliza a versão dos resultados e permite sua divulgação.</span></li>
           </ol>
           <figcaption id="fluxo-legenda">O percurso conceitual de uma avaliação completa. As três fases têm finalidades próprias; a homologação e a publicação formalizam e divulgam seus resultados.</figcaption>
         </figure>
-        <p>A interpretação desse ordenamento depende das escolhas que fundamentam a avaliação. A definição dos critérios, das medidas e dos pesos estabelece a relação entre as características observadas e a prioridade atribuída aos objetos de demanda.</p>
+        <p>A interpretação desse ordenamento depende das escolhas que fundamentam a avaliação. A definição dos critérios, das medidas e dos pesos estabelece a relação entre as características observadas e o índice de avaliação multiatributo atribuída aos objetos de demanda.</p>
 </div>
       </section>
 
@@ -197,7 +197,7 @@
           <div><dt id="fundamentos-definicao-5" tabindex="-1">3.5. Peso</dt><dd>Expressa a importância relativa de um critério ou resultado na composição. Um peso elevado amplia sua influência, sem alterar o desempenho originalmente observado.</dd></div>
           <div><dt id="fundamentos-definicao-6" tabindex="-1">3.6. Agregação</dt><dd>Reúne vários valores em uma medida de síntese. A escolha entre média, moda, dispersão ou outra medida altera a pergunta respondida pelo resultado.</dd></div>
         </dl>
-        <p>O procedimento de agregação determina o aspecto sintetizado pelo resultado. A média representa o nível médio dos valores; o máximo destaca a condição mais elevada; e o desvio-padrão descreve a heterogeneidade do conjunto. A identificação da medida, dos pesos e das fontes é, portanto, parte da interpretação dos índices e do ranking.</p>
+        <p>O procedimento de agregação determina o aspecto sintetizado pelo resultado. A média representa o nível médio dos valores; o máximo destaca a condição mais elevada; e o desvio-padrão descreve a heterogeneidade do conjunto. A identificação da medida, dos pesos e das fontes é, portanto, parte da interpretação dos índices e dos resultados.</p>
         <p>Esse processo tem início com a <strong>avaliação da elegibilidade territorial</strong>, na qual são identificadas as restrições que impedem o prosseguimento dos objetos de demanda e, para os não eliminados, é calculado o grau de elegibilidade em função da exposição espacial aos riscos considerados.</p>
 </div>
       </section>
@@ -205,7 +205,7 @@
       <section class="secao-fase-1 glossario-grupo hier-secao" id="fase-1" aria-labelledby="fase-1-titulo">
         <h2 id="fase-1-titulo">4. Fase 1 — Elegibilidade Territorial</h2>
 <div class="glossario-entrada hier-texto" id="fase-1-topico-0" tabindex="-1">
-<p>A elegibilidade territorial estabelece as condições de admissibilidade dos objetos de demanda no processo de hierarquização. A análise distingue os impedimentos que excluem uma proposta das condições de risco que permitem graduar sua elegibilidade. Essa distinção antecede a comparação dos demais resultados e se fundamenta nas relações espaciais entre a área de intervenção e as camadas analisadas.</p>
+<p>A elegibilidade territorial estabelece as condições de admissibilidade dos objetos de demanda no processo de análise multicritério. A análise distingue os impedimentos que excluem uma proposta das condições de risco que permitem graduar sua elegibilidade. Essa distinção antecede a comparação dos demais resultados e se fundamenta nas relações espaciais entre a área de intervenção e as camadas analisadas.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-1-topico-1" tabindex="-1">
@@ -255,7 +255,7 @@
 </div>
 <div class="glossario-entrada hier-texto" id="fase-1-topico-6" tabindex="-1">
 <h3 class="hier-topico">4.6. Integração com os demais índices</h3>
-        <p>O Índice de Elegibilidade Territorial integra o <strong>Índice de Prioridade da Fase 3</strong> e, por essa via, contribui para o <strong>Índice Geral de Priorização</strong>.</p>
+        <p>O Índice de Elegibilidade Territorial integra o <strong>Índice de avaliação multiatributo da Fase 3</strong> e, por essa via, contribui para o <strong>Índice consolidado da análise multicritério</strong>.</p>
         <p>A qualificação da elegibilidade fornece a referência territorial inicial da avaliação. A análise prossegue com a caracterização dos contextos associados à implementação, incorporando os indicadores municipais e da rede que constituem a favorabilidade.</p>
 </div>
       </section>
@@ -330,56 +330,56 @@
 </div>
 <div class="glossario-entrada hier-texto" id="fase-2-topico-6" tabindex="-1">
 <h3 class="hier-topico">5.6. Integração com os demais índices</h3>
-        <p>O Índice de Favorabilidade Territorial e o Índice de Favorabilidade de Rede participam diretamente da composição do <strong>Índice Geral de Priorização</strong>, calculado na Fase 3. A medida de agregação escolhida determina os valores e as interpretações incorporados à síntese.</p>
-        <p>Com a elegibilidade e a favorabilidade caracterizadas, a avaliação passa a considerar os fatores que distinguem os próprios objetos de demanda. Essa integração permite relacionar as condições de contexto às características de cada proposta na determinação da prioridade.</p>
+        <p>O Índice de Favorabilidade Territorial e o Índice de Favorabilidade de Rede participam diretamente da composição do <strong>Índice consolidado da análise multicritério</strong>, calculado na Fase 3. A medida de agregação escolhida determina os valores e as interpretações incorporados à síntese.</p>
+        <p>Com a elegibilidade e a favorabilidade caracterizadas, a avaliação passa a considerar os fatores que distinguem os próprios objetos de demanda. Essa integração permite relacionar as condições de contexto às características de cada proposta na determinação da avaliação multiatributo.</p>
 </div>
       </section>
 
       <section class="secao-fase-3 glossario-grupo hier-secao" id="fase-3" aria-labelledby="fase-3-titulo">
-        <h2 id="fase-3-titulo">6. Fase 3 — Priorização por Atributos</h2>
+        <h2 id="fase-3-titulo">6. Fase 3 — Análise multicritério por atributos</h2>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-0" tabindex="-1">
-<p>A priorização por atributos avalia as características específicas que diferenciam os objetos de demanda e sua contribuição para os objetivos da decisão. A fase compreende duas operações relacionadas: o cálculo do Índice de Prioridade, a partir dos atributos e da elegibilidade territorial, e a síntese desse resultado com os índices de favorabilidade. Essa composição estabelece a base numérica do ranking de implementação. As escalas, a ponderação, o tratamento de ausências e o fluxo atual são desenvolvidos nos <a href="/public/documentacao/priorizacao-atributos/">Fundamentos da priorização de implementação por atributos</a>.</p>
+<p>A análise multicritério por atributos avalia as características específicas que diferenciam os objetos de demanda e sua contribuição para os objetivos da decisão. A fase compreende duas operações relacionadas: o cálculo do Índice de avaliação multiatributo, a partir dos atributos e da elegibilidade territorial, e a síntese desse resultado com os índices de favorabilidade. Essa composição estabelece a base numérica dos resultados de implementação. As escalas, a ponderação, o tratamento de ausências e o fluxo atual são desenvolvidos nos <a href="/public/documentacao/priorizacao-atributos/">Fundamentos da análise multicritério por atributos</a>.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-1" tabindex="-1">
 <h3 class="hier-topico">6.1. Identificação dos índices</h3>
-        <p>A fase produz dois resultados complementares: o <strong>Índice de Prioridade (I<sub>P</sub>)</strong>, referente à avaliação por atributos e elegibilidade, e o <strong>Índice Geral de Priorização (I<sub>GP</sub>)</strong>, referente à síntese final.</p>
+        <p>A fase produz dois resultados complementares: o <strong>Índice de avaliação multiatributo (I<sub>AM</sub>)</strong>, referente à avaliação por atributos e elegibilidade, e o <strong>Índice consolidado da análise multicritério (I<sub>C</sub>)</strong>, referente à síntese final.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-2" tabindex="-1">
 <h3 class="hier-topico">6.2. Significado e alcance</h3>
-        <p>O <strong>Índice de Prioridade</strong> expressa o desempenho do objeto de demanda segundo seus indicadores e atributos, incorporando a elegibilidade territorial obtida na Fase 1. Características como maturidade, prazo ou outras previstas na avaliação ajudam a distinguir objetos inseridos em contextos territoriais semelhantes.</p>
-        <p>O <strong>Índice Geral de Priorização</strong> sintetiza esse resultado com os índices de favorabilidade territorial e de rede obtidos na Fase 2, fundamentando o ranking de demandas. Dessa forma, os resultados das três fases participam da avaliação final, com funções próprias.</p>
+        <p>O <strong>Índice de avaliação multiatributo</strong> expressa o desempenho do objeto de demanda segundo seus indicadores e atributos, incorporando a elegibilidade territorial obtida na Fase 1. Características como maturidade, prazo ou outras previstas na avaliação ajudam a distinguir objetos inseridos em contextos territoriais semelhantes.</p>
+        <p>O <strong>Índice consolidado da análise multicritério</strong> sintetiza esse resultado com os índices de favorabilidade territorial e de rede obtidos na Fase 2, fundamentando o resultados da análise multicritério. Dessa forma, os resultados das três fases participam da avaliação final, com funções próprias.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-3" tabindex="-1">
 <h3 class="hier-topico">6.3. Interpretação</h3>
         <p>Com entradas normalizadas e pesos não negativos cuja soma é um, os índices são adimensionais e permanecem entre <strong>0 e 1</strong>. Valores próximos de zero indicam menor prioridade, e valores próximos de um indicam maior prioridade, segundo os critérios e objetivos da decisão.</p>
-        <p>A prioridade é relativa ao conjunto de demandas e às regras da avaliação. Uma posição elevada expressa o resultado da comparação naquele contexto. Ausência de informações suficientes para calcular o índice permanece distinta de prioridade igual a zero.</p>
+        <p>A prioridade é relativa ao conjunto de demandas e às regras da avaliação. Uma posição elevada expressa o resultado da comparação naquele contexto. Ausência de informações suficientes para calcular o índice permanece distinta de avaliação multiatributo igual a zero.</p>
         <p>A coerência da síntese depende também da interpretação dos resultados agregados na Fase 2. Quando a escolha representa dispersão ou utiliza outra escala, essa característica precisa ser reconhecida na leitura de sua contribuição ao resultado geral.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-4" tabindex="-1">
 <h3 class="hier-topico">6.4. Método de cálculo</h3>
-        <p>O cálculo compreende a normalização dos critérios, sua ponderação e a síntese dos resultados. A normalização converte indicadores e atributos para escalas comparáveis entre zero e um, respeitando a relação de cada critério com a prioridade. Critérios em que valores menores são preferíveis têm sua orientação invertida; categorias e escalas ordinais utilizam correspondências explícitas.</p>
+        <p>O cálculo compreende a normalização dos critérios, sua ponderação e a síntese dos resultados. A normalização converte indicadores e atributos para escalas comparáveis entre zero e um, respeitando a relação de cada critério com o índice de avaliação multiatributo. Critérios em que valores menores são preferíveis têm sua orientação invertida; categorias e escalas ordinais utilizam correspondências explícitas.</p>
         <p>Os valores normalizados são combinados por ponderação, incluindo o Índice de Elegibilidade Territorial. Os pesos podem ser informados manualmente ou obtidos de julgamento AHP associado à hierarquização. O AHP expressa importância relativa por comparações entre critérios e destina-se aos critérios próprios da Fase 3; a elegibilidade é herdada da Fase 1.</p>
         <p>Na ponderação manual, os pesos podem ser definidos para o conjunto dos critérios ou separadamente por grupos. No segundo caso, os pesos são normalizados dentro de cada grupo e os grupos presentes têm participação equivalente no cálculo final. A escolha entre essas formas altera a influência relativa dos critérios.</p>
         <p>Valores ausentes ou inválidos são tratados conforme a política definida e a completude mínima exigida. A avaliação pode renormalizar os pesos dos valores disponíveis, bloquear o cálculo ou adotar valores de referência explicitamente definidos. A ausência de critérios obrigatórios impede o cálculo, independentemente da política escolhida.</p>
-        <p>Após a obtenção do Índice de Prioridade, realiza-se a síntese com os dois índices de favorabilidade, por média simples ou ponderada. O resultado é o Índice Geral de Priorização, utilizado para ordenar as demandas do maior para o menor valor.</p>
+        <p>A síntese combina o Índice de avaliação multiatributo com os índices de favorabilidade territorial e de rede, por média simples ou ponderada, e produz o Índice consolidado da análise multicritério.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-5" tabindex="-1">
 <h3 class="hier-topico">6.5. Formulação matemática</h3>
-        <p>A composição básica do Índice de Prioridade é:</p>
+        <p>A composição básica do Índice de avaliação multiatributo é:</p>
         <div class="hier-equacao">
-          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Índice de prioridade igual à soma dos valores normalizados dos critérios multiplicados pelos pesos efetivamente aplicados">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Índice de avaliação multiatributo igual à soma dos valores normalizados dos critérios multiplicados pelos pesos efetivamente aplicados">
             <mrow><msub><mi>I</mi><mtext>P</mtext></msub><mo>(</mo><mi>D</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><msub><mi>K</mi><mi>D</mi></msub></mrow></munder><msub><mover><mi>w</mi><mo>~</mo></mover><mi>k</mi></msub><mo>·</mo><msub><mi>z</mi><mi>k</mi></msub><mo>(</mo><mi>D</mi><mo>)</mo></mrow>
           </math>
           <p>z<sub>k</sub>(D) é o valor normalizado do critério k, e w̃<sub>k</sub> é seu peso efetivamente aplicado. K<sub>D</sub> reúne os critérios considerados após o tratamento das ausências e a verificação das condições de cálculo. Os pesos aplicados somam um.</p>
         </div>
         <p>O Índice de Elegibilidade Territorial participa como um desses critérios, preservando sua escala. A síntese final é expressa por:</p>
         <div class="hier-equacao">
-          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Índice geral de priorização igual a alfa vezes a favorabilidade territorial mais beta vezes a favorabilidade de rede mais gama vezes o índice de prioridade">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Índice consolidado da análise multicritério igual a alfa vezes a favorabilidade territorial mais beta vezes a favorabilidade de rede mais gama vezes o índice de avaliação multiatributo">
             <mtable columnalign="right left" rowspacing=".35em">
               <mtr><mtd><msub><mi>I</mi><mtext>GP</mtext></msub><mo>(</mo><mi>D</mi><mo>)</mo></mtd><mtd><mo>=</mo><mi>α</mi><mo>·</mo><msub><mi>I</mi><mtext>FT</mtext></msub><mo>(</mo><mi>D</mi><mo>)</mo></mtd></mtr>
               <mtr><mtd></mtd><mtd><mo>+</mo><mi>β</mi><mo>·</mo><msub><mi>I</mi><mtext>FR</mtext></msub><mo>(</mo><mi>D</mi><mo>)</mo></mtd></mtr>
@@ -388,62 +388,62 @@
           </math>
           <p>α, β e γ são pesos não negativos e <strong>α + β + γ = 1</strong>. Na média simples, cada peso é igual a 1/3.</p>
         </div>
-        <p>Na composição apresentada, a <strong>elegibilidade participa da síntese por meio do Índice de Prioridade</strong>, enquanto os dois índices de favorabilidade participam diretamente. Essa estrutura mantém identificada a contribuição de cada fase no resultado geral.</p>
+        <p>Na composição apresentada, a <strong>elegibilidade participa da síntese por meio do Índice de avaliação multiatributo</strong>, enquanto os dois índices de favorabilidade participam diretamente. Essa estrutura mantém identificada a contribuição de cada fase no resultado geral.</p>
         <figure class="hier-exemplo" aria-labelledby="exemplo-sintese">
-          <div class="hier-exemplo-titulo"><strong>Dos critérios ao resultado geral</strong><span>Elegibilidade → Índice de Prioridade → síntese com as duas favorabilidades</span></div>
-          <p>Considere uma demanda com elegibilidade 0,85 e outros dois critérios normalizados iguais a 0,60 e 0,90. Com pesos 0,25, 0,35 e 0,40, seu Índice de Prioridade é <strong>0,7825</strong>. Se a favorabilidade territorial for 0,70 e a de rede, 0,50, a síntese por média simples resulta em <strong>(0,70 + 0,50 + 0,7825) ÷ 3 ≈ 0,6608</strong>.</p>
-          <figcaption id="exemplo-sintese">Exemplo hipotético com dados completos e índices comparáveis entre zero e um. A posição no ranking só pode ser estabelecida após comparar esse resultado com os demais objetos da rodada.</figcaption>
+          <div class="hier-exemplo-titulo"><strong>Dos critérios ao resultado geral</strong><span>Elegibilidade → Índice de avaliação multiatributo → síntese com as duas favorabilidades</span></div>
+          <p>Considere uma demanda com elegibilidade 0,85 e outros dois critérios normalizados iguais a 0,60 e 0,90. Com pesos 0,25, 0,35 e 0,40, seu Índice de avaliação multiatributo é <strong>0,7825</strong>. Se a favorabilidade territorial for 0,70 e a de rede, 0,50, a síntese por média simples resulta em <strong>(0,70 + 0,50 + 0,7825) ÷ 3 ≈ 0,6608</strong>.</p>
+          <figcaption id="exemplo-sintese">Exemplo hipotético com dados completos e índices comparáveis entre zero e um. Os três índices e os pesos utilizados permitem conferir o resultado de cada demanda.</figcaption>
         </figure>
 
 </div>
 <div class="glossario-entrada hier-texto" id="fase-3-topico-6" tabindex="-1">
-<h3 class="hier-topico">6.6. Integração com o ranking</h3>
-        <p>O <strong>Índice de Prioridade</strong> integra o <strong>Índice Geral de Priorização</strong>. Este último fundamenta o ranking final, em ordem decrescente de valor.</p>
-        <p>O cálculo do ranking conclui a síntese numérica da avaliação. A continuidade do processo exige a conferência dos resultados e a identificação da versão que será formalizada e, posteriormente, disponibilizada para acompanhamento público.</p>
+<h3 class="hier-topico">6.6. Integração com a síntese dos índices</h3>
+        <p>O Índice de avaliação multiatributo é um dos componentes da síntese. A memória de cálculo mostra a contribuição de cada componente para o índice consolidado da demanda.</p>
+        <p>A síntese encerra o cálculo dos índices. A rodada segue para conferência, homologação e publicação dos indicadores por demanda.</p>
 </div>
       </section>
 
       <section class="secao-homologacao glossario-grupo hier-secao" id="homologacao" aria-labelledby="homologacao-titulo">
-        <h2 id="homologacao-titulo">7. Homologação, Ranking e Publicação</h2>
+        <h2 id="homologacao-titulo">7. Homologação e publicação dos resultados</h2>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-0" tabindex="-1">
-<p>A homologação e a publicação conferem continuidade institucional aos resultados da avaliação. A primeira formaliza a versão concluída da hierarquização; a segunda estabelece sua disponibilidade para consulta pública. O ranking e a representação territorial permitem examinar essa versão, mantendo o vínculo entre as posições atribuídas e as condições que fundamentaram o cálculo.</p>
+<p>A homologação formaliza a versão dos resultados. A publicação disponibiliza seus indicadores por demanda e por dimensão para consulta pública.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-1" tabindex="-1">
 <h3 class="hier-topico">7.1. Índice de referência</h3>
-        <p>O <strong>Índice Geral de Priorização</strong> constitui a referência para a ordenação, acompanhado dos índices que participaram de sua composição. A etapa utiliza os resultados calculados nas fases anteriores e não produz um novo índice.</p>
+        <p>O Índice consolidado da análise multicritério sintetiza os componentes calculados nas fases anteriores. A homologação e a publicação utilizam os resultados já calculados.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-2" tabindex="-1">
 <h3 class="hier-topico">7.2. Significado e alcance</h3>
-        <p>A <strong>homologação</strong> formaliza os resultados de uma versão da hierarquização. A apresentação do <strong>ranking</strong> permite consultar a ordem sugerida para implementação e a distribuição territorial das demandas. A <strong>publicação</strong> disponibiliza os resultados homologados para consulta pública, promovendo transparência e acompanhamento.</p>
+        <p>A homologação formaliza os resultados da rodada. O painel público apresenta os indicadores por demanda, com filtros por tema e território. Após o aval para implementação, o Gestor encaminha a demanda ao responsável, com a referência do aval registrada no SICARD.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-3" tabindex="-1">
 <h3 class="hier-topico">7.3. Interpretação dos resultados</h3>
         <dl class="hier-definicoes">
-          <div><dt id="homologacao-definicao-1" tabindex="-1">7.3.1. Ranking calculado</dt><dd>Ordenação obtida pela síntese dos resultados, ainda sujeita à conferência e à homologação.</dd></div>
-          <div><dt id="homologacao-definicao-2" tabindex="-1">7.3.2. Ranking homologado</dt><dd>Versão dos resultados formalmente reconhecida como concluída na hierarquização.</dd></div>
-          <div><dt id="homologacao-definicao-3" tabindex="-1">7.3.3. Ranking publicado</dt><dd>Versão homologada disponibilizada para consulta pública.</dd></div>
+          <div><dt id="homologacao-definicao-1" tabindex="-1">7.3.1. Resultados calculados</dt><dd>Síntese disponível para conferência antes da homologação.</dd></div>
+          <div><dt id="homologacao-definicao-2" tabindex="-1">7.3.2. Resultados homologados</dt><dd>Versão dos resultados formalmente reconhecida como concluída na hierarquização.</dd></div>
+          <div><dt id="homologacao-definicao-3" tabindex="-1">7.3.3. Resultados publicados</dt><dd>Versão homologada disponibilizada para consulta pública.</dd></div>
         </dl>
-        <p>O cálculo não implica homologação, e a homologação não implica publicação automática. A conclusão da hierarquização identifica o encerramento dessa avaliação; sua leitura permanece vinculada às demandas, aos critérios e à versão dos resultados.</p>
+        <p>O cálculo não implica homologação, e a homologação não implica publicação automática. A conclusão da rodada de análise identifica o encerramento dessa avaliação; sua leitura permanece vinculada às demandas, aos critérios e à versão dos resultados.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-4" tabindex="-1">
 <h3 class="hier-topico">7.4. Formalização e divulgação</h3>
-        <p>São conferidos os índices, a classificação resultante, a composição do grupo e a atualidade dos resultados. A homologação exige ranking calculado e ausência de pendências ou resultados desatualizados. Ao homologar, a hierarquização é concluída e o recálculo das fases fica bloqueado.</p>
+        <p>São conferidos os índices, a resultados por demanda, a composição do grupo e a atualidade dos resultados. A homologação exige resultados calculados e ausência de pendências ou resultados desatualizados. Ao homologar, a hierarquização é concluída e o recálculo das fases fica bloqueado.</p>
         <p>A publicação é uma ação posterior e específica, vinculada à versão homologada. Quando necessária, a reversão da homologação permite retomar os cálculos e revoga a publicação daquela versão. A retirada da publicação pode ocorrer preservando a homologação e os resultados calculados.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-5" tabindex="-1">
 <h3 class="hier-topico">7.5. Regra de ordenamento</h3>
-        <p>O ranking conserva a <strong>ordenação decrescente do Índice Geral de Priorização</strong>. A homologação e a publicação preservam os valores e as posições da versão reconhecida, sem nova equação ou recálculo dos índices.</p>
+        <p>A homologação e a publicação utilizam a versão conferida dos índices. O painel público lista as demandas alfabeticamente e apresenta os indicadores por dimensão.</p>
 
 </div>
 <div class="glossario-entrada hier-texto" id="homologacao-topico-6" tabindex="-1">
 <h3 class="hier-topico">7.6. Relação com os índices da avaliação</h3>
-        <p>Esta etapa formaliza, apresenta e divulga os resultados da hierarquização, preservando os índices produzidos na avaliação.</p>
-        <p>A formalização mantém identificada a versão utilizada. Para compreender o que o ranking comunica, é necessário observar também seu universo de comparação, a qualidade dos dados e as escolhas que determinaram o resultado.</p>
+        <p>Esta etapa formaliza, apresenta e divulga os resultados da rodada de análise, preservando os índices produzidos na avaliação.</p>
+        <p>A rodada, a matriz, as fontes de dados e os pesos permitem identificar o contexto de cada resultado publicado.</p>
 </div>
       </section>
 
@@ -452,11 +452,11 @@
 <div class="glossario-entrada hier-texto" id="interpretacao-topico-0" tabindex="-1">
 <p>O índice expressa uma avaliação numérica; a posição expressa a relação desse resultado com os demais objetos avaliados. Duas rodadas podem produzir posições distintas para a mesma demanda porque mudaram o universo, os dados, os critérios, a medida de agregação ou os pesos.</p>
         <dl class="hier-definicoes">
-          <div><dt id="interpretacao-definicao-1" tabindex="-1">8.1. Comparação dentro de um contexto comum</dt><dd>Os objetos comparados devem ser interpretados segundo o mesmo propósito de avaliação e regras identificadas. Uma posição isolada não informa quais necessidades, atributos e condições sustentaram sua prioridade.</dd></div>
+          <div><dt id="interpretacao-definicao-1" tabindex="-1">8.1. Comparação dentro de um contexto comum</dt><dd>Os objetos comparados devem ser interpretados segundo o mesmo propósito de avaliação e regras identificadas. Uma posição isolada não informa quais necessidades, atributos e condições sustentaram suo índice de avaliação multiatributo.</dd></div>
           <div><dt id="interpretacao-definicao-2" tabindex="-1">8.2. Zero e ausência</dt><dd>Zero pode ser uma observação válida ou o resultado legítimo de um cálculo. Ausência de informação, cobertura insuficiente e impedimento por restrição precisam permanecer identificáveis.</dd></div>
           <div><dt id="interpretacao-definicao-3" tabindex="-1">8.3. Escala e significado</dt><dd>A normalização torna as escalas comparáveis, mas não substitui a definição do critério. Medidas de nível, frequência, posição e dispersão respondem a perguntas diferentes, mesmo quando produzem valores numericamente próximos.</dd></div>
-          <div><dt id="interpretacao-definicao-4" tabindex="-1">8.4. Escolhas e efeitos</dt><dd>Alterar uma premissa, um peso ou uma agregação pode alterar o resultado e a ordenação. Conhecer essas escolhas permite compreender a contribuição de cada fase e discutir a prioridade sugerida.</dd></div>
-          <div><dt id="interpretacao-definicao-5" tabindex="-1">8.5. Finalidade social</dt><dd>A leitura integrada dos resultados deve permanecer relacionada aos objetivos da decisão e às necessidades da população. Elegibilidade, favorabilidade e prioridade qualificam a implementação das propostas dentro desse propósito.</dd></div>
+          <div><dt id="interpretacao-definicao-4" tabindex="-1">8.4. Escolhas e efeitos</dt><dd>Alterar uma premissa, um peso ou uma agregação pode alterar o resultado e a ordenação. Conhecer essas escolhas permite compreender a contribuição de cada fase e discutir o índice de avaliação multiatributo sugerida.</dd></div>
+          <div><dt id="interpretacao-definicao-5" tabindex="-1">8.5. Finalidade social</dt><dd>A leitura integrada dos resultados deve permanecer relacionada aos objetivos da decisão e às necessidades da população. Elegibilidade, favorabilidade e avaliação multiatributo qualificam a implementação das propostas dentro desse propósito.</dd></div>
         </dl>
         <p>Os exemplos de aplicação permitem observar como essas ideias se materializam em critérios e dados concretos. Eles complementam a interpretação do processo sem transformar uma configuração particular em regra universal para todas as demandas.</p>
 </div>
@@ -465,7 +465,7 @@
       <section class="secao-referencias glossario-grupo hier-secao" id="referencias" aria-labelledby="referencias-titulo">
         <h2 id="referencias-titulo">9. Fundamentos e aplicações</h2>
 <div class="glossario-entrada hier-texto" id="referencias-topico-0" tabindex="-1">
-<p>Esta página apresenta o processo de hierarquização. A visão geral situa esse processo no conjunto do SICARD; os estudos a seguir aprofundam a fundamentação e apresentam aplicações com camadas, critérios e contextos específicos.</p>
+<p>Esta página apresenta o processo de análise multicritério. A visão geral situa esse processo no conjunto do SICARD; os estudos a seguir aprofundam a fundamentação e apresentam aplicações com camadas, critérios e contextos específicos.</p>
         <div class="hier-referencias">
           <a href="/public/documentacao/visao-geral/"><span>Visão geral do SICARD — contexto e organização do sistema</span><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
           <a href="/public/documentacao/risco-restricao/"><span>Risco e restrição — fundamentos para classificação</span><i class="fa-solid fa-map" aria-hidden="true"></i></a>

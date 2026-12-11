@@ -1,9 +1,9 @@
 {% extends "bases/base_conteudo.html" %}
-{% set subtitulo = "Transparência e Acompanhamento" %}
+{% set subtitulo = "Resultados da análise multicritério" %}
 {% set navegacao = "publica" %}
 {% set requer_autenticacao = false %}
 
-{% block titulo %}Transparência e Acompanhamento — SICARD{% endblock %}
+{% block titulo %}Resultados da análise multicritério — SICARD{% endblock %}
 {% block classes_body %}module-index-page transparencia-home public-results-theme{% endblock %}
 {% block base_url %}<base href="/public/transparencia/">{% endblock %}
 
@@ -11,16 +11,27 @@
   <link rel="stylesheet" href="/public/cadastro/index.css?v=20261022-cards-hover-pressionado">
   <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/page-title-standard.css?v=20260820-3">
-  <link rel="stylesheet" href="/assets/css/public-results-theme.css?v=20260820-1">
+  <link rel="stylesheet" href="/assets/css/public-results-theme.css?v=20261211-multiatributo">
   <link rel="stylesheet" href="/assets/css/public-home-heroes.css?v=20261025-1">
 {% endblock %}
 
 {% block conteudo %}
 <main class="conteudo-principal app-main module-index">
     <section class="secao-transparencia-e-acompanhamento module-hero standard-page-hero public-home-hero" aria-labelledby="transparency-title">
-      <h1 class="standard-page-hero__title" id="transparency-title"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>Transparência e acompanhamento</span></h1>
-      <p class="module-eyebrow standard-page-hero__eyebrow">Resultados e transparência</p>
-      <p class="standard-page-hero__description">Explore no mapa os registros de planos, programas e projetos do SICARD, filtre os dados disponíveis e consulte sua localização e situação.</p>
+      <h1 class="standard-page-hero__title" id="transparency-title"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>Resultados da análise multicritério</span></h1>
+      <p class="module-eyebrow standard-page-hero__eyebrow">Resultados e encaminhamento</p>
+      <p class="standard-page-hero__description">Consulte os resultados por demanda, tema e território. Os indicadores subsidiam o planejamento do PLI SP 2050.</p>
+    </section>
+
+    <section class="module-info-section" aria-labelledby="resultados-publicados-titulo">
+      <h2 id="resultados-publicados-titulo">Indicadores por demanda</h2>
+      <div class="resultados-publicos-filtros">
+        <label>Tema<select class="admin-select" id="resultados-tema" disabled><option value="">Todos os temas</option></select></label>
+        <label>Território<select class="admin-select" id="resultados-territorio" disabled><option value="">Todos os territórios</option></select></label>
+      </div>
+      <p id="resultados-publicos-status" role="status">Carregando resultados publicados…</p>
+      <div id="resultados-publicos-lista"></div>
+      <button type="button" class="btn btn-secondary" id="resultados-publicos-mais" hidden>Mostrar mais demandas</button>
     </section>
 
     <section aria-labelledby="transp-services" class="secao-o-que-voce-deseja-consultar action-section">
@@ -98,7 +109,7 @@
       <span class="transparency-notice-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
       <span>
         <strong id="transparency-notice-title">Sobre a disponibilidade dos dados</strong>
-        <small>A presença de um registro no painel não comprova aprovação, prioridade ou homologação. Registros sem geometria podem constar da lista sem aparecer no mapa. Esta consulta não publica rankings nem informações de execução das intervenções.</small>
+        <small>A consulta apresenta os indicadores publicados. O aval e o encaminhamento para implementação são registrados individualmente para cada demanda na área restrita.</small>
       </span>
       <a href="/public/documentacao/">Ver critérios e conceitos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </section>
@@ -113,4 +124,8 @@
       <a href="/public/cadastro/">Ir para o cadastro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </section>
   </main>
+{% endblock %}
+
+{% block scripts_pagina %}
+  <script src="/public/transparencia/resultados.js?v=20261211-multiatributo" defer></script>
 {% endblock %}

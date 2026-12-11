@@ -1,4 +1,4 @@
-# SICARD — Sistema Inteligente de Cadastro e Ranking de Demandas
+# SICARD — Sistema de Apoio Técnico ao Planejamento Estratégico
 
 Aplicação web de apoio à decisão para cadastrar, analisar, hierarquizar e
 acompanhar planos, programas e projetos. O sistema combina análise multicritério
@@ -827,7 +827,7 @@ Após confirmar os nomes na seção de resultados, o PDF é gerado, conferido e 
 no Storage, sendo associado à mesma análise na coluna **Relatório da Fase 1**.
 Não é necessário clicar em baixar o ZIP para registrar o PDF. Se houver entradas
 de origens diferentes, cada PDF vinculado inclui somente as da respectiva rodada.
-Em **Gestão das hierarquizações**, as colunas **Relatório da Fase 1**,
+Em **Rodadas de análise**, as colunas **Relatório da Fase 1**,
 **Relatório da Fase 2**, **Relatório da Fase 3** e **Relatório consolidado** exibem
 os registros disponíveis. Na Fase 1, o modal permite baixar o GeoPackage, o PDF
 e a planilha de resumo associados, com autenticação e conferência de SHA-256.
@@ -1124,7 +1124,7 @@ Rotas restritas principais:
 | `/restrict/demandas/` | Análise das demandas |
 | `/restrict/hierarquizacao/` | Árvore metodológica |
 | `/restrict/hierarquizacao/processos/` | Gestão das rodadas |
-| `/restrict/hierarquizacao/homologacao-ranking-publicacao/` | Homologação, Ranking e Publicação |
+| `/restrict/hierarquizacao/homologacao-ranking-publicacao/` | Homologação e publicação dos resultados |
 | `/restrict/analise-multicriterio/central-julgamentos` | Central de julgamentos colaborativos |
 | `/restrict/analise-multicriterio/central-respostas` | Central de respostas dos especialistas |
 | `/restrict/analise-multicriterio/mesa-consolidacao` | Mesa de consolidação: proposta simplificada que reúne seleção de respostas, regras, resultado em tempo real, gravação e homologação em uma só tela. `?demo=1` abre com dados fictícios em memória; `?julgamento=<id>` abre direto um julgamento |
@@ -1512,8 +1512,8 @@ os índices ficam sem cálculo até nova execução. A Fase 1 descarta também o
 resultado da Fase 3 por fornecer o grupo Risco; alterações nas Fases 1 e 2
 descartam a síntese. O novo cálculo considera a rodada inteira.
 Na Fase 3, após calcular o índice geral, a seção **Gerar a síntese final**
-exibe o **Ranking final de demandas**, em ordem de posição, com o
-**Índice geral de hierarquização** e a situação de cada demanda. Demandas
+exibe o **Síntese da análise por demanda**, em ordem de posição, com o
+**Índice consolidado da análise multicritério** e a situação de cada demanda. Demandas
 segregadas, barradas por risco ou sem os índices necessários ficam sem posição.
 O índice é clicável e abre a memória de cálculo no modal padrão: demanda,
 índices de favorabilidade de rede, favorabilidade territorial e prioridade,
@@ -1524,7 +1524,7 @@ Sínteses históricas sem dados compatíveis para reconstrução recebem aviso
 explícito, sem inventar pesos ou equações. A tabela reaparece ao reabrir a
 rodada, desde que os resultados continuem atuais.
 
-Na página **Homologação, Ranking e Publicação**, as hierarquizações finalizadas e atuais são
+Na página **Homologação e publicação dos resultados**, as hierarquizações finalizadas e atuais são
 consultadas na tabela padrão, com filtros, seleção, controles, paginação e
 contador. Uma única seleção habilita **Visualizar**, que abre o ranking do grupo,
 e os atalhos para os painéis restrito e público existentes. Esses atalhos não
@@ -1532,7 +1532,7 @@ publicam o grupo nem aplicam filtros que os painéis ainda não suportam. O nome
 hierarquização abre um modal com os índices das três fases por demanda, pesos
 registrados e resultado final. Pesos da síntese incompatíveis com o resultado
 salvo não são apresentados como reconstituídos. **Publicar**, na barra de controles,
-fica habilitado somente com uma hierarquização homologada selecionada e perfil
+fica habilitado somente com uma resultados da análise homologados selecionada e perfil
 Gestor ou Administrador. A ação exige confirmação e divulga os resultados dessa
 rodada no painel público, sem publicar dados pessoais.
 A rota anterior `/restrict/hierarquizacao/ranking/` redireciona permanentemente
@@ -1547,7 +1547,7 @@ seletores, posição, demanda e índice final permanecem disponíveis. A escolha
 de visibilidade é mantida na filtragem e paginação e reinicia ao reabrir o modal.
 Ocultar colunas não remove dados dos filtros nem da exportação.
 
-O título do ranking incorpora o tipo de demanda e o nome da hierarquização.
+O título do ranking incorpora o tipo de demanda e o nome da rodada de análise.
 Os nomes das demandas são exibidos como registrados, sem normalização
 automática de capitalização, siglas ou grafia, no ranking, mapa, modal de
 detalhes e em todas as seções da Fase 3.

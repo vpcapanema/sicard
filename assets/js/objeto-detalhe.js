@@ -26,7 +26,7 @@
     hierarquizacao: "Hierarquização",
     fase_1: "Elegibilidade territorial",
     fase_2: "Favorabilidade territorial — município e rede rodoviária",
-    fase_3: "Priorização de demandas por atributos",
+    fase_3: "Análise multicritério por atributos",
     sintese: "Síntese",
     restricao: "Restrição",
     risco: "Risco",
@@ -35,10 +35,10 @@
     executada: "Executada",
     status_fase1: "Resultado da Elegibilidade territorial",
     score_fase2: "Pontuação da Favorabilidade territorial — município e rede rodoviária",
-    score_fase3: "Pontuação da Priorização de demandas por atributos",
+    score_fase3: "Pontuação da Análise multicritério por atributos",
     score_final: "Pontuação final",
     ranking_fase2: "Posição na Favorabilidade territorial — município e rede rodoviária",
-    ranking_fase3: "Posição na Priorização de demandas por atributos",
+    ranking_fase3: "Posição na Análise multicritério por atributos",
     posicao_final: "Posição final",
   };
   const alias = (k) =>

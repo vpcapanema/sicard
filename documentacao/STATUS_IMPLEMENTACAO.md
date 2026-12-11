@@ -61,15 +61,15 @@ JSONB autocontido com cabeçalho, objetos e resultados das fases.
 - Fase 2 — Favorabilidade territorial — município e rede rodoviária:
   preparação da entrada, interseções e consulta dos atributos de grade e rede,
   preservados por fragmento.
-- Fase 3 — Priorização de demandas por atributos: normalização, ponderação e
+- Fase 3 — Análise multicritério por atributos: normalização, ponderação e
   tratamento de completude dos atributos dos objetos de demanda.
 - Síntese: combinação dos resultados e geração do ranking.
 - Homologação: fechamento e registro da rodada; o ciclo cadastral das demandas
   permanece sob o serviço próprio de transições de situação.
 
-As interfaces vigentes são a gestão das hierarquizações em `/restrict/hierarquizacao/processos/`,
+As interfaces vigentes são a rodadas de análise em `/restrict/hierarquizacao/processos/`,
 as três fases em `/restrict/hierarquizacao/fase-1/`, `/fase-2/` e `/fase-3/`
-e a página Homologação, Ranking e Publicação em `/restrict/hierarquizacao/homologacao-ranking-publicacao/`. As cinco telas antigas
+e a página Homologação e publicação dos resultados em `/restrict/hierarquizacao/homologacao-ranking-publicacao/`. As cinco telas antigas
 de etapas avulsas do portfólio foram removidas.
 
 As fases da rodada são selecionáveis e independentes. As interfaces atuais das

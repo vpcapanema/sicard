@@ -46,7 +46,7 @@
   var environmentFilterColumns = [
     ["matriz_id", "ID Matriz"], ["matriz_nome", "Matriz"], ["status", "Situação"], ["nome", "Nome do julgamento"],
     ["id", "ID Julgamento"], ["hierarquizacao_id", "ID Hierarquização"],
-    ["hierarquizacao_codigo", "Código da hierarquização"], ["hierarquizacao_nome", "Hierarquização"], ["lista_colaboradores", "Lista de colaboradores"],
+    ["hierarquizacao_codigo", "Código da rodada de análise"], ["hierarquizacao_nome", "Hierarquização"], ["lista_colaboradores", "Lista de colaboradores"],
     ["valido_ate", "Prazo para respostas"], ["criadoEm", "Criado em"], ["atualizadoEm", "Atualizado em"]
   ];
 
@@ -1755,7 +1755,7 @@
   var FASES_HIERARQUIZACAO = [
     { href: "/restrict/hierarquizacao/fase-1/", numero: "1", nome: "Elegibilidade territorial", resumo: "cruza cada demanda com as áreas homologadas de restrição e risco" },
     { href: "/restrict/hierarquizacao/fase-2/", numero: "2", nome: "Favorabilidade territorial", resumo: "extrai o índice da superfície homologada no ponto de cada demanda" },
-    { href: "/restrict/hierarquizacao/fase-3/", numero: "3", nome: "Priorização de demandas por atributos", resumo: "combina os atributos do objeto de demanda com o risco herdado e fecha a síntese" }
+    { href: "/restrict/hierarquizacao/fase-3/", numero: "3", nome: "Análise multicritério por atributos", resumo: "combina os atributos do objeto de demanda com o risco herdado e fecha a síntese" }
   ];
   function analiseHomologadaAviso() {
     if (analysisWorkspace && analysisWorkspace.ambiente.modo_comparacao === "dimensoes") {

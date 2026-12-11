@@ -34,8 +34,8 @@
   <section class="card ahp-step-section ami-panel" aria-labelledby="pendencias-contexto-titulo">
     <div class="ahp-section-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span id="pendencias-contexto-titulo">Contextualização</span></div>
     <div class="ahp-section-body">
-      <p class="form-help">Selecione uma demanda com solicitação de cadastro ou geometria. Pedidos da análise cadastral permitem a retomada da análise após o atendimento. A alteração extraordinária de geometria preserva o status da demanda em hierarquização.</p>
-      <p class="form-help">Na fase 3 da hierarquização, complemente os atributos autorizados para retomar a priorização. Esse atendimento independe da análise cadastral e do recebimento de e-mail.</p>
+      <p class="form-help">Selecione uma demanda com solicitação de cadastro ou geometria. Pedidos da análise cadastral permitem a retomada da análise após o atendimento. A alteração extraordinária de geometria preserva o status da demanda em análise multicritério.</p>
+      <p class="form-help">Na fase 3 da rodada de análise, complemente os atributos autorizados para retomar a priorização. Esse atendimento independe da análise cadastral e do recebimento de e-mail.</p>
       <a href="/restrict/central-pendencias/">Abrir central de pendências</a>
     </div>
   </section>
@@ -60,7 +60,7 @@
     </div>
   </section>
   <p id="complementacao-status" class="complementacao-status" aria-live="polite"></p>
-  <h2 class="pendencias-grupo-titulo" data-access-module="mad">Pendências da Fase 3 da Hierarquização - Atributos de Demanda</h2>
+  <h2 class="pendencias-grupo-titulo" data-access-module="mad">Pendências da Fase 3 — Atributos da demanda</h2>
   <section id="complementacao-atributos" data-access-module="mad" class="secao-complementacao-atributos card-complementacao-atributos-principal card ahp-step-section ami-panel standard-table-section" aria-labelledby="complementacao-atributos-titulo">
     <div class="ahp-section-label ami-table-heading" role="heading" aria-level="2"><i class="fa-solid fa-table" aria-hidden="true"></i><span id="complementacao-atributos-titulo">Tabela de Complementação de Atributos da Demanda</span></div>
     <div class="ahp-section-body">
@@ -68,17 +68,17 @@
       <div id="complementacao-pedidos-atributos" aria-live="polite"></div>
       <div class="form-field">
         <label for="complementacao-hierarquizacao" id="complementacao-seletor-label">Demanda autorizada</label>
-        <select id="complementacao-hierarquizacao" disabled><option value="">Carregando hierarquizações…</option></select>
+        <select id="complementacao-hierarquizacao" disabled><option value="">Carregando demandas…</option></select>
       </div>
       <div class="form-field hidden" id="complementacao-demanda-filtro">
-        <label for="complementacao-demanda">Demanda da hierarquização</label>
+        <label for="complementacao-demanda">Demanda da rodada</label>
         <select id="complementacao-demanda" disabled><option value="">Todas as demandas autorizadas</option></select>
       </div>
-      <p id="complementacao-sem-atributos" class="field-help hidden">Nenhuma pendência de atributos da hierarquização está disponível para seu usuário.</p>
+      <p id="complementacao-sem-atributos" class="field-help hidden">Nenhuma pendência de atributos da rodada de análise está disponível para seu usuário.</p>
       <button type="button" id="complementacao-atributos-recarregar" class="btn btn-secondary hidden">Tentar novamente</button>
       <div id="complementacao-atributos-container" class="card-complementacao-atributos hidden">
         <section class="secao-complementacao-resumo" aria-labelledby="complementacao-resumo-titulo">
-          <h3 id="complementacao-resumo-titulo"><i class="fa-solid fa-list" aria-hidden="true"></i> Resumo da hierarquização</h3>
+          <h3 id="complementacao-resumo-titulo"><i class="fa-solid fa-list" aria-hidden="true"></i> Resumo da rodada de análise</h3>
           <div id="complementacao-resumo-hierarquizacao" class="hidden"></div>
         </section>
         <form id="complementacao-form" class="hidden">

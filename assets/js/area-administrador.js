@@ -38,7 +38,7 @@
     tipo_usuario: "Perfil do usuário", email: "E-mail", senha_hash: "Hash da senha",
     data_referencia: "Data de referência", data_homologacao: "Data de homologação",
     configuracao: "Configuração", parametros: "Parâmetros", resultado: "Resultado",
-    fase: "Fase", grupo: "Grupo", peso: "Peso", nota: "Nota", ranking: "Classificação resultante",
+    fase: "Fase", grupo: "Grupo", peso: "Peso", nota: "Nota", ranking: "Resultados por demanda",
     latitude: "Latitude", longitude: "Longitude", municipio: "Município",
     nome_arquivo: "Nome do arquivo", tipo_mime: "Tipo MIME", tamanho_bytes: "Tamanho (bytes)",
     sha256: "Hash SHA-256", conteudo_binario: "Arquivo original",
@@ -48,7 +48,7 @@
     substituido_em: "Substituído em", substituido_por: "Substituído por",
     uf: "Unidade federativa", data: "Data", inicio: "Início", fim: "Fim", url: "URL",
     ativo_em: "Ativo em", excluido: "Excluído", excluido_em: "Excluído em",
-    // Alinhados com os cabeçalhos de "Hierarquizações realizadas" (/restrict/hierarquizacao/)
+    // Alinhados com os cabeçalhos de "Rodadas de análise realizadas" (/restrict/hierarquizacao/)
     config_id: "Identificador da configuração AHP",
     objetos: "Demandas do grupo",
     julgamento_projetos: "Julgamentos dos projetos",
@@ -57,7 +57,7 @@
     dados_hierarquizacao: "Dados completos da hierarquização",
     relatorio_fase1: "Relatório da Elegibilidade territorial",
     relatorio_fase2: "Relatório da Favorabilidade territorial — município e rede rodoviária",
-    relatorio_fase3: "Relatório da Priorização de demandas por atributos",
+    relatorio_fase3: "Relatório da Análise multicritério por atributos",
     relatorio_consolidado: "Relatório consolidado",
   };
 
@@ -83,7 +83,7 @@
       tipo_codigo: "Tipo de adversidade", criado_em: "Data de criação",
     },
     hierarquizacao_portfolio: {
-      codigo: "Código da hierarquização",
+      codigo: "Código da rodada de análise",
       status: "Situação",
       arquivo_excel_matriz_criterios_premissas: "Matriz de critérios e premissas",
       homologado_em: "Data da homologação",
@@ -113,7 +113,7 @@
   const ESQUEMA_ALIAS = {
     dominios: "Domínios",
     ahp: "AHP", auditoria: "Auditoria", demandas: "Demandas", geo: "Geografia",
-    geoprocessamento: "Geoprocessamento", hierarquizacao_demandas: "Hierarquização de Demandas",
+    geoprocessamento: "Geoprocessamento", hierarquizacao_demandas: "Análise multicritério das demandas",
   };
   const TOKEN = {
     ahp: "AHP", crs: "CRS", comparacao: "Comparação", colaborativa: "Colaborativa",
@@ -124,7 +124,7 @@
     tipo: "Tipo", indicadores: "Indicadores", plano: "Plano", unidade: "Unidade",
     espacial: "Espacial", programa: "Programa", projeto: "Projeto",
     regionalizacao: "Regionalização", usuario: "Usuário", artefato: "Artefato",
-    atributo: "Atributo", fase1: "Elegibilidade territorial", fase2: "Favorabilidade territorial — município e rede rodoviária", fase3: "Priorização de demandas por atributos",
+    atributo: "Atributo", fase1: "Elegibilidade territorial", fase2: "Favorabilidade territorial — município e rede rodoviária", fase3: "Análise multicritério por atributos",
     camada: "Camada", feicao: "Feição", raster: "Raster", vetor: "Vetor",
     homologada: "Homologada", importada: "Importada", processada: "Processada",
     fatiamento: "Fatiamento", fluxo: "Fluxo", item: "Item", criterio: "Critério",
@@ -163,7 +163,7 @@
     configuracao_fluxo_item: "Itens da Configuração de Fluxo",
     configuracao_fluxo: "Configuração de Fluxo", criterio_fase2: "Critérios (Favorabilidade territorial — município e rede rodoviária)",
     produto_criterio_fase2: "Critérios do Produto (Favorabilidade territorial — município e rede rodoviária)",
-    atributo_fase3: "Atributos (Priorização de demandas por atributos)", rodada_fase3: "Rodadas (Priorização de demandas por atributos)",
+    atributo_fase3: "Atributos (Análise multicritério por atributos)", rodada_fase3: "Rodadas (Análise multicritério por atributos)",
     fonte_fase1: "Fontes (Elegibilidade territorial)", portal_favorito_usuario: "Favoritos do Portal por Usuário",
     portal_servico: "Serviços do Portal", ambiente_usuario: "Ambiente por Usuário",
     mensagem_execucao: "Mensagens de Execução", execucao_etapa: "Etapas de Execução",

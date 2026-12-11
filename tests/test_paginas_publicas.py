@@ -130,7 +130,7 @@ def test_inicio_icones_acima_e_numeros_junto_aos_titulos(client):
     html = client.get("/public/").text
     for numero, icone, titulo in (
         (1, "fa-regular fa-square-plus", "Cadastro de Demandas"),
-        (2, "fa-solid fa-ranking-star", "Hierarquização de Demandas"),
+        (2, "fa-solid fa-ranking-star", "Análise multicritério das demandas"),
         (3, "fa-solid fa-chart-line", "Transparência e Acompanhamento"),
     ):
         assert (
@@ -151,7 +151,7 @@ def test_texto_publico_nao_promete_publicacao_por_aprovacao(client):
             assert "A consulta das demandas publicadas continua aberta ao público." in html
             assert "Como a demanda é processada" not in html
         else:
-            assert "homologação" in html or "aprovação" in html
+            assert "análise multicritério" in html.lower()
     painel = client.get("/public/painel/").text
     assert 'id="painel-load-status"' in painel
     assert "/assets/js/storage.js" not in painel
@@ -212,7 +212,7 @@ def test_alias_preserva_query_e_prefixo(client, source, destination):
         ),
         (
             "Visão geral do SICARD",
-            "Fundamentos da Hierarquização e Ranking",
+            "Fundamentos da análise multicritério",
             "Glossário técnico-conceitual",
             "Risco e restrição — fundamentos para classificação",
         ),
@@ -227,7 +227,7 @@ def test_alias_preserva_query_e_prefixo(client, source, destination):
         ),
         (
             "Fundamentos da favorabilidade territorial e da rede rodoviária",
-            "Fundamentos da priorização de implementação por atributos",
+            "Fundamentos da análise multicritério por atributos",
             "Fundamentos do limite marítimo de referência de São Paulo",
             "Tutoriais do SICARD",
         ),
@@ -269,7 +269,7 @@ def test_visao_geral_integra_conceitos_fluxos_e_referencias(client, prefix):
     assert html.count("<figure ") == html.count("<figcaption ") == 4
     modulos = html.split('id="modulos"', 1)[1].split("</section>", 1)[0]
     assert re.findall(r"<li><strong>([^<]+)</strong>", modulos) == [
-        "MOCAD", "MAD", "Transparência e acompanhamento",
+        "MOCAD", "MAD", "RESULTADOS",
     ]
     assert "abordagem transversal de apoio" in modulos
     assert "análises espacialmente explícitas" in modulos
@@ -287,7 +287,7 @@ def test_visao_geral_integra_conceitos_fluxos_e_referencias(client, prefix):
         "Módulo de Apoio à Decisão",
         "Objeto de demanda",
         "Favorabilidade territorial — município e rede rodoviária",
-        "Priorização de demandas por atributos",
+        "Análise multicritério por atributos",
         "independentes e combináveis",
         "Município e grade não são sinônimos",
         "não publicam automaticamente",
@@ -303,8 +303,8 @@ def test_visao_geral_integra_conceitos_fluxos_e_referencias(client, prefix):
 
 @pytest.mark.parametrize("path, title", [
     ("/restrict/hierarquizacao/fase-1/", "Elegibilidade territorial"),
-    ("/restrict/hierarquizacao/fase-2/", "Favorabilidade territorial — município e rede rodoviária"),
-    ("/restrict/hierarquizacao/fase-3/", "Priorização de demandas por atributos"),
+    ("/restrict/hierarquizacao/fase-2/", "Favorabilidade territorial"),
+    ("/restrict/hierarquizacao/fase-3/", "Análise multicritério por atributos"),
 ])
 def test_fases_exibem_nomenclatura_oficial(client, path, title):
     client.cookies.set(cookie_name(), create_token(SessionUser(
@@ -333,7 +333,7 @@ def test_tutoriais_publicos_conectados_ao_manifesto(client, monkeypatch, prefix)
     dados = tutoriais_publicos.manifesto()
     main_parser = Links()
     main_parser.feed(html.split("<main", 1)[1].split("</main>", 1)[0])
-    assert main_parser.links == [
+    assert [url.split("?", 1)[0] for url in main_parser.links if not url.startswith("#")] == [
         prefix + "/public/documentacao/",
         *[
             prefix + tutoriais_publicos.BASE_URL + tutorial[campo]
@@ -348,20 +348,16 @@ def test_tutoriais_publicos_conectados_ao_manifesto(client, monkeypatch, prefix)
     assert stylesheet.status_code == 200
     assert "text/css" in stylesheet.headers["content-type"]
     assert "grid-template-columns:repeat(2,minmax(0,1fr))" in re.sub(r"\s+", "", stylesheet.text)
-    assert len(re.findall(r"<article\b", html)) == 16
-    assert html.count("Revisão pendente") == 5
-    assert "Tributando camadas territoriais" in html
-    assert "Complementando um cadastro — Atributos de demanda" in html
-    assert "Cadastrando um usuário" in html
-    assert "39.73 s · Full HD · 30 fps" in html
-    assert html.count("<video ") == 16
-    assert html.count("<track ") == 16
-    assert html.count('preload="none"') == 16
-    assert html.count('role="status" hidden') == 16
+    assert len(re.findall(r"<article\b", html)) == len(dados["tutoriais"]) == 18
+    assert "gravações da interface" in html
+    assert html.count("<video ") == len(dados["tutoriais"]) == 18
+    assert html.count("<track ") == len(dados["tutoriais"]) == 18
+    assert html.count('preload="none"') == len(dados["tutoriais"]) == 18
+    assert html.count('role="status" hidden') == len(dados["tutoriais"]) == 18
     for tutorial in dados["tutoriais"]:
         for campo in ("video", "capa", "vtt", "srt"):
             assert prefix + tutoriais_publicos.BASE_URL + tutorial[campo] in html
-        assert tutorial["revisao"] in html
+        assert tutorial["titulo"] in html
     for forbidden in ("aguardam definição de hospedagem", "file:///", "W:\\", "127.0.0.1", "aplicacao/documentacao", "CONFERENCIA_STATUS.txt"):
         assert forbidden not in html
 

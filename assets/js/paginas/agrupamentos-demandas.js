@@ -5,7 +5,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const TIPOS = ["plano", "programa", "projeto"];
   const ROTULOS = { plano: "Plano", programa: "Programa", projeto: "Projeto" };
-  const GESTAO_HIERARQUIZACOES = { url: '/restrict/hierarquizacao/processos/', label: 'Abrir Gestão das Hierarquizações' };
+  const GESTAO_HIERARQUIZACOES = { url: '/restrict/hierarquizacao/processos/', label: 'Abrir Rodadas de análise' };
   const STATUS_ELEGIVEIS = new Set(["analise_aprovada", "hierarq_em_andamento", "hierarq_aguardando_complementacao"]);
   const POR_PAGINA = 15;
   const SELECIONADOS = new Set();
@@ -216,12 +216,12 @@
     const homologadas = hierarquizacoes.filter(hierarquia => hierarquia.status === 'homologada');
     const passos = [];
     if (homologadas.length) {
-      passos.push('Em Homologação, Ranking e Publicação, um gestor diferente de quem homologou deve reverter a homologação dos registros abaixo.' + lista(homologadas));
+      passos.push('Em Homologação e publicação dos resultados, um gestor diferente de quem homologou deve reverter a homologação dos registros abaixo.' + lista(homologadas));
     }
     const alvo = hierarquizacoes.length === 1
       ? `a hierarquização ${rotulo(hierarquizacoes[0])}.`
       : 'as hierarquizações abaixo.' + lista(hierarquizacoes);
-    passos.push('Na Gestão das Hierarquizações, exclua ' + alvo);
+    passos.push('Na Rodadas de análise, exclua ' + alvo);
     passos.push(`Volte à página Agrupamento de Demandas, recarregue a lista e exclua o agrupamento ${nome}.`);
     return `Para excluir o agrupamento ${nome}, siga esta ordem.\n` + passos.map((passo, i) => `${i + 1}. ${passo}`).join('\n');
   }

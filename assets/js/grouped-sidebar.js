@@ -315,11 +315,11 @@
     });
   }
 
-  function resultadosHierarquizacaoHtml(rodadas = []) {
+  function resultadosHierarquizacaoHtml(rodadas = [], { publico = false } = {}) {
     const valor = n => typeof n === "number" && Number.isFinite(n) ? escapeHtml(n.toFixed(4)) : "Não calculado";
     const pesos = (p, ausentes = "Não registrados") => Object.entries(p || {}).map(([nome, peso]) => `${escapeHtml(nome)}: ${valor(peso)}`).join("; ") || ausentes;
     return rodadas.map(h => `<details class="painel-hierarquizacao-resultados">
-      <summary>${escapeHtml(h.nome)} — ${escapeHtml(h.codigo)}${h.posicao != null ? ` · ${escapeHtml(h.posicao)}º` : ""}</summary>
+      <summary>${escapeHtml(h.nome)} — ${escapeHtml(h.codigo)}</summary>
       <dl>
         <dt>Situação da rodada</dt><dd>${escapeHtml(statusHierarquizacaoLabel(h.status))}</dd>
         ${h.grupo_nome || h.grupo_codigo ? `<dt>Grupo comparável</dt><dd>${escapeHtml(h.grupo_nome || h.grupo_codigo)}${h.grupo_nome && h.grupo_codigo ? ` — ${escapeHtml(h.grupo_codigo)}` : ""}</dd>` : ""}
@@ -328,18 +328,17 @@
         <dt>Índice de risco ambiental e territorial</dt><dd>${valor(h.indice_risco)}</dd>
         <dt>Índice de favorabilidade de rede</dt><dd>${valor(h.indice_rede)}</dd>
         <dt>Índice de favorabilidade territorial</dt><dd>${valor(h.indice_territorial)}</dd>
-        <dt>Índice de prioridade</dt><dd>${valor(h.indice_prioridade)}</dd>
-        <dt>Pesos da prioridade</dt><dd>${pesos(h.pesos_prioridade)}</dd>
+        <dt>Índice de avaliação multiatributo</dt><dd>${valor(h.indice_prioridade)}</dd>
+        <dt>Pesos dos atributos</dt><dd>${pesos(h.pesos_prioridade)}</dd>
         <dt>Operador da síntese</dt><dd>${escapeHtml(h.operador || "Não registrado")}</dd>
         <dt>Pesos da síntese</dt><dd>${pesos(h.pesos_sintese, "Não disponíveis para reconstituir o resultado")}</dd>
-        <dt>Índice geral de hierarquização</dt><dd>${valor(h.indice_final)}</dd>
-        <dt>Posição no grupo</dt><dd>${h.posicao != null ? `${escapeHtml(h.posicao)}º` : "Sem posição"}</dd>
+        ${publico ? "" : `<dt>Índice consolidado da análise multicritério</dt><dd>${valor(h.indice_final)}</dd>`}
       </dl>
     </details>`).join("");
   }
 
   function statusHierarquizacaoLabel(status) {
-    return ({em_julgamento: "Em julgamento", calculada: "Finalizado — Ranking calculado",
+    return ({em_julgamento: "Em julgamento", calculada: "Finalizado — Resultados calculados",
       homologada: "Finalizada e homologada", arquivada: "Arquivada"})[status] || status;
   }
 

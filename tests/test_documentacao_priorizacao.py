@@ -29,7 +29,7 @@ def test_pagina_publica_completa_sem_markdown(prefixo):
     assert html.count('class="priorizacao-figura"') == 3
     assert 'exemplos seguintes utilizam três objetos hipotéticos' in html
     assert 'não apresenta um seletor para redefinir o tratamento externo' in html
-    assert 'a composição atual não produz índice geral' in html
+    assert 'a composição atual não produz o índice consolidado' in html
     assert prefixo + '/assets/js/documentacao-tabelas.js' in html
     assert ANTIGO not in html
     conteudo = html.split('id="priorizacao-conteudo"', 1)[1].split('</main>', 1)[0]

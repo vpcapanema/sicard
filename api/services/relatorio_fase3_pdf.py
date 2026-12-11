@@ -10,8 +10,7 @@ from api.services import extracao_atributos_relatorios as estilo
 from api.services.relatorio_fases_pdf import _hero, _campos, _organizar_topicos
 
 
-TITULO = ('Relatório de Priorização por Atributos para Implantação/Execução '
-          'de Demandas de Logística e Transportes')
+TITULO = 'Relatório de análise multicritério por atributos'
 REGRAS = {
     'renormalizar': 'Ignorar valores ausentes e redistribuir os pesos entre os disponíveis',
     'bloquear': 'Bloquear demandas com atributos ausentes',
@@ -35,7 +34,9 @@ def documento(registro):
     relatorios = cab.get('relatorios') or {}
     execucao = relatorios.get('fase_3') or {}
     config = (cab.get('configuracoes') or {}).get('fase_3') or {}
-    objetos = dados.get('objetos') or []
+    objetos = sorted(dados.get('objetos') or [], key=lambda obj: (
+        (obj.get('cabecalho_objeto') or {}).get('nome') or ''
+    ).casefold())
     if (not objetos or not execucao.get('executada_em')
             or execucao.get('desatualizado')
             or (registro.get('relatorio_fase3') or {}).get('desatualizado')):
@@ -58,14 +59,14 @@ def documento(registro):
     completude = execucao.get('completude_minima', config.get('completude_minima'))
     historia = [
         _hero(e), Spacer(1, 12), estilo._p(e, TITULO, 'h1'),
-        estilo._p(e, 'Fase 3 — Priorização de demandas por atributos', 'h2'),
+        estilo._p(e, 'Fase 3 — Análise multicritério por atributos', 'h2'),
         estilo._p(e, '1 — Identificação e alcance da análise', 'h1'),
         _campos(e, [
             ('Emitido em', estilo.hora(datetime.now(timezone.utc).isoformat())),
-            ('Hierarquização', registro.get('codigo') or cab.get('codigo')),
+            ('Código da rodada de análise', registro.get('codigo') or cab.get('codigo')),
             ('Rodada', registro.get('nome') or cab.get('nome')),
-            ('Objetivo:', 'Apresentar a prioridade relativa das demandas segundo seus atributos e os critérios da rodada.'),
-            ('Pergunta da fase:', 'Quais demandas apresentam maior índice de prioridade segundo os atributos avaliados?'),
+            ('Objetivo:', 'Apresentar o índice de avaliação multiatributo de cada demanda e a memória do cálculo.'),
+            ('Pergunta da fase:', 'Qual é o índice de avaliação multiatributo de cada demanda segundo os critérios e pesos da rodada?'),
             ('Calculado em', estilo.hora(execucao['executada_em'])),
             ('Demandas avaliadas', len(objetos)),
             ('Fonte dos pesos', fonte),
@@ -74,10 +75,10 @@ def documento(registro):
             ('Completude mínima', _numero(completude, percentual=True)),
         ]),
         estilo._p(e, '2 — Resultados por demanda', 'h1'),
-        estilo._p(e, 'O índice de prioridade é o resultado principal da Fase 3. '
-                      'O ranking desta fase não substitui a síntese final nem a homologação.'),
+        estilo._p(e, 'O índice de avaliação multiatributo é o resultado principal da Fase 3. '
+                      'A síntese posterior combina esse índice com os índices de favorabilidade.'),
     ]
-    linhas = [['Posição', 'Demanda', 'Índice de prioridade', 'Completude', 'Situação']]
+    linhas = [['Demanda', 'Índice de avaliação multiatributo', 'Completude', 'Situação']]
     pendencias = []
     detalhes = []
     for objeto in objetos:
@@ -100,19 +101,18 @@ def documento(registro):
             motivos.append('Completude abaixo do mínimo exigido')
         if indice is None and not motivos:
             motivos.append('Motivo da ausência de índice não registrado')
-        linhas.append([fase.get('ranking_fase3') if indice is not None else '—',
-                       f'{nome} ({codigo})', _numero(indice) if indice is not None else 'Sem índice',
+        linhas.append([f'{nome} ({codigo})', _numero(indice) if indice is not None else 'Sem índice',
                        _numero(grau, percentual=True), 'Calculado' if indice is not None else 'Sem índice'])
         if motivos:
             pendencias.append(f'{nome} ({codigo}): ' + '. '.join(motivos) + '.')
         for criterio, contribuicao in (fase.get('contribuicao_por_criterio') or {}).items():
             detalhes.append([f'{nome} ({codigo})', criterio, _numero(contribuicao)])
     historia += [
-        estilo._tabela(e, linhas, [35, estilo.LARGURA - 205, 65, 50, 55]),
+        estilo._tabela(e, linhas, [estilo.LARGURA - 209, 104, 50, 55]),
         estilo._p(e, 'Pendências e demandas sem índice', 'h2'),
         *[estilo._p(e, texto) for texto in (pendencias or ['Todas as demandas avaliadas receberam um índice, sem pendências registradas.'])],
         estilo._p(e, '3 — Como ler os resultados', 'h1'),
-        estilo._p(e, 'Valores maiores indicam maior prioridade relativa segundo os critérios e pesos utilizados. '
+        estilo._p(e, 'Leia o índice em conjunto com os critérios, pesos e pendências da rodada. '
                       'Zero calculado é diferente de ausência de índice. A completude indica a disponibilidade de atributos. '
                       'Valores imputados, quando previstos na política escolhida, não equivalem a observações coletadas.'),
         estilo._p(e, '4 — Critérios, pesos e contribuições utilizados', 'h1'),
@@ -141,15 +141,15 @@ def documento(registro):
                                     [estilo.LARGURA * p for p in (.4, .4, .2)])]
     historia += [
         estilo._p(e, '5 — Metodologia e limites', 'h1'),
-        estilo._p(e, 'A emissão utiliza os índices, posições, pesos e contribuições persistidos; não recalcula resultados. '
+        estilo._p(e, 'A emissão apresenta os índices, pesos e contribuições registrados na rodada. '
                       'A Fase 3 pondera atributos próprios das demandas e aplica o tratamento de ausências e risco registrado na execução. '
                       'Não são criadas superfícies territoriais nesta fase. Os mapas e bases espaciais são documentados nos relatórios das Fases 1 e 2. '
-                      'A prioridade relativa não comprova viabilidade nem constitui autorização de implantação/execução.'),
+                      'O aval para implementação é registrado individualmente na etapa de encaminhamento.'),
         estilo._p(e, '6 — Rastreabilidade e próximos passos', 'h1'),
-        estilo._p(e, 'Confira os critérios, os pesos, as pendências e a data de cálculo antes de utilizar o ranking. '
+        estilo._p(e, 'Confira os critérios, os pesos, as pendências e a data de cálculo antes de utilizar os índices. '
                       'A emissão não altera o cadastro, os índices, a síntese ou a homologação. '
                       'Após alteração de atributos ou critérios, recalcule a fase antes de emitir novo relatório.'),
     ]
     buffer = BytesIO()
-    estilo._construir(buffer, 'Priorização por Atributos — Fase 3', _organizar_topicos(historia, e))
+    estilo._construir(buffer, 'Análise multicritério por atributos — Fase 3', _organizar_topicos(historia, e))
     return buffer.getvalue()

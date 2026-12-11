@@ -198,7 +198,7 @@ superfícies utilizadas e limites/metodologia. Os índices de favorabilidade de
 grade e rede por demanda são o resultado principal da fase.
 
 O cabeçalho institucional em faixa azul contém a marca SICARD, o nome
-Sistema Inteligente de Cadastro e Ranking de Demandas e o slogan
+Sistema de Apoio Técnico ao Planejamento Estratégico e o slogan
 “Inteligência territorial para apoiar as decisões da Subsecretaria de Logística
 e Transporte (SLT)”. O título “Relatório de Favorabilidade Territorial à
 Implantação/Execução de Demandas de Logística e Transportes” aparece abaixo da faixa, seguido da

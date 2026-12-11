@@ -33,8 +33,8 @@ def gerar():
     fig, ax = plt.subplots(figsize=(12, 4.8))
     ax.set(xlim=(0, 12), ylim=(0, 4.8)); ax.axis('off')
     etapas = [('Rodada e atributos', 'Origem, escala e completude'), ('Escalas e pesos', 'Normalização e ponderação'),
-              ('Prévia da prioridade', 'Conferência sem gravação'), ('Resultado da Fase 3', 'Salvamento explícito'),
-              ('Síntese e ranking', 'Combinação dos três índices'), ('Homologação', 'Formalização do resultado')]
+              ('Prévia do índice', 'Conferência sem gravação'), ('Resultado da Fase 3', 'Salvamento explícito'),
+              ('Síntese dos índices', 'Combinação dos três índices'), ('Homologação', 'Formalização do resultado')]
     pontos = [(0.2, 3.2), (4.2, 3.2), (8.2, 3.2), (8.2, .9), (4.2, .9), (.2, .9)]
     for i, ((titulo, subtitulo), (x, y)) in enumerate(zip(etapas, pontos), 1):
         ax.add_patch(FancyBboxPatch((x, y), 3.5, 1.2, boxstyle='round,pad=.08', facecolor='#eaf1f5', edgecolor=AZUL))
@@ -55,16 +55,16 @@ def gerar():
         ax.barh([d['nome'] for d in dados], valores, left=bases, color=cor, label=rotulo)
         bases = [a + b for a, b in zip(bases, valores)]
     for i, d in enumerate(dados): ax.text(d['prioridade'] + .02, i, f"{d['prioridade']:.2f}".replace('.', ','), va='center', weight='bold')
-    ax.set(xlim=(0, 1), xlabel='Índice de prioridade · soma das contribuições', title='Exemplo hipotético: atributos normalizados e pesos abrangentes')
+    ax.set(xlim=(0, 1), xlabel='Índice de avaliação multiatributo · soma das contribuições', title='Exemplo hipotético: atributos normalizados e pesos abrangentes')
     ax.invert_yaxis(); ax.legend(loc='lower right', frameon=False, fontsize=9)
     ax.grid(axis='x', alpha=.15); ax.set_axisbelow(True)
     salvar(fig, 'contribuicoes')
 
     fig, ax = plt.subplots(figsize=(11, 4.6))
-    for deslocamento, campo, cor, rotulo in [(-.18, 'simples', AZUL, 'Média simples'), (.18, 'ponderada', VERDE, 'Pesos: rede 0,50 · território 0,20 · prioridade 0,30')]:
+    for deslocamento, campo, cor, rotulo in [(-.18, 'simples', AZUL, 'Média simples'), (.18, 'ponderada', VERDE, 'Pesos: rede 0,50 · território 0,20 · multiatributo 0,30')]:
         bars = ax.bar([i + deslocamento for i in range(3)], [d[campo] for d in dados], width=.34, color=cor, label=rotulo)
         ax.bar_label(bars, labels=[f"{d[campo]:.3f}".replace('.', ',') for d in dados], padding=4, fontsize=10)
-    ax.set(xticks=range(3), xticklabels=[d['nome'] for d in dados], ylim=(0, 1), ylabel='Índice geral', title='Exemplo hipotético: a escolha dos pesos altera a ordenação final')
+    ax.set(xticks=range(3), xticklabels=[d['nome'] for d in dados], ylim=(0, 1), ylabel='Índice consolidado', title='Exemplo hipotético: efeito dos pesos no índice consolidado')
     ax.legend(loc='upper center', frameon=False, fontsize=9); ax.grid(axis='y', alpha=.15); ax.set_axisbelow(True)
     salvar(fig, 'sintese')
     print('Geradas três figuras didáticas em SVG e PNG.')
